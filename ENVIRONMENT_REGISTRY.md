@@ -81,3 +81,10 @@ AI provider, speech/voice, object storage, rendering queue, observability and em
 - No secrets in Git, static HTML previews, CI logs or browser bundles.
 - Database owner credentials are migration-only; runtime uses branch-specific application roles.
 - New tables/sequences receive no automatic runtime grants; migrations must explicitly grant access.
+
+## Repository governance
+
+- Main branch protection and repository rulesets return HTTP 403 under the current GitHub Free private-repository plan.
+- Rulesets require GitHub Pro or a public repository; HushOffice remains private.
+- Compensating controls: CODEOWNERS, PR template, governance metadata validator, CI, live Sandbox Preview E2E and read-only Production E2E.
+- Stable Production alias: https://hushoffice-ai-visual-studio.vercel.app.

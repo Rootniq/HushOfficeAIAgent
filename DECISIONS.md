@@ -26,3 +26,11 @@ Accepted and deployed. Next.js 16.4, React 19.3, Node 22.x, Vercel apps/web root
 ## Superseded baseline statements
 
 Earlier HO-ENV-01 drafts described an empty database schema and static-only Vercel root. Those statements are historical and superseded by HO-DB-01 and HO-BASE-01. Current canonical state is in ENVIRONMENT_REGISTRY.md, DATABASE.md and DEPLOYMENT.md.
+
+## ADR-HO-REPO-01-01: Keep repository private
+
+Status: Accepted. Do not make the enterprise product repository public to obtain free branch rules. Prefer GitHub Pro for server-enforced governance.
+
+## ADR-HO-REPO-01-02: Compensating release controls
+
+Status: Accepted. Until branch protection is available, enforce chapter naming, PR metadata, CODEOWNERS, CI, live Preview E2E, manual review and squash-only merge process. These are compensating controls, not equivalent to branch protection.

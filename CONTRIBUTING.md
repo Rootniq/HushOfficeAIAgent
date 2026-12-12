@@ -55,3 +55,14 @@ The implementation baseline must include formatter, linter, type checker, automa
 ## 6. Assets and licensing
 
 Do not add product models, textures, photos, fonts or brand assets without source and rights metadata. Preserve license notices. Generated content must not be presented as official product geometry without verification.
+
+## HO-REPO-01 repository governance
+
+- Use branch format ho-<chapter-id>/<short-description>.
+- Never work directly on main. Complete the chapter before creating/updating its PR.
+- One chapter = one PR = one final Vercel Preview = one validation cycle.
+- PR title must start with HO-. PR body must include Chapter, Scope, Preview URL, Validation and Merge decision.
+- Add the final Vercel Preview URL to the PR body after deployment is READY. CI uses it to run live Sandbox E2E.
+- Squash merge only. Do not use merge commits or rebase merges.
+- CODEOWNERS and PR templates are present. GitHub branch protection/rulesets are not available on the current private-repository plan/API connection; see GOVERNANCE.md. Until upgraded, manual review and merge discipline are mandatory.
+- After main merge, CI waits for the Production deployment and runs read-only Production E2E smoke tests.

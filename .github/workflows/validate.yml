@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   preview-docs-runtime-and-e2e:
-    name: Documentation, runtime build and browser E2E
+    name: Governance, build and environment E2E
     runs-on: ubuntu-latest
     steps:
       - name: Retrieve validation inputs through GitHub REST API
@@ -32,15 +32,19 @@ jobs:
               "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
               "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
               "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
-              "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md",
+              "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md", "GOVERNANCE.md",
               "preview/index.html", "preview/environment.html", "preview/database.html",
               "preview/security.html", "preview/runtime.html", "preview/testing.html",
+              "preview/governance.html",
               "database/migrations/0001_initial_domain_schema.sql",
               "database/migrations/0002_auth_sessions_invitations.sql",
               "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql",
               "database/grants/sandbox.sql", "database/grants/production.sql",
               "database/seeds/0001_default_roles.sql", "database/tests/schema-invariants.sql",
               "database/tests/README.md", "scripts/validate_preview.py",
+              "scripts/validate_pr_governance.py",
+              ".github/CODEOWNERS", ".github/pull_request_template.md",
+              ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/feature_request.yml",
               "apps/web/package.json", "apps/web/next.config.mjs",
               "apps/web/playwright.config.js",
               "apps/web/src/app/layout.js", "apps/web/src/app/page.js",
@@ -71,6 +75,10 @@ jobs:
           print(f"Retrieved {len(paths)} repository files at {ref}")
           PY
 
+      - name: Validate PR governance metadata
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/validate_pr_governance.py
+
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -100,32 +108,46 @@ jobs:
         working-directory: apps/web
         run: npx playwright install --with-deps chromium
 
-      - name: Run browser end-to-end tests
+      - name: Run local browser end-to-end tests
         working-directory: apps/web
         run: npm run test:e2e
         env:
           CI: 1
           APP_ENV: sandbox
+          EXPECTED_ENVIRONMENT: sandbox
           NEXT_TELEMETRY_DISABLED: 1
 
-      - name: Wait for the Vercel Sandbox Preview deployment
-        if: github.event_name == 'pull_request' && github.head_ref == 'ho-test-01/runtime-validation'
+      - name: Wait for Vercel Preview deployment
+        id: preview
+        if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPOSITORY: ${{ github.repository }}
+          GH_PR_NUMBER: ${{ github.event.pull_request.number }}
           GH_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           python3 - <<'PY'
-          import json, os, sys, time, urllib.request
-          repo, sha, token = os.environ["GH_REPOSITORY"], os.environ["GH_SHA"], os.environ["GH_TOKEN"]
-          url = f"https://api.github.com/repos/{repo}/commits/{sha}/status"
+          import json, os, re, sys, time, urllib.request
+          repo, number, sha, token = os.environ["GH_REPOSITORY"], os.environ["GH_PR_NUMBER"], os.environ["GH_SHA"], os.environ["GH_TOKEN"]
+          headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+          pull_url = f"https://api.github.com/repos/{repo}/pulls/{number}"
+          request = urllib.request.Request(pull_url, headers=headers)
+          with urllib.request.urlopen(request, timeout=30) as response:
+              pr = json.loads(response.read().decode("utf-8"))
+          match = re.search(r"^Preview URL:\s*(https://\S+)", pr.get("body") or "", re.MULTILINE)
+          if not match:
+              sys.exit("PR body must include a final Preview URL: https://... line")
+          preview_url = match.group(1).rstrip("/")
+          status_url = f"https://api.github.com/repos/{repo}/commits/{sha}/status"
           for attempt in range(60):
-              request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+              request = urllib.request.Request(status_url, headers=headers)
               with urllib.request.urlopen(request, timeout=30) as response:
                   payload = json.loads(response.read().decode("utf-8"))
               vercel = [item for item in payload.get("statuses", []) if item.get("context") == "Vercel"]
               if vercel and vercel[0].get("state") == "success":
-                  print("Vercel Preview deployment is READY")
+                  print("Vercel Preview is READY")
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                      output.write(f"url={preview_url}\n")
                   break
               if vercel and vercel[0].get("state") == "failure":
                   sys.exit("Vercel Preview deployment failed")
@@ -135,11 +157,50 @@ jobs:
           PY
 
       - name: Run E2E tests against live Vercel Sandbox Preview
-        if: github.event_name == 'pull_request' && github.head_ref == 'ho-test-01/runtime-validation'
+        if: github.event_name == 'pull_request'
         working-directory: apps/web
         run: npm run test:e2e
         env:
           CI: 1
-          PLAYWRIGHT_BASE_URL: https://hushoffice-ai-visual-studio-git-ho-tes-43bacc-rootniqs-projects.vercel.app
+          PLAYWRIGHT_BASE_URL: ${{ steps.preview.outputs.url }}
+          EXPECTED_ENVIRONMENT: sandbox
+          EXPECT_DATABASE_READY: "true"
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Wait for Vercel Production deployment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request
+          repo, sha, token = os.environ["GH_REPOSITORY"], os.environ["GH_SHA"], os.environ["GH_TOKEN"]
+          url = f"https://api.github.com/repos/{repo}/commits/{sha}/status"
+          headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+          for attempt in range(60):
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  payload = json.loads(response.read().decode("utf-8"))
+              vercel = [item for item in payload.get("statuses", []) if item.get("context") == "Vercel"]
+              if vercel and vercel[0].get("state") == "success":
+                  print("Vercel Production deployment is READY")
+                  break
+              if vercel and vercel[0].get("state") == "failure":
+                  sys.exit("Vercel Production deployment failed")
+              time.sleep(10)
+          else:
+              sys.exit("Timed out waiting for Vercel Production deployment")
+          PY
+
+      - name: Run read-only E2E smoke tests against Production
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: apps/web
+        run: npm run test:e2e
+        env:
+          CI: 1
+          PLAYWRIGHT_BASE_URL: https://hushoffice-ai-visual-studio.vercel.app
+          EXPECTED_ENVIRONMENT: production
           EXPECT_DATABASE_READY: "true"
           NEXT_TELEMETRY_DISABLED: 1

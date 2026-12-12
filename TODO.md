@@ -86,3 +86,9 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Generate and commit package-lock.json from a network-enabled build environment.
 - [ ] Add automated backup/restore and retention validation.
 - [ ] Configure GitHub branch rules when repository plan/API supports it.
+
+## HO-REPO-01 follow-up
+
+- [ ] Upgrade private repository owner to GitHub Pro, if approved, then enable main branch ruleset with PR review, required CI, conversation resolution and force-push denial.
+- [ ] Delete superseded ho-env-01/environment-baseline branch from GitHub after final confirmation.
+- [ ] Restrict repository merge methods to squash only and enable delete-branch-on-merge when repository administration access permits.

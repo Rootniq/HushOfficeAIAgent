@@ -7,7 +7,7 @@ test("liveness endpoint reports a safe sandbox runtime state", async ({ request 
   expect(payload).toMatchObject({
     status: "ok",
     service: "hushoffice-ai-visual-studio",
-    environment: "sandbox",
+    environment: process.env.EXPECTED_ENVIRONMENT || "sandbox",
     authentication: "disabled"
   });
   expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:/i);
@@ -19,9 +19,9 @@ test("readiness endpoint fails closed without a database URL", async ({ request 
   expect(response.status()).toBe(expectDatabaseReady ? 200 : 503);
   const payload = await response.json();
   if (expectDatabaseReady) {
-    expect(payload).toMatchObject({ status: "ready", environment: "sandbox", database: "connected", roleScope: "verified", postgresMajor: 18 });
+    expect(payload).toMatchObject({ status: "ready", environment: process.env.EXPECTED_ENVIRONMENT || "sandbox", database: "connected", roleScope: "verified", postgresMajor: 18 });
   } else {
-    expect(payload).toMatchObject({ status: "not_ready", environment: "sandbox", database: "not_configured" });
+    expect(payload).toMatchObject({ status: "not_ready", environment: process.env.EXPECTED_ENVIRONMENT || "sandbox", database: "not_configured" });
   }
   expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:/i);
 });

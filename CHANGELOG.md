@@ -70,3 +70,10 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Reconciled stale environment/database/deployment/security documentation.
 - Added standalone Test Control HTML preview.
 - Validation completed: 3 unit tests, 6 local browser tests, 6 live Preview browser tests and both database invariant checks passed.
+
+## Unreleased / HO-REPO-01
+
+- Added CODEOWNERS, pull request template and bug/feature issue templates.
+- Added PR metadata governance validation.
+- Generalized CI to wait for live Vercel Preview and run Sandbox E2E; main CI waits for Production and runs read-only Production smoke tests.
+- Documented GitHub private-repository plan limitation preventing branch protection and rulesets.

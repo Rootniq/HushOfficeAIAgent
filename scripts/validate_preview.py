@@ -10,13 +10,14 @@ PREVIEWS = [
     ROOT / "preview" / "security.html",
     ROOT / "preview" / "runtime.html",
     ROOT / "preview" / "testing.html",
+    ROOT / "preview" / "governance.html",
 ]
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
     "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
     "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
     "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
-    "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md",
+    "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md", "GOVERNANCE.md",
 ]
 APP_REQUIRED_FILES = [
     "apps/web/package.json", "apps/web/next.config.mjs",
@@ -31,6 +32,10 @@ APP_REQUIRED_FILES = [
     "apps/web/src/lib/server/database.js",
     "apps/web/tests/e2e/runtime.spec.js",
     "database/tests/schema-invariants.sql", "database/tests/README.md",
+    "scripts/validate_pr_governance.py",
+    ".github/CODEOWNERS", ".github/pull_request_template.md",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
 ]
 
 class PreviewParser(HTMLParser):
@@ -68,7 +73,7 @@ def main():
             errors.append("No tab controls found")
         if set(parser.tabs) != set(parser.panels):
             errors.append(f"Tab/panel mismatch: tabs={parser.tabs}, panels={parser.panels}")
-        for page in ("environment.html", "database.html", "security.html", "runtime.html", "testing.html"):
+        for page in ("environment.html", "database.html", "security.html", "runtime.html", "testing.html", "governance.html"):
             if page not in source:
                 errors.append(f"Architecture preview does not link to {page}")
 
@@ -79,7 +84,7 @@ def main():
     if errors:
         print("\n".join(f"FAIL: {error}" for error in errors))
         return 1
-    print("PASS: standalone previews, application source, tests and required documentation")
+    print("PASS: standalone previews, governance controls, application source, tests and required documentation")
     return 0
 
 if __name__ == "__main__":

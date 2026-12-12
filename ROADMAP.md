@@ -50,3 +50,12 @@ One chapter = one branch, one PR, one final Preview, one validation cycle. Sandb
 ## Release rule
 
 One chapter = one branch, one PR, one final Preview, one validation cycle. Sandbox first, then Production only after schema parity and UAT. No production customer data until authenticated tenant context and retention controls are active.
+
+## HO-REPO-01: repository governance (active)
+
+- [x] Add CODEOWNERS, PR template and issue templates.
+- [x] Add PR metadata validator for HO- title, ho- branch, required sections and Preview URL.
+- [x] Generalize CI to test live Sandbox Preview on PRs and read-only Production after main deployment.
+- [x] Document current GitHub merge settings and plan/API limitations.
+- [ ] Enable server-enforced branch protection and required checks after GitHub Pro upgrade.
+- [ ] Retire the superseded ho-env-01/environment-baseline branch in GitHub UI.
