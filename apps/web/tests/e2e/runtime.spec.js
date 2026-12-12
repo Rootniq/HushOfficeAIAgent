@@ -13,7 +13,7 @@ test("liveness endpoint reports a safe sandbox runtime state", async ({ request 
   expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:/i);
 });
 
-test("readiness endpoint fails closed without a database URL", async ({ request }) => {
+test("readiness endpoint matches the expected branch environment", async ({ request }) => {
   const response = await request.get("/api/health/ready");
   const expectDatabaseReady = process.env.EXPECT_DATABASE_READY === "true";
   expect(response.status()).toBe(expectDatabaseReady ? 200 : 503);
