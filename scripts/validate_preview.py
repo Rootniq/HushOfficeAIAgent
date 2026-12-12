@@ -8,7 +8,8 @@ PREVIEWS = [
     ROOT / "preview" / "environment.html",
     ROOT / "preview" / "database.html",
     ROOT / "preview" / "security.html",
-    ROOT / "preview" / "runtime.html",\n    ROOT / "preview" / "testing.html",
+    ROOT / "preview" / "runtime.html",
+    ROOT / "preview" / "testing.html",
 ]
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
@@ -19,6 +20,7 @@ REQUIRED_DOCS = [
 ]
 APP_REQUIRED_FILES = [
     "apps/web/package.json", "apps/web/next.config.mjs",
+    "apps/web/playwright.config.js",
     "apps/web/src/app/layout.js", "apps/web/src/app/page.js",
     "apps/web/src/app/globals.css", "apps/web/src/app/robots.js",
     "apps/web/src/app/api/health/route.js",
@@ -26,7 +28,9 @@ APP_REQUIRED_FILES = [
     "apps/web/src/components/health-panel.js",
     "apps/web/src/lib/runtime-config.js",
     "apps/web/src/lib/runtime-config.test.js",
-    "apps/web/src/lib/server/database.js",\n    "apps/web/playwright.config.js", "apps/web/tests/e2e/runtime.spec.js",\n    "database/tests/schema-invariants.sql", "database/tests/README.md",
+    "apps/web/src/lib/server/database.js",
+    "apps/web/tests/e2e/runtime.spec.js",
+    "database/tests/schema-invariants.sql", "database/tests/README.md",
 ]
 
 class PreviewParser(HTMLParser):
@@ -34,11 +38,11 @@ class PreviewParser(HTMLParser):
         super().__init__()
         self.tabs, self.panels = [], []
     def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag == "button" and a.get("data-tab"):
-            self.tabs.append(a["data-tab"])
-        if tag == "section" and "panel" in a.get("class", "").split():
-            self.panels.append(a.get("id"))
+        attributes = dict(attrs)
+        if tag == "button" and attributes.get("data-tab"):
+            self.tabs.append(attributes["data-tab"])
+        if tag == "section" and "panel" in attributes.get("class", "").split():
+            self.panels.append(attributes.get("id"))
 
 def check_html(path, label):
     errors = []
@@ -68,14 +72,14 @@ def main():
             if page not in source:
                 errors.append(f"Architecture preview does not link to {page}")
 
-    for doc in REQUIRED_DOCS + APP_REQUIRED_FILES:
-        if not (ROOT / doc).exists():
-            errors.append(f"Required file missing: {doc}")
+    for relative_path in REQUIRED_DOCS + APP_REQUIRED_FILES:
+        if not (ROOT / relative_path).exists():
+            errors.append(f"Required file missing: {relative_path}")
 
     if errors:
         print("\n".join(f"FAIL: {error}" for error in errors))
         return 1
-    print("PASS: standalone previews, application source and required documentation")
+    print("PASS: standalone previews, application source, tests and required documentation")
     return 0
 
 if __name__ == "__main__":
