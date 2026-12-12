@@ -44,3 +44,9 @@ OIDC callback, session lifecycle, tenant transaction wrapper, customer CRUD, kio
 | Tenant isolation / invitation RLS | PASS in Sandbox | Temporary test fixtures removed |
 
 The live Preview test confirms the actual Vercel Preview is connected to the Neon Sandbox branch with the expected runtime role. The dashboard reports READY. Production branch was validated separately through read-only SQL invariants; no Production customer data was used.
+
+## HO-REPO-01 release automation
+
+- Pull Request: CI reads the final Preview URL from the PR body, waits for Vercel status success and runs the browser suite against the live Sandbox Preview. Readiness must report the Sandbox role and PostgreSQL 18.
+- Main push: CI waits for Vercel Production status success and runs the same read-only suite against the stable Production alias. Readiness must report the Production role and PostgreSQL 18.
+- These are read-only smoke tests; they do not create or alter customer data.

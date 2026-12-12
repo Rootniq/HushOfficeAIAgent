@@ -54,3 +54,7 @@ The preview directory contains independent HTML pages for architecture, environm
 Each chapter is delivered through one PR and one final Preview. Validate CI, Preview, database branch mapping and Sandbox UAT before merge. Main merges deploy to the Vercel Production target. Keep the previous READY deployment as rollback candidate; use Vercel rollback/promotion only after confirming the target and current production state.
 
 Vercel Hobby does not expose all deployment protection controls. GitHub branch rulesets/protection were not verifiable through the available API. Until upgraded/configured, enforce manual review and merge governance. Do not treat Preview READY as Production approval.
+
+## Production regression
+
+On pushes to main, GitHub Actions waits for the Vercel Production status to become READY and runs the same read-only Playwright E2E suite against https://hushoffice-ai-visual-studio.vercel.app. It verifies APP_ENV=production, Production database role mapping, PostgreSQL 18, security headers, noindex and responsive dashboard. No customer data is created or modified.

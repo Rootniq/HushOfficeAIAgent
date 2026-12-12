@@ -74,3 +74,5 @@ See ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, DEPLOYMENT.md, API.md, DATABASE.m
 ## Validation status
 
 HO-TEST-01 is complete: static/documentation checks PASS, 3 unit tests PASS, Next.js build PASS, 6 local Chromium E2E tests PASS, 6 live Vercel Sandbox Preview E2E tests PASS and read-only database invariants PASS on both Neon branches.
+
+Repository governance and release controls are documented in GOVERNANCE.md. Branch protection/rulesets are unavailable on the current GitHub Free private-repository plan; compensating controls are enforced through CODEOWNERS, PR metadata validation and live environment E2E checks.

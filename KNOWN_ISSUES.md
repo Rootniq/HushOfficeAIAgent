@@ -43,3 +43,7 @@
 - Vercel project is configured for apps/web with Node 22.x and FRA1 functions.
 - GitHub Actions unit/build/browser checks passed.
 - Live Vercel Sandbox Preview verified database connectivity, expected Sandbox role and PostgreSQL 18.
+
+## HO-REPO-01 governance limitation
+
+GitHub Free private-repository restrictions prevent enabling branch protection/rulesets through the available GitHub API. The REST API explicitly requires GitHub Pro or a public repository for rulesets; branch protection reads return 403. Compensating controls exist in CODEOWNERS, PR templates and CI, but mandatory server-side review/check enforcement remains blocked until GitHub Pro is enabled. Keep the repository private.
