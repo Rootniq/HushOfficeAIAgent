@@ -84,7 +84,7 @@ test("consultant workspace filters synthetic sessions and adds an ephemeral note
  await expect(page.getByRole("heading",{name:"Sesje i przekazania klientów."})).toBeVisible();
  await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
  await page.getByRole("button",{name:"Handoff"}).click();
- await expect(page.getByText("DEMO-1042")).toBeVisible();
+ await expect(page.getByRole("heading",{name:"DEMO-1042"})).toBeVisible();
  await page.getByLabel("Dodaj notatkę lokalną").fill("Potwierdzić wymagania.");
  await page.getByRole("button",{name:"Dodaj notatkę"}).click();
  await expect(page.getByText("Potwierdzić wymagania.")).toBeVisible();
