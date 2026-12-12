@@ -73,3 +73,22 @@ Each chapter records: commit SHA, PR URL, CI run IDs, Preview URL or documented 
 ## 7. Current validation result
 
 HO-ARCH-01 is documentation and preview only. There are no application unit, integration or runtime tests to report. Documentation consistency and HTML static validation must be completed before merge.
+
+## 8. HO-ARCH-01-R1: Hushfree M test scenarios
+
+| ID | Scenario | Expected |
+|---|---|---|
+| HFM-001 | Load product baseline | Facts retain source/revision |
+| HFM-002 | Unsupported finish | Deterministic reject/review |
+| HFM-003 | Change enclosure/door/glass | Protected geometry blocks |
+| HFM-004 | Move furniture without clearance evidence | REVIEW_REQUIRED |
+| HFM-005 | Unknown accessory | Reject unknown ID |
+| HFM-006 | Polish prompt | Preserve intent and assumptions |
+| HFM-007 | Malformed CAD | Quarantine and fail safely |
+| HFM-008 | DWG unknown units | Stop pending unit confirmation |
+| HFM-009 | Duplicate file | SHA-256 identifies duplicate |
+| HFM-010 | AI alters dimensions | Server rules reject |
+| HFM-011 | Missing rights evidence | Block publication |
+| HFM-012 | Manual pCon export | Record format, hash, metadata and rights; do not infer API provenance |
+
+No CAD geometry test is PASS until the supplied DWG has been inspected for units, coordinate system, layers, geometry and dimensions. AC1027 header indicates a DWG format generation only, not geometry validity.

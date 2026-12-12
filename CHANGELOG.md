@@ -18,3 +18,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Initialized the private GitHub repository with a minimal README.
 - Created the dedicated branch \`ho-arch-01/architecture-baseline\`.
 - No application code or infrastructure resources were changed by the bootstrap.
+
+## Unreleased / HO-ARCH-01-R1
+
+- Added Hushfree M product baseline and target configurator workflow.
+- Documented pCon.box manual workflow observations without assuming API access.
+- Added CAD import, product geometry registry, interior configuration, AI design proposal, protected geometry and approval boundaries.
+- Added supplied archive inventory with SHA-256 checksums.
+- Updated standalone architecture/configurator HTML preview.
+- No runtime application, provider integration, database or deployment was created.

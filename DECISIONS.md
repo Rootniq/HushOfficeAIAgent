@@ -49,3 +49,19 @@ This file records decisions and their status. Proposed items are not approvals.
 - **Status:** Open.
 - **Decision:** No final provider decision is made for AI, speech, object storage or rendering worker hosting.
 - **Consequences:** Provider adapters and environment registry must remain provider-neutral until approved.
+
+## ADR-HO-ARCH-01-R1-01: Hushfree M first reference product
+
+Status: Accepted for architecture baseline. Use Hushfree M as first reference product while keeping domain extensible. Current product options require a dated manufacturer matrix before implementation.
+
+## ADR-HO-ARCH-01-R1-02: pCon integration boundary
+
+Status: Accepted. Treat pCon.box as manual import/export reference only. No API, automation right or integration credential is verified. Revisit after written confirmation from pCon/product owner.
+
+## ADR-HO-ARCH-01-R1-03: AI design proposal boundary
+
+Status: Accepted. AI returns structured candidate operations only. Protected geometry, catalogue and compatibility are enforced by deterministic server services.
+
+## ADR-HO-ARCH-01-R1-04: asset rights and accuracy gates
+
+Status: Accepted. Rights evidence and accuracy class are mandatory. Unknown rights or unverified geometry block manufacturer-accurate publication.

@@ -38,3 +38,14 @@
 ## Release gate
 
 Any critical blocker affecting product identity, geometry, rights or compatibility prevents a manufacturer-accurate PoC claim. Use a clearly labelled demo or proxy mode until evidence is available.
+
+## HO-ARCH-01-R1 limitations
+
+- pCon.box was not fully interacted with programmatically; screenshots and public entry point only.
+- No public pCon API, export automation or permission for automated access verified.
+- Supplied DWG header is AC1027, but geometry, units, coordinate system, layers and dimensions are unvalidated.
+- Product images are references, not source geometry. Gemini-generated image is concept-only.
+- Archive contains no verified GLB/FBX/USDZ/PBOX export.
+- Asset ownership and derivative/distribution rights not established.
+- Manufacturer page says current technical specifications and options should be confirmed with current technical documentation or an authorized representative.
+- Configurator journey is architecture/UX specification only; no working configurator, CAD importer, AI design agent or renderer exists.

@@ -72,3 +72,9 @@ This chapter is documentation-only. There is no application runtime to install y
 ## Product disclaimer
 
 The supplied HTML prototypes are demonstrations, not production systems. Their sample catalog records are demo records. UI badges and prototype QA labels are not evidence of validated manufacturer geometry, compatibility or render quality.
+
+## HO-ARCH-01-R1: Hushfree M baseline
+
+First reference product: Hushfree M. Official product facts, source limits and finish families: PRODUCT_PROFILE_HUSHFREE_M.md. Target journey: CONFIGURATOR_WORKFLOW.md. Source inventory and SHA-256: ASSET_REGISTER.md.
+
+Official page: https://hushoffice.com/pl/produkty/hushfree-m/ . Configurator reference: https://box.pcon-solutions.com/ . pCon is treated as an observed manual workflow only. No public API, automated export, account entitlement or redistribution rights have been verified.

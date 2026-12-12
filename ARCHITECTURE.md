@@ -225,3 +225,17 @@ A project-generated proxy must never be presented as manufacturer CAD. The HO-P0
 - Retention periods for session transcripts, leads, renders and audit events.
 - Legal rights for manufacturer models, textures, fonts and generated outputs.
 - Numeric tolerances for geometry, dimensions, color and visual QA.
+
+## 9. HO-ARCH-01-R1: Hushfree M configurator architecture
+
+Hushfree M is the first reference product. Target journey: select product, inspect interior, choose validated options, describe intent, receive structured AI proposal, run deterministic validation, preview, render and obtain human approval.
+
+New modules: Product Configurator Bridge (no assumed pCon API); CAD Import Pipeline (quarantine and inspect untrusted files); Product Geometry Registry (immutable approved geometry versions); Interior Configuration Engine (candidate placements); AI Design Agent (typed suggestions only); Protected Geometry Layer (enclosure, frame, glass, door and technical zones); Configuration Rules Engine (deterministic compatibility); Project Approval Workflow (human decisions).
+
+Source hierarchy: current manufacturer technical documentation and approved rule tables; manufacturer-supplied CAD/3D with revision and rights evidence; official product page for high-level facts; supplied pCon screenshots as observed UI only; user images as design references; AI images as concept only. Conflicts go to product owner; do not silently reconcile.
+
+AI returns a schema-validated proposal with intent, component operations, target IDs, candidate catalogue IDs, constraints, assumptions and required rule checks. Unknown IDs, protected geometry edits, unsupported operations or missing evidence produce REVIEW_REQUIRED or REJECTED. AI cannot modify product truth.
+
+Each scene references product revision, geometry asset/version, dimensions/units, coordinate system, material IDs, component placements, ruleset version, camera, environment, renderer profile and source hashes. Submitted scenes are immutable. Accuracy classes: CONCEPT, REFERENCE, ENGINEERING_CANDIDATE, MANUFACTURER_APPROVED. AI cannot promote an asset. Manufacturer-accurate output requires rights, approved geometry, product rules, dimensional validation and QA.
+
+pCon screenshots show a manual workflow and menu items DWG, FBX, 3DS, USDZ, GLB and PBOX. They do not prove API access, automation rights, stable identifiers or successful downloads. Initial integration remains manual import/export pending confirmation.

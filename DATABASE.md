@@ -80,3 +80,9 @@ Retention periods for transcripts, lead data, renders and audit events are open 
 - Production schema changes require a backup / recovery plan and reviewed migration.
 - Never point HushOffice migrations at a Nexora or YourSauna database.
 - No database or connection string is created in HO-ARCH-01.
+
+## 8. HO-ARCH-01-R1: configurator entities
+
+Proposed entities, no migration created: ProductRevision (revision, source, approval); ConfigurationSchema (revision, version, constraints); ConfigurationOption (code, type, material/accessory, allowed values); ConfigurationSession (product revision, selections); DesignProposal (prompt, operations, assumptions, status, model metadata); ComponentPlacement (scene, component, transform, constraints); ProtectedZone (product revision, zone type, geometry reference, restriction); CompatibilityRule (ruleset, predicate, result, evidence, owner); CADImportJob (source asset, format, toolchain, validation); AssetRightsEvidence (owner, permitted uses, territory, expiry, evidence, status); ProductProject (owner, configuration and approval state).
+
+Every configuration and scene retains immutable product revision, ruleset and asset-version references. Binary CAD, textures and renders belong in object storage; metadata, hashes and relationships belong in PostgreSQL.

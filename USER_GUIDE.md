@@ -46,3 +46,9 @@ The supplied prototype's procedural models and UI QA badges are demonstrative on
 ## 5. Availability
 
 This guide describes target workflows. The current repository contains architecture documentation and a static preview, not a running customer application.
+
+## 6. Hushfree M configurator journey (target)
+
+Select Hushoffice → Hushfree → Hushfree M. Inspect exterior/interior in interactive 3D. Choose only options in the approved configuration schema. Describe an idea in PL/EN/DE/FR. Review the AI's structured proposal and assumptions. Run compatibility and protected-geometry validation. Inspect the candidate preview, request a render, review QA and obtain consultant/manufacturer approval where required. Export/share only the approved project package.
+
+Official product page describes capacity 1-4 persons, external dimensions 2210 × 1390 × 2300 mm and removable furniture. Current options must be confirmed against current manufacturer data. pCon screenshots show a manual workflow, not a live integration. This is a target workflow, not an implemented application.

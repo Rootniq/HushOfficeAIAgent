@@ -76,3 +76,7 @@ Security tests must cover authorization boundaries, tenant/environment isolation
 ## 10. Open items
 
 Threat model, retention schedule, identity provider, hosting controls, incident response contacts and formal legal/IP review must be completed before Production.
+
+## 8. HO-ARCH-01-R1: CAD and AI security
+
+Treat DWG, GLB, FBX, USDZ, 3DS and PBOX as untrusted input. Quarantine before parsing; enforce size/type/decompression limits; scan for malware; use isolated conversion workers with no unnecessary network. Never execute embedded scripts, macros, external references or linked resources. Record uploader, source, timestamp, original name, SHA-256, parser/converter version, rights evidence and validation report. Use least privilege and short-lived signed URLs. Do not automate pCon or use credentials without explicit authorization and terms review. AI cannot alter protected geometry, approved catalogue, compatibility rules, pricing or rights. Validate AI output against a versioned schema and deterministic rules. Unknown rights block publication or external sharing.

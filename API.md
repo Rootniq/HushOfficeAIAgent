@@ -99,3 +99,20 @@ Do not include stack traces, SQL, secrets, internal URLs or raw provider errors 
 ## 7. External adapters
 
 AI, speech, identity, storage and rendering integrations must be isolated behind server-side adapters. Provider-specific request/response types must not leak into the core domain contracts.
+
+## 8. HO-ARCH-01-R1: configurator contracts
+
+Proposed only, not deployed:
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /api/v1/catalog/products/{productId}/configuration-schema | Versioned options and constraints |
+| GET | /api/v1/catalog/products/{productId}/assets | Approved geometry/material references |
+| POST | /api/v1/configurations/{id}/proposals | Interpret user design intent |
+| POST | /api/v1/configurations/{id}/validate | Validate options and component operations |
+| POST | /api/v1/configurations/{id}/scenes | Create immutable scene spec |
+| POST | /api/v1/assets/import-jobs | Quarantine and inspect authorized CAD/interchange file |
+| GET | /api/v1/assets/import-jobs/{jobId} | Import validation status |
+| POST | /api/v1/projects/{id}/approval-events | Record human approval/rejection |
+
+AI proposal payload contains schema version, product ID/revision, configuration ID, locale, user intent and allowed operation classes. Response contains proposal ID, status, operations, assumptions, required rule checks and explanation. AI output is untrusted. Server schema validation and deterministic product rules run before scene assembly. APPROVED is not an AI response status. No undocumented pCon endpoints or unauthorized browser automation.

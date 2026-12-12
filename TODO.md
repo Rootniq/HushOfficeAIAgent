@@ -30,3 +30,15 @@
 ## Later chapters
 
 See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database or application implementation while HO-ARCH-01 is still open.
+
+## HO-ARCH-01-R1 product evidence backlog
+
+- [ ] Obtain manufacturer-approved Hushfree M CAD/GLB/FBX and current revision.
+- [ ] Obtain written rights for processing, conversion, rendering and customer distribution.
+- [ ] Validate DWG layers, units, origin, scale, assemblies and geometry in isolated tooling.
+- [ ] Obtain authoritative component IDs, finish codes and variant definitions.
+- [ ] Obtain formal furniture/accessory compatibility and clearance rules.
+- [ ] Confirm pCon API/export capabilities, contractual permissions and stable IDs.
+- [ ] Define dimensional tolerances and visual QA acceptance with product owner.
+- [ ] Validate interior placement and technical/service zones.
+- [ ] Implement schema-constrained AI proposals only after evidence and architecture gates.

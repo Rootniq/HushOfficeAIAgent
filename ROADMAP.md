@@ -62,3 +62,18 @@
 ## Change control
 
 A roadmap change requires an explicit decision record. Do not start a later chapter to work around an unresolved blocker in an earlier chapter.
+
+## HO-ARCH-01-R1: Hushfree M product baseline
+
+- [x] Record Hushfree M as first reference product.
+- [x] Capture official product facts and pCon UI observations with evidence limits.
+- [x] Inventory supplied files and SHA-256 checksums.
+- [x] Define AI proposal, protected geometry and deterministic validation boundaries.
+- [x] Update documentation and standalone HTML preview.
+- [ ] Obtain current manufacturer CAD/3D and formal configuration matrix.
+- [ ] Confirm asset rights for processing, derivatives, rendering and customer distribution.
+- [ ] Validate CAD units, coordinates, assemblies and dimensional tolerances.
+- [ ] Confirm pCon integration options, account rights and export automation.
+- [ ] Complete architecture review and Sandbox UAT.
+
+Next chapter remains HO-ENV-01, blocked until HO-ARCH-01 review, asset-rights and evidence gates are accepted.
