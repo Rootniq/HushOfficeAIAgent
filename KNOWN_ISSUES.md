@@ -59,3 +59,12 @@ Any critical blocker affecting product identity, geometry, rights or compatibili
 - Vercel Production can publish the static preview after a main merge. This is not an application backend release.
 - No auth signing secret, AI provider key, ElevenLabs key, object storage or rendering worker credentials are configured.
 - Connection strings are direct Neon endpoints; pooled connection strategy must be evaluated before high concurrency serverless workloads.
+
+## HO-DB-01 known limitations
+
+- Database schema is provisioned, but the application API does not yet set transaction-local `app.tenant_id` / `app.user_id`; do not expose database credentials to browsers or connect a live tenant workflow before HO-SEC-01.
+- RLS is defense-in-depth and relies on a trusted server to set tenant context only after authentication and membership checks.
+- Authentication provider integration, tenant bootstrap flow and role assignment workflow are not implemented.
+- No production product catalogue data, official CAD assets or customer data have been seeded.
+- Retention, deletion, redaction and backup/restore runbooks remain pending.
+- Connection strings are direct Neon endpoints; pooled connection strategy must be evaluated before high concurrency serverless workloads.

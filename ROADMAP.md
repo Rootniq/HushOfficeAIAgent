@@ -99,3 +99,17 @@ Next chapter remains HO-ENV-01, blocked until HO-ARCH-01 review, asset-rights an
 - [ ] Apply application schema after HO-DB-01.
 
 **Next chapter:** HO-DB-01, persistent domain schema and versioned migrations.
+
+## HO-DB-01: Domain schema and persistence baseline
+
+- [x] Create versioned PostgreSQL domain schema for identity, tenant membership, product catalogue, assets, sessions, leads, configuration, rendering, QA, approvals, integrations and audit.
+- [x] Add composite tenant foreign keys and indexes.
+- [x] Enable and FORCE RLS on tenant-scoped tables.
+- [x] Apply branch-specific least-privilege grants and revoke broad default privileges.
+- [x] Seed baseline RBAC role definitions.
+- [x] Apply migration to Sandbox first, validate, then apply identical schema to Production.
+- [x] Verify schema parity, role grants, RLS visibility and cross-tenant rejection.
+- [ ] Implement server-side tenant context establishment and auth membership checks in application API.
+- [ ] Add transactional migration runner and integration tests in runtime.
+
+**Next chapter:** HO-SEC-01, server-side security, authentication boundary and tenant-context enforcement.

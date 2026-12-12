@@ -81,3 +81,19 @@ Status: Accepted. Same variable names across environments, distinct values and t
 ## ADR-HO-ENV-01-04: Vercel Hobby deployment limitation
 
 Status: Accepted with constraint. Deployment policy controls require Pro. Automatic Git deployments remain active; main merges may create a Production deployment of the static preview. The app runtime remains unimplemented and no Production application release is implied.
+
+## ADR-HO-DB-01-01: Initial domain persistence model
+
+Status: Accepted. The initial schema stores product catalogue, assets/provenance, customer sessions, requirements, leads, configurations, proposals, render jobs, QA, approvals, integrations and audit events in PostgreSQL. JSONB is reserved for variable payloads and versioned structures; identity, relationships, statuses and searchable dimensions remain relational.
+
+## ADR-HO-DB-01-02: Tenant isolation
+
+Status: Accepted. Tenant-owned rows use `tenant_id`, FORCE RLS and transaction-local `app.tenant_id`; user self-scope uses `app.user_id`. Composite foreign keys prevent a row from referencing another tenant's parent record. The API must authenticate and verify membership before setting context.
+
+## ADR-HO-DB-01-03: Runtime privilege separation
+
+Status: Accepted. Catalog data is read-only to runtime roles; operational tenant tables are read/write; audit is append-only; migration history and integration/environment configuration are admin-only. Default grants are revoked for future tables and sequences.
+
+## ADR-HO-DB-01-04: Sandbox-first migration promotion
+
+Status: Accepted. Apply and validate migrations in Sandbox before Production. Both branches currently hold identical schema version 0001 and identical seeded RBAC role definitions.

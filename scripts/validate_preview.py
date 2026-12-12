@@ -5,6 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "preview" / "index.html"
 ENV_HTML = ROOT / "preview" / "environment.html"
+DB_HTML = ROOT / "preview" / "database.html"
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
     "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
@@ -49,6 +50,8 @@ def main():
 
     if not ENV_HTML.exists():
         errors.append("preview/environment.html is missing")
+    if not DB_HTML.exists():
+        errors.append("preview/database.html is missing")
     else:
         env_source = ENV_HTML.read_text(encoding="utf-8")
         if not env_source.lstrip().lower().startswith("<!doctype html>"):
@@ -65,7 +68,7 @@ def main():
     if errors:
         print("\n".join(f"FAIL: {error}" for error in errors))
         return 1
-    print("PASS: architecture and environment previews plus required documentation")
+    print("PASS: architecture, environment and database previews plus required documentation")
     return 0
 
 if __name__ == "__main__":

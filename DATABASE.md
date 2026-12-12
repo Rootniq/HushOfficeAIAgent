@@ -98,3 +98,17 @@ Every configuration and scene retains immutable product revision, ruleset and as
 - Runtime roles: `hushoffice_prod_app` on Production and `hushoffice_sandbox_app` on Sandbox, each read/write scoped to `hushoffice.public`.
 
 Connectivity verification on each branch returned the expected database, distinct runtime role and PostgreSQL 18.7. No application tables or migrations exist yet. Vercel stores branch-specific connection strings as sensitive environment variables; never copy values into this file or source control. The application schema, RLS and tenant policies belong to HO-DB-01.
+
+## 10. HO-DB-01: initial domain schema
+
+Migration: `database/migrations/0001_initial_domain_schema.sql`. Environment-specific grants: `database/grants/sandbox.sql` and `database/grants/production.sql`. RBAC seed: `database/seeds/0001_default_roles.sql`.
+
+The initial migration creates 36 tables spanning schema history; tenants, users, memberships and roles; products, revisions, variants, components, dimensions, materials, finishes, accessories and compatibility rules; geometry assets, versions, provenance, textures and scene presets; sessions, messages, requirements, consent, leads and consultant notes; configurations, placements and AI proposals; render jobs/artifacts, QA reports and approvals; integration/environment configuration and audit logs.
+
+Migration version `0001_initial_domain_schema` is recorded on both branches. Its repository blob SHA-256 fingerprint is `7acc187d1e54dfd08f150ee0738693546394650ae7ff60f2bb986cf966f1594e`.
+
+Both branches have 36 tables, 18 RLS-enabled and FORCE-RLS tables. The schema comparison is structurally identical; only branch-specific runtime-role ACL names differ. Catalog tables are read-only to runtime roles. Tenant operational tables are read/write. `schema_migrations`, `integration_configs` and `environment_configs` are inaccessible to runtime roles. Audit logs allow insert/select but not update/delete. Default privileges for future tables/sequences are revoked and must be explicitly granted by later migrations.
+
+The Sandbox and Production branches each contain six baseline roles in the `roles` table. No tenant, customer, lead, session or product records were seeded.
+
+RLS context uses transaction-local PostgreSQL settings `app.tenant_id` and `app.user_id`. The trusted application API must validate user membership before setting these values. RLS is defense-in-depth; direct client connections are not permitted. The server must set context inside each transaction and must never trust tenant IDs supplied by the browser without authorization.

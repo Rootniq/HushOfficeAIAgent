@@ -67,3 +67,7 @@ Provider-specific runbooks will be added after infrastructure is provisioned. An
 ## 8. Environment administration
 
 Use `ENVIRONMENT_REGISTRY.md` as the canonical variable and scope reference. Create/update sensitive values only in Vercel project Environment Variables. `DATABASE_URL` must be branch-specific; `APP_ENV` must be `sandbox` for Preview/Development and `production` for Production. Runtime credentials are branch-specific least-privilege roles; owner credentials are reserved for migrations. After any change, inspect target scopes, redeploy the affected environment and verify the current database/role without logging the connection string.
+
+## 9. Database migration administration
+
+Migrations are versioned under `database/migrations/`. Apply each migration to Sandbox first using the `hushoffice_owner` role, execute its verification scenarios, then apply the same SQL to Production. Apply the corresponding environment grant file after schema creation. Record the migration version and repository blob fingerprint in `schema_migrations`. Never use the application runtime role for DDL. Keep default privileges revoked; later migrations must explicitly grant required table permissions. Before release, confirm schema parity with Neon branch comparison.

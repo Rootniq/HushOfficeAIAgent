@@ -105,3 +105,13 @@ Preview and Development share the Sandbox database branch. Production receives o
 - Vercel deployment policy controls returned 403 pro_plan_required on Hobby. Automatic Git deployments remain active.
 - Neon rejected custom suspend-timeout and extended audit-log settings; provider defaults remain.
 - The Vercel Production target may publish the static preview after main merges; the application runtime is not yet implemented.
+
+## HO-DB-01 schema state
+
+- Migration version `0001_initial_domain_schema` is applied to both `production` and `sandbox` branches.
+- Both branches contain 36 application tables and 18 tables with RLS enabled and forced.
+- Structural schema comparison is identical; only branch-specific runtime-role ACL names differ.
+- Six baseline RBAC role definitions are seeded in both branches.
+- No tenant, customer, lead, session or product records are seeded.
+- Runtime roles have least-privilege table grants; default privileges for future tables/sequences are revoked and must be explicitly granted by each later migration.
+- Tenant RLS context is not yet wired to an application API. See HO-SEC-01 before enabling live tenant operations.
