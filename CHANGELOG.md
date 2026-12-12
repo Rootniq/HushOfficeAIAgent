@@ -27,3 +27,11 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added supplied archive inventory with SHA-256 checksums.
 - Updated standalone architecture/configurator HTML preview.
 - No runtime application, provider integration, database or deployment was created.
+
+## Unreleased / HO-ENV-01
+
+- Provisioned dedicated Neon project `hushoffice-ai-platform` in `aws-eu-central-1` on PostgreSQL 18.
+- Created separate `production` and `sandbox` branches and distinct least-privilege runtime roles.
+- Configured Vercel `DATABASE_URL` as separate sensitive values for Production and Preview/Development, plus scoped `APP_ENV` markers.
+- Added canonical environment registry and standalone environment dashboard.
+- Verified both branch connections and runtime role identities.

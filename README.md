@@ -82,3 +82,7 @@ Official page: https://hushoffice.com/pl/produkty/hushfree-m/ . Configurator ref
 ## Local validation
 
 Run `python3 scripts/validate_preview.py` to validate the standalone preview and required documentation files. The deployable static entry point is `preview/index.html`.
+
+## Environment baseline
+
+The dedicated Neon project, Production/Sandbox branches, branch-specific runtime roles and Vercel environment variable scopes are recorded in [ENVIRONMENT_REGISTRY.md](ENVIRONMENT_REGISTRY.md). Secret values remain in Vercel and are not stored in Git. The database is provisioned but the application schema is not yet migrated.

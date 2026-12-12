@@ -63,3 +63,7 @@ Rules must be versioned, deterministic and testable. Changes require:
 ## 7. Backup, recovery and incident handling
 
 Provider-specific runbooks will be added after infrastructure is provisioned. Any incident involving exposed secrets, customer data or unapproved product assets must be recorded and escalated to the designated owner.
+
+## 8. Environment administration
+
+Use `ENVIRONMENT_REGISTRY.md` as the canonical variable and scope reference. Create/update sensitive values only in Vercel project Environment Variables. `DATABASE_URL` must be branch-specific; `APP_ENV` must be `sandbox` for Preview/Development and `production` for Production. Runtime credentials are branch-specific least-privilege roles; owner credentials are reserved for migrations. After any change, inspect target scopes, redeploy the affected environment and verify the current database/role without logging the connection string.

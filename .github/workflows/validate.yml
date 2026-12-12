@@ -31,7 +31,7 @@ jobs:
               "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
               "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
               "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
-              "preview/index.html", "scripts/validate_preview.py"
+              "preview/index.html", "preview/environment.html", "scripts/validate_preview.py", "ENVIRONMENT_REGISTRY.md"
           ]
           for path in paths:
               url = f"https://api.github.com/repos/{repo}/contents/{path}?ref={ref}"

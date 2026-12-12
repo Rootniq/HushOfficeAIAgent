@@ -80,3 +80,11 @@ Exact provider-specific commands and runbooks are deferred until the infrastruct
 ## Static architecture preview
 
 The standalone entry point is `preview/index.html`. It has no build step or external runtime dependencies. The Vercel project should use repository root directory `preview`, no framework, and serve the directory as static output. Preview deployments only; do not promote to Production until the application and release gates are approved.
+
+## HO-ENV-01 provisioned environments
+
+Vercel project `hushoffice-ai-visual-studio` uses `preview/` as its static root and FRA1 for future functions. Git integration automatically deploys pushes; use one completed commit per chapter. The Vercel Hobby plan does not expose deployment policy controls, so production-branch deployments cannot be selectively disabled through the available project API. A main merge may publish the static preview page, not the application runtime.
+
+Neon project `hushoffice-ai-platform` (PostgreSQL 18.7, `aws-eu-central-1`) contains `production` and `sandbox` branches. Vercel Production `DATABASE_URL` points to `hushoffice_prod_app` on Production. Preview and Development `DATABASE_URL` point to `hushoffice_sandbox_app` on Sandbox. Exact connection strings are stored as sensitive Vercel variables only.
+
+Run `python3 scripts/validate_preview.py` for repository/preview structure checks. Database connectivity has been verified independently against both branches. Schema migrations are not yet present; do not treat an empty database as application-ready.

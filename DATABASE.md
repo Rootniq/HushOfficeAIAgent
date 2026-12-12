@@ -86,3 +86,15 @@ Retention periods for transcripts, lead data, renders and audit events are open 
 Proposed entities, no migration created: ProductRevision (revision, source, approval); ConfigurationSchema (revision, version, constraints); ConfigurationOption (code, type, material/accessory, allowed values); ConfigurationSession (product revision, selections); DesignProposal (prompt, operations, assumptions, status, model metadata); ComponentPlacement (scene, component, transform, constraints); ProtectedZone (product revision, zone type, geometry reference, restriction); CompatibilityRule (ruleset, predicate, result, evidence, owner); CADImportJob (source asset, format, toolchain, validation); AssetRightsEvidence (owner, permitted uses, territory, expiry, evidence, status); ProductProject (owner, configuration and approval state).
 
 Every configuration and scene retains immutable product revision, ruleset and asset-version references. Binary CAD, textures and renders belong in object storage; metadata, hashes and relationships belong in PostgreSQL.
+
+## 9. HO-ENV-01: provisioned Neon infrastructure
+
+- Project: `hushoffice-ai-platform`, ID `soft-wave-99374557`.
+- Region: `aws-eu-central-1`; PostgreSQL 18.7.
+- Database: `hushoffice`.
+- Production branch: `br-raspy-meadow-bhvz2l40`, default branch.
+- Sandbox branch: `br-mute-wind-bhpolefe`, cloned from the clean Production branch before migrations or application data.
+- Migration/admin role: `hushoffice_owner` (not for application runtime).
+- Runtime roles: `hushoffice_prod_app` on Production and `hushoffice_sandbox_app` on Sandbox, each read/write scoped to `hushoffice.public`.
+
+Connectivity verification on each branch returned the expected database, distinct runtime role and PostgreSQL 18.7. No application tables or migrations exist yet. Vercel stores branch-specific connection strings as sensitive environment variables; never copy values into this file or source control. The application schema, RLS and tenant policies belong to HO-DB-01.

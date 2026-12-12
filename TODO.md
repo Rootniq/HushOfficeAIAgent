@@ -42,3 +42,11 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Define dimensional tolerances and visual QA acceptance with product owner.
 - [ ] Validate interior placement and technical/service zones.
 - [ ] Implement schema-constrained AI proposals only after evidence and architecture gates.
+
+## HO-ENV-01 follow-up
+
+- [ ] Configure GitHub branch protection/rulesets when the plan/API permits.
+- [ ] Upgrade Vercel plan or choose a supported release-control pattern before production application releases.
+- [ ] Add app-specific auth, AI, storage and render-worker variables only when those adapters are implemented.
+- [ ] Add database schema and RLS policies in HO-DB-01.
+- [ ] Evaluate pooled Neon connections before enabling high-concurrency serverless database access.

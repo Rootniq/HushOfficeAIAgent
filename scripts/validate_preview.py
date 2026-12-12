@@ -4,11 +4,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "preview" / "index.html"
+ENV_HTML = ROOT / "preview" / "environment.html"
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
     "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
     "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
     "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
+    "ENVIRONMENT_REGISTRY.md",
 ]
 
 class PreviewParser(HTMLParser):
@@ -42,13 +44,28 @@ def main():
             errors.append(f"Tab/panel mismatch: tabs={parser.tabs}, panels={parser.panels}")
         if parser.external_refs:
             errors.append(f"External runtime dependencies found: {parser.external_refs}")
+        if "environment.html" not in source:
+            errors.append("Architecture preview does not link to environment preview")
+
+    if not ENV_HTML.exists():
+        errors.append("preview/environment.html is missing")
+    else:
+        env_source = ENV_HTML.read_text(encoding="utf-8")
+        if not env_source.lstrip().lower().startswith("<!doctype html>"):
+            errors.append("Environment preview HTML5 doctype missing")
+        if "DATABASE_URL" not in env_source or "hushoffice_sandbox_app" not in env_source:
+            errors.append("Environment preview is missing expected environment state")
+        if "src=\"http" in env_source or "href=\"http" in env_source:
+            errors.append("Environment preview has external runtime dependencies")
+
     for doc in REQUIRED_DOCS:
         if not (ROOT / doc).exists():
             errors.append(f"Required documentation missing: {doc}")
+
     if errors:
         print("\n".join(f"FAIL: {error}" for error in errors))
         return 1
-    print("PASS: standalone preview and required documentation structure")
+    print("PASS: architecture and environment previews plus required documentation")
     return 0
 
 if __name__ == "__main__":
