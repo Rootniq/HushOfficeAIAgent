@@ -52,3 +52,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Applied migration 0002 to Sandbox and Production and recorded the same migration fingerprint.
 - Defined provider-agnostic OIDC + PKCE, session cookie, CSRF, CORS, headers, rate-limit and RBAC controls.
 - Added security workflow preview and authentication documentation. No OIDC provider credentials or live staff login were configured.
+
+## Unreleased / HO-BASE-01
+
+- Added Next.js 16.4 / React 19.3 web runtime in apps/web, pinned to Node.js 22.
+- Added liveness and read-only database readiness endpoints with branch-role verification.
+- Added responsive platform dashboard and runtime health panel.
+- Added security response headers and environment/role mapping unit tests.
+- Extended GitHub Actions to install dependencies, run tests and build the app.
+- OIDC remains disabled; no customer CRUD, AI provider or rendering worker is active.

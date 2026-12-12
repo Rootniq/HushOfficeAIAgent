@@ -150,3 +150,12 @@ No production customer data was used. Six static RBAC role definitions are seede
 | SEC-010 | CSRF/CORS/security headers | SPECIFIED, runtime validation in HO-BASE-01 |
 
 No live staff credentials were issued. No tenant/user fixture remains after tests.
+
+## 12. HO-BASE-01 runtime validation
+
+- Node.js 22 runtime pinned in `.nvmrc` and Vercel project configuration.
+- Unit tests cover allowed APP_ENV values, branch-specific expected runtime roles, missing DATABASE_URL and fail-closed OIDC configuration.
+- GitHub Actions installs dependencies, runs `npm test` and `npm run build` in apps/web.
+- `/api/health` must return 200 without exposing environment secrets.
+- `/api/health/ready` must return 200 only when DATABASE_URL connects, expected runtime role matches APP_ENV and PostgreSQL major is 18; otherwise 503.
+- Sandbox Preview must report database connected and role scope verified; Production readiness is checked only on the Production target after merge.

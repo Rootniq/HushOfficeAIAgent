@@ -77,3 +77,12 @@ Any critical blocker affecting product identity, geometry, rights or compatibili
 - app.user_id and app.tenant_id transaction context must be set by a trusted server after token verification and active membership checks. This integration is pending HO-BASE-01.
 - CSRF, CORS, CSP, HSTS and distributed rate limiting are specified but not yet enforced by an application runtime.
 - MFA enforcement depends on provider claims and organization policy; no provider configuration exists.
+
+## HO-BASE-01 known limitations
+
+- The application runtime is a foundation dashboard, not the complete Sales & Product Studio or 3D Copilot.
+- OIDC credentials are not configured and staff login remains disabled.
+- No tenant-facing CRUD endpoints are exposed. The database readiness route is read-only and does not establish tenant context.
+- CSP nonce integration, CSRF, CORS allowlist, distributed rate limiting and redacted structured logging remain pending.
+- npm package versions are pinned in package.json, but a lockfile has not yet been generated because the available authoring environment has no npm registry connectivity. CI and Vercel perform network-enabled installs; reproducible lockfile is a follow-up.
+- No AI provider, storage adapter, render worker or product CAD importer is connected.

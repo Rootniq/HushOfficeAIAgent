@@ -94,3 +94,7 @@ HO-DB-01 adds the versioned domain schema, tenant-scoped persistence, row-level 
 ## Security foundation
 
 HO-SEC-01 adds server-managed auth sessions, tenant invitations, role-gated invitation policies and the OIDC security contract. See AUTHENTICATION.md. Provider credentials remain unconfigured; the existing demo role selector is not a production identity mechanism.
+
+## Application runtime baseline
+
+The web runtime now lives in `apps/web`, using Next.js 16.4, React 19.3 and Node.js 22. Vercel root directory is moved to `apps/web`. The first runtime exposes liveness and read-only database readiness endpoints; it does not expose customer data or staff login. Run `npm install`, `npm test`, `npm run build` and `npm run dev` from `apps/web`.

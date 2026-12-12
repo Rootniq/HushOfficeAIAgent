@@ -58,3 +58,7 @@ Official product page describes capacity 1-4 persons, external dimensions 2210 Ã
 The kiosk customer journey does not require account creation and must not collect personal data at session start. Microphone use requires explicit consent; raw audio is not stored by default. Contact details are collected only at the Summary & Handoff step with explicit contact consent.
 
 Consultant and Administrator access in the supplied MVP prototype uses a demonstrational role selector. It is not production authentication and must not be used to protect live customer data. Production staff access will use the configured OIDC provider, tenant membership and server-side RBAC. Until provider credentials and the runtime callback are configured, staff login remains disabled.
+
+## 8. Runtime dashboard
+
+The initial Visual Studio home screen displays module maturity, environment label, database readiness and staff-authentication state. It is an engineering/control-plane landing page, not yet the customer kiosk or 3D configurator. A green database status confirms only read-only connectivity and the correct environment role; it does not mean customer workflows or authentication are live.

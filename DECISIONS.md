@@ -109,3 +109,15 @@ Status: Accepted. Browser receives only a secure opaque __Host- cookie. Server p
 ## ADR-HO-SEC-01-03: Tenant invitations require tenant admin role
 
 Status: Accepted. Database RLS requires an active membership with tenant_admin or platform_admin role for invitation operations. API must repeat authorization checks and validate the target role.
+
+## ADR-HO-BASE-01-01: Next.js web runtime
+
+Status: Accepted. Use Next.js 16.4 App Router with React 19.3 and Node.js 22. The web runtime is under apps/web and deployed by the existing Vercel project in FRA1. The modular domain architecture and separate rendering worker remain unchanged.
+
+## ADR-HO-BASE-01-02: Neon serverless HTTP driver for readiness
+
+Status: Accepted. Use @neondatabase/serverless for server-side read-only readiness checks. The browser never receives the connection string. Transactional tenant operations require a separate trusted server transaction wrapper before implementation.
+
+## ADR-HO-BASE-01-03: Fail-closed runtime state
+
+Status: Accepted. Unknown APP_ENV, missing DATABASE_URL, mismatched runtime role, wrong PostgreSQL major or missing OIDC configuration never silently falls back to another environment or demo identity.

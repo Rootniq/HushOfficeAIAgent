@@ -95,3 +95,7 @@ OIDC issuer, client ID/secret, callback URI, scopes and session secret are regis
 - [ ] CSRF/CORS/security headers/rate limiting enforced
 - [ ] E2E tests for invalid tokens, role boundaries, tenant isolation, expiry and revocation
 - [ ] Sandbox UAT and security review
+
+## 11. HO-BASE-01 runtime state
+
+The runtime dashboard reports authentication as DISABLED until OIDC issuer, client ID, client secret and redirect URI are present. No login, callback or logout handler is exposed in this chapter. The demo role selector is not present in the production runtime. The secure callback, cookie/session lifecycle and transaction-local tenant context remain implementation gates.

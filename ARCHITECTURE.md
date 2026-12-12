@@ -239,3 +239,11 @@ AI returns a schema-validated proposal with intent, component operations, target
 Each scene references product revision, geometry asset/version, dimensions/units, coordinate system, material IDs, component placements, ruleset version, camera, environment, renderer profile and source hashes. Submitted scenes are immutable. Accuracy classes: CONCEPT, REFERENCE, ENGINEERING_CANDIDATE, MANUFACTURER_APPROVED. AI cannot promote an asset. Manufacturer-accurate output requires rights, approved geometry, product rules, dimensional validation and QA.
 
 pCon screenshots show a manual workflow and menu items DWG, FBX, 3DS, USDZ, GLB and PBOX. They do not prove API access, automation rights, stable identifiers or successful downloads. Initial integration remains manual import/export pending confirmation.
+
+## 10. HO-BASE-01 application runtime
+
+The initial web runtime is a Next.js App Router application under `apps/web`, React 19.3, Node.js 22 and Vercel FRA1. It is the Presentation/Application entry point only; domain services remain modular and the Rendering Worker remains separate.
+
+Initial routes: `/` platform readiness dashboard; `/api/health` liveness; `/api/health/ready` read-only Neon connectivity and expected branch-role check. The readiness route returns only safe status fields, never host, database name, user name, connection string or SQL error. It returns 503 when APP_ENV is unknown, DATABASE_URL is absent, runtime role mismatches the environment, or PostgreSQL major is not 18.
+
+The runtime has no customer CRUD, no AI provider calls, no rendering jobs and no staff login. OIDC is fail-closed and remains disabled until provider configuration and HO-SEC runtime integration are complete. No database credential is exposed to client components.

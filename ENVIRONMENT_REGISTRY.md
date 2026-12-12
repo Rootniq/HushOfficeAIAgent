@@ -133,3 +133,14 @@ The following variables are registered but not configured. Do not enable staff l
 | AUTH_REQUIRE_MFA | plain | Require provider MFA claim | PENDING security policy |
 
 HO-SEC-01 migration 0002 is applied to both branches. The database now contains 38 tables and 20 FORCE-RLS tables, including auth_sessions and tenant_invitations. No OIDC secrets or provider credentials have been stored.
+
+## HO-BASE-01 runtime configuration
+
+- Vercel root directory: `apps/web`.
+- Framework: Next.js 16.4 / React 19.3.
+- Node.js: 22.x.
+- Build: `npm install` then `npm run build`.
+- Runtime region: FRA1.
+- Existing APP_ENV and DATABASE_URL mappings are unchanged: Preview/Development → Sandbox; Production → Production.
+- No OIDC variables have been populated. The app deliberately reports staff authentication as disabled.
+- Readiness route verifies the expected branch-specific runtime role and PostgreSQL major 18 without exposing database identity or secrets.
