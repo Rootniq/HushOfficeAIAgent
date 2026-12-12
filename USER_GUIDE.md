@@ -1,0 +1,48 @@
+# User Guide
+
+**Status:** planned user workflows based on the Sales & Product Studio PRD and Enterprise 3D Copilot brief. Production screens are not yet implemented.
+
+## 1. Visitor: Sales & Product Studio
+
+1. Choose PL, EN, DE or FR.
+2. Start a text session, or select voice mode and explicitly grant microphone permission.
+3. Answer questions about use case, number of users, acoustic needs, equipment, finish and expected timeline.
+4. Review the live requirements profile.
+5. Review the deterministic product match and its reasons.
+6. If information is missing, a product does not match or custom equipment is requested, follow the clarification or consultant handoff path.
+7. Review the product visualization, clearly marked DEMO until approved product data is connected.
+8. Download the session summary in HTML or JSON.
+9. Optionally submit contact details with explicit contact consent.
+
+The kiosk's default inactivity timeout in the PRD is 180 seconds. A timeout ends and clears the active session and releases speech / 3D resources.
+
+## 2. Visitor: Enterprise 3D Copilot
+
+1. Select an available product model.
+2. Select only approved material and accessory options.
+3. Inspect the 3D preview using supported camera controls.
+4. Generate a visualization request.
+5. Review the render and its QA status.
+6. A REVIEW result requires a human decision. A FAIL result cannot be released as approved.
+
+The supplied prototype's procedural models and UI QA badges are demonstrative only.
+
+## 3. Consultant
+
+1. Open the Consultant area using an authenticated account.
+2. Filter sessions by status.
+3. Review the requirements, transcript and consent evidence permitted by role.
+4. Take ownership of a handoff session.
+5. Add an internal note.
+6. Resolve questions with the customer and record the outcome through the approved workflow.
+
+## 4. Data and privacy
+
+- Voice capture requires explicit microphone permission.
+- Raw audio is not stored by default according to the PRD.
+- Contact details are optional and require separate consent.
+- Do not enter confidential or sensitive information into an unapproved demo environment.
+
+## 5. Availability
+
+This guide describes target workflows. The current repository contains architecture documentation and a static preview, not a running customer application.

@@ -1,0 +1,64 @@
+# Roadmap
+
+**Current chapter:** HO-ARCH-01  
+**Current status:** Architecture and repository baseline being documented.  
+**Planning rule:** One chapter = one branch = one PR = one final Preview = one validation and Sandbox UAT.
+
+## Delivery sequence
+
+| Order | Chapter | Scope | Status / exit condition |
+|---:|---|---|---|
+| 0 | HO-P0 Discovery | Product discovery, prototype audit, feasibility, source asset intake requirements | Discovery report supplied. Manufacturer asset and IP evidence remain open. |
+| 1 | HO-GOV-001 | Project governance, architecture and delivery standard | Accepted by project owner. |
+| 2 | HO-ARCH-01 | Architecture baseline, domain contracts, data model, docs, repository foundation and HTML preview | In progress. Close after documentation validation, Preview review and PR evidence. |
+| 3 | HO-ENV-01 | Canonical environment registry and isolated Sandbox / Production configuration | Blocked until architecture approval and provider/account setup decision. |
+| 4 | HO-DB-01 | Neon project, branch isolation, migrations and baseline schema | Blocked until HO-ARCH-01 and environment model are accepted. |
+| 5 | HO-DEP-01 | Vercel web project, deployment configuration and worker hosting boundary | Blocked until hosting and worker decisions are resolved. |
+| 6 | HO-SEC-01 | Authentication, authorization, secrets, privacy and audit controls | Depends on environment and identity decisions. |
+| 7 | HO-TEST-01 | CI, unit, integration, contract, visual and security test foundations | Depends on repository and application skeleton. |
+| 8 | HO-REPO-01 | Application skeleton, coding standards and module boundaries | Depends on architecture and test baseline. |
+| 9 | HO-BASE-01 | Running application shell and shared domain foundations | Depends on environment, database and security foundations. |
+| 10 | HO-SALES-01 | Sales & Product Studio workflow and deterministic recommendation | Requires approved product rules and data. |
+| 11 | HO-3D-01 | Approved asset registry and deterministic 3D assembly | Requires licensed manufacturer geometry and material data. |
+| 12 | HO-RENDER-01 | Render queue, worker, controlled compositing and artifact storage | Requires renderer and infrastructure selection. |
+| 13 | HO-QA-01 | Geometry, dimension, material and visual QA plus human approval | Requires reference assets and acceptance tolerances. |
+| 14 | HO-AI-01 | AI orchestration, multilingual intent parsing and provider adapters | Requires provider/security decisions and test fixtures. |
+| 15 | HO-INT-01 | External catalog, identity, speech and enterprise integrations | Depends on partner APIs and access approvals. |
+| 16 | HO-PILOT-01 | Single-product pilot, Sandbox UAT and controlled release candidate | Requires all pilot evidence and business approval. |
+
+## Current chapter: HO-ARCH-01
+
+### Included
+
+- Architecture baseline for both product experiences.
+- Separation of AI interpretation and deterministic product rules.
+- Domain entities and proposed API contracts.
+- Data ownership and asset provenance.
+- Security, privacy and QA boundaries.
+- Complete documentation set.
+- Standalone HTML architecture preview.
+
+### Excluded
+
+- Application runtime implementation.
+- Creation of Vercel / Neon / ElevenLabs resources.
+- Production AI credentials or live provider calls.
+- Ingestion of manufacturer assets.
+- Production rendering or claims of certified geometry.
+- Changes to Nexora or YourSauna.
+
+### Definition of Done
+
+- [ ] All 16 required documents exist and are internally consistent.
+- [ ] Source requirements are traceable to PRD, brief or HO-P0 audit.
+- [ ] Proposed decisions are clearly separated from approved decisions.
+- [ ] Standalone HTML preview is checked without external dependencies.
+- [ ] GitHub branch contains one coherent chapter commit.
+- [ ] One PR is open and reviewed.
+- [ ] Vercel Preview is available if a Vercel project is provisioned; otherwise the blocker is explicitly recorded.
+- [ ] Sandbox UAT evidence is recorded.
+- [ ] Merge readiness and GO / NO-GO decision are documented.
+
+## Change control
+
+A roadmap change requires an explicit decision record. Do not start a later chapter to work around an unresolved blocker in an earlier chapter.

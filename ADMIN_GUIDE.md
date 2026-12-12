@@ -1,0 +1,65 @@
+# Administrator Guide
+
+**Status:** target operational guide. Administrative application screens and production authentication are not implemented.
+
+## 1. Roles
+
+The PRD describes CONSULTANT and ADMIN roles. The architecture adds SERVICE_WORKER as a non-human service identity. Role assignment must be enforced by the server, not by a client-side selector.
+
+## 2. Catalog administration
+
+Before a product can be published:
+
+- verify product identity, SKU and revision;
+- attach approved variants, components, dimensions and materials;
+- attach compatibility rules and confirm rule ownership;
+- verify source evidence and product approval;
+- mark demo data explicitly;
+- record an audit event for every change.
+
+Do not publish sample records as real manufacturer products.
+
+## 3. Asset administration
+
+For every asset:
+
+- record source and rights evidence;
+- assign product and variant references;
+- specify units, coordinate system and dimensions;
+- calculate and verify SHA-256;
+- assign accuracy class;
+- run file, geometry and material validation;
+- obtain approval before making the asset selectable.
+
+Never promote project-generated proxy geometry to manufacturer CAD status without authoritative evidence.
+
+## 4. Rules administration
+
+Rules must be versioned, deterministic and testable. Changes require:
+
+- documented rationale;
+- named owner;
+- test cases for positive and negative outcomes;
+- review and approval;
+- audit record;
+- rollback or superseding version plan.
+
+## 5. Integrations and environment configuration
+
+- Configure providers through server-side adapters.
+- Use the canonical environment registry.
+- Keep Sandbox and Production secrets separate.
+- Never paste credentials into HTML, source control or chat-visible configuration.
+- Validate provider permissions and data-processing terms before activation.
+
+## 6. Render and QA operations
+
+- Monitor queue state, retries and worker health.
+- Preserve immutable scene and asset references.
+- Investigate failed geometry / dimension checks before retrying.
+- REVIEW requires a human reviewer.
+- Only authorized users may approve release artifacts.
+
+## 7. Backup, recovery and incident handling
+
+Provider-specific runbooks will be added after infrastructure is provisioned. Any incident involving exposed secrets, customer data or unapproved product assets must be recorded and escalated to the designated owner.

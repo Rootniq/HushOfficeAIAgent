@@ -1,0 +1,75 @@
+# Testing Strategy and Acceptance
+
+**Status:** test strategy for future implementation. No application test suite is present yet.
+
+## 1. Test layers
+
+| Layer | Scope | Evidence |
+|---|---|---|
+| Unit | RulesEngine, parsers, state transitions, validators | Automated test report |
+| Contract | API schemas, adapters and worker messages | Contract test results |
+| Integration | PostgreSQL, object storage, queue, AI adapter | Sandbox integration report |
+| Asset validation | GLB structure, dimensions, checksum, provenance | Asset validation report |
+| Geometry | Protected dimensions, doors, glazing and technical details | Numeric / structural comparison |
+| Visual regression | Camera, materials, output consistency | Reference captures and diffs |
+| Security | RBAC, secrets, consent, uploads and environment isolation | Security test report |
+| Performance | Session response, 3D interaction, render throughput | Measured benchmark |
+| UAT | Visitor, consultant and admin workflows | Signed Sandbox UAT checklist |
+
+## 2. PRD-derived MVP scenarios
+
+The supplied PRD's DiagnosticsRunner examples and acceptance requirements are the baseline for Sales & Product Studio:
+
+- Missing users_count or use_case_code returns INSUFFICIENT_DATA and handoff.
+- No published product within capacity returns NO_CATALOG_MATCH and handoff.
+- A capacity and use-case match returns an explainable candidate.
+- Unsupported standard equipment requires handoff.
+- Any custom_equipment entry requires consultant review.
+- Voice mode cannot start without explicit microphone consent.
+- Kiosk inactivity timeout defaults to 180 seconds.
+- Session summary can be exported as HTML and JSON.
+- Lead handoff requires explicit contact consent.
+- Demo catalog records remain marked is_demo=true.
+
+The PRD also names example demo SKUs DEMO-POD-01 and DEMO-MEET-02. They are fixtures only, not real catalog claims.
+
+## 3. 3D and rendering acceptance scenarios
+
+- Asset checksum matches the registered SHA-256.
+- Asset rights and provenance are present and approved.
+- Asset accuracy class is explicit.
+- Exact geometry claims require manufacturer CAD or an explicitly approved equivalent.
+- Dimensions, door structure, glazing and technical component placement remain within manufacturer-approved tolerances.
+- Materials and accessories are allowed by the active rule set.
+- Creative environment changes do not alter the protected product region.
+- A failed critical QA check blocks release.
+- REVIEW requires human approval.
+- Render artifact references immutable scene and asset versions.
+
+Numeric tolerances, target resolutions and performance thresholds must be set with the product owner / manufacturer, not invented by engineering.
+
+## 4. Test data policy
+
+- Demo records must be synthetic and clearly marked.
+- Never seed production with example personal data from the prototype.
+- Use synthetic contact records for automated tests.
+- Do not store raw voice recordings in test fixtures.
+
+## 5. CI and Preview checks
+
+- Formatting, lint and type checking.
+- Unit and contract tests.
+- Dependency and secret scanning.
+- Build verification.
+- Asset validation where assets are changed.
+- Standalone HTML Preview validation.
+- Preview smoke tests.
+- Sandbox UAT evidence before merge.
+
+## 6. Chapter evidence
+
+Each chapter records: commit SHA, PR URL, CI run IDs, Preview URL or documented infrastructure blocker, test results, UAT actor/date, unresolved issues and GO / NO-GO decision.
+
+## 7. Current validation result
+
+HO-ARCH-01 is documentation and preview only. There are no application unit, integration or runtime tests to report. Documentation consistency and HTML static validation must be completed before merge.

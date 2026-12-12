@@ -1,0 +1,82 @@
+# Database Model Baseline
+
+**Status:** proposed logical schema. No HushOffice database has been provisioned and no migrations have been applied.
+
+## 1. Design principles
+
+- PostgreSQL is the proposed durable relational store under the accepted HO-GOV-001 Neon governance model.
+- Sandbox and Production are logically isolated.
+- Migrations are versioned and applied through a controlled workflow.
+- Product, rule and asset revisions are immutable or explicitly versioned.
+- Demo records are explicitly marked and cannot be confused with approved catalog records.
+- Binary files are stored outside relational rows; the database stores metadata and object references.
+- Personal data is minimized and retention is configurable.
+
+## 2. Proposed entities
+
+| Entity | Key fields | Purpose |
+|---|---|---|
+| Product | id, sku, name, status, source, revision | Product master |
+| ProductVariant | id, product_id, code, name, approval_status | Color / finish / model variant |
+| ProductComponent | id, product_id, component_code, required | Construction components |
+| ProductDimension | id, product_id, dimension_code, value, unit, tolerance | Declared dimensions |
+| Material | id, code, name, approval_status, properties | Approved material |
+| Finish | id, material_id, code, name, color_reference | Finish and color |
+| Accessory | id, code, name, status | Equipment catalog |
+| CompatibilityRule | id, rule_code, version, severity, definition, active | Deterministic product rule |
+| ProductRuleBinding | product_id, rule_id | Rule applicability |
+| GeometryAsset | id, product_id, asset_type, accuracy_class, status | Model / geometry metadata |
+| AssetVersion | id, asset_id, version, sha256, source_uri, rights_status | Immutable asset revision |
+| AssetProvenance | id, asset_version_id, source, license, evidence_uri | Origin and rights evidence |
+| ScenePreset | id, name, version, parameters | Camera / lighting / environment |
+| Session | id, language, channel, status, started_at, ended_at | Visitor session |
+| ConversationMessage | id, session_id, role, content, created_at | Conversation record subject to retention |
+| Requirement | id, session_id, code, value, confidence, source | Normalized requirement |
+| Lead | id, session_id, contact fields, consent_record_id | Optional contact record |
+| ConsentRecord | id, session_id, purpose, granted, timestamp, policy_version | Consent evidence |
+| ConsultantNote | id, session_id, author_id, body, created_at | Internal handoff note |
+| RenderJob | id, session_id, scene_spec, status, idempotency_key | Render lifecycle |
+| RenderArtifact | id, render_job_id, asset_uri, sha256, version | Output image / file |
+| QAReport | id, render_job_id, status, checks, reviewer_id | QA evidence |
+| ApprovalEvent | id, artifact_id, actor_id, decision, comment, timestamp | Human approval |
+| AuditEvent | id, actor, action, resource, timestamp, correlation_id | Traceability |
+
+## 3. Key relationships
+
+- Product 1:N ProductVariant, ProductComponent, ProductDimension and GeometryAsset.
+- ProductVariant N:1 Product.
+- Material 1:N Finish.
+- Product and CompatibilityRule have an N:M relationship through ProductRuleBinding.
+- GeometryAsset 1:N AssetVersion.
+- AssetVersion 1:N AssetProvenance.
+- Session 1:N ConversationMessage and Requirement.
+- Session 0:1 Lead, with ConsentRecord linked to the purpose and policy version.
+- Session 1:N RenderJob.
+- RenderJob 1:N RenderArtifact and 0:N QAReport.
+- RenderArtifact 1:N ApprovalEvent.
+- All administrative and release-critical changes emit AuditEvent.
+
+## 4. Index and integrity recommendations
+
+- Unique index on Product.sku and scoped product variant codes.
+- Index foreign keys and common status / created_at filters.
+- Unique index on AssetVersion(asset_id, version).
+- Unique index on AssetVersion.sha256 where checksum is present.
+- Unique index on RenderJob.idempotency_key.
+- Foreign keys for all domain relations.
+- Check constraints for positive dimensions and valid lifecycle status.
+- Store timestamps in UTC.
+- Use explicit units for all geometry dimensions.
+- Do not use free-form JSON as the only representation of compatibility or product dimensions.
+
+## 5. Data lifecycle and retention
+
+Retention periods for transcripts, lead data, renders and audit events are open decisions requiring business, legal and security approval. Implement deletion / anonymization policies only after these periods are agreed.
+
+## 6. Migration policy
+
+- Migration files are immutable after being applied.
+- Sandbox migration is validated before Production.
+- Production schema changes require a backup / recovery plan and reviewed migration.
+- Never point HushOffice migrations at a Nexora or YourSauna database.
+- No database or connection string is created in HO-ARCH-01.
