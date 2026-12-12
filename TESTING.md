@@ -64,3 +64,8 @@ Manual checks:
 - [ ] Confirm no request is made to customer/session APIs.
 - [ ] Confirm no real customer data or credentials are present in fixtures.
 - [ ] Open `/ho-base-02-preview.html` without network dependencies.
+
+
+## CI source hydration manifest
+
+The GitHub Actions workflow retrieves application source through the Contents API before build/test. Every new route, component and public preview added to an increment must be included in both the workflow retrieval manifest and `APP_REQUIRED_FILES` in `scripts/validate_preview.py`. HO-BASE-02 adds the kiosk/workspace routes, shared component and standalone HTML preview to both lists.
