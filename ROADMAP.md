@@ -86,3 +86,16 @@ Next chapter remains HO-ENV-01, blocked until HO-ARCH-01 review, asset-rights an
 - [ ] Execute CI and confirm green result after the workflow is recognized by GitHub.
 - [ ] Vercel Preview and Sandbox UAT.
 - [ ] Technical CAD geometry validation remains a product-asset evidence gate; do not fabricate geometry or mark it approved.
+
+## HO-ENV-01: Environment and deployment foundation
+
+- [x] Provision dedicated Neon project in EU Central.
+- [x] Create separate Production and Sandbox branches.
+- [x] Create branch-specific least-privilege runtime roles.
+- [x] Create Vercel static project in FRA1 and configure Preview/Production variable scopes.
+- [x] Verify branch connectivity and role identity on PostgreSQL 18.7.
+- [x] Add canonical environment registry and standalone environment HTML preview.
+- [ ] Configure production release controls; Vercel deployment policies require Pro and GitHub protection/rulesets are unavailable on current plan.
+- [ ] Apply application schema after HO-DB-01.
+
+**Next chapter:** HO-DB-01, persistent domain schema and versioned migrations.

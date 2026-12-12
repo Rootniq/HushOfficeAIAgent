@@ -49,3 +49,13 @@ Any critical blocker affecting product identity, geometry, rights or compatibili
 - Asset ownership and derivative/distribution rights not established.
 - Manufacturer page says current technical specifications and options should be confirmed with current technical documentation or an authorized representative.
 - Configurator journey is architecture/UX specification only; no working configurator, CAD importer, AI design agent or renderer exists.
+
+## HO-ENV-01 known limitations
+
+- Vercel Hobby does not expose deployment policy controls; a `pro_plan_required` response prevented disabling Git-sourced deployments selectively.
+- GitHub branch protection returned 403 and repository rulesets are unavailable on the current plan.
+- Neon rejected custom suspend timeout and extended audit-log settings; provider defaults remain.
+- Database branches are connected and role-tested, but the application schema is empty. No migrations, RLS or tenant policies exist yet.
+- Vercel Production can publish the static preview after a main merge. This is not an application backend release.
+- No auth signing secret, AI provider key, ElevenLabs key, object storage or rendering worker credentials are configured.
+- Connection strings are direct Neon endpoints; pooled connection strategy must be evaluated before high concurrency serverless workloads.

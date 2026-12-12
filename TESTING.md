@@ -96,3 +96,20 @@ No CAD geometry test is PASS until the supplied DWG has been inspected for units
 ## Repository-level automated validation
 
 `python3 scripts/validate_preview.py` checks the HTML5 entry point, tab/panel ID parity, absence of external runtime dependencies and presence of the 16 mandatory project documents. GitHub Actions runs the same check for pull requests to `main` and pushes to `main`. This validates the standalone architecture preview only; it is not CAD, API, database or production application QA.
+
+## 9. HO-ENV-01 environment validation
+
+| ID | Test | Result |
+|---|---|---|
+| ENV-001 | Neon project exists in eu-central-1 | PASS |
+| ENV-002 | Production and Sandbox branches are separate and ready | PASS |
+| ENV-003 | Production connection resolves to `hushoffice_prod_app` | PASS |
+| ENV-004 | Sandbox connection resolves to `hushoffice_sandbox_app` | PASS |
+| ENV-005 | Both branches report PostgreSQL 18.7 | PASS |
+| ENV-006 | Vercel DATABASE_URL values have separate target scopes | PASS, sensitive values masked |
+| ENV-007 | APP_ENV values map to Production and Sandbox scopes | PASS |
+| ENV-008 | Application schema exists | NOT RUN, no migration yet |
+| ENV-009 | Application role cannot access other branch | PASS by branch-specific role inventory; cross-branch credential attempt not performed |
+| ENV-010 | Production app deployment and DB use | NOT RUN, runtime not implemented |
+
+Do not infer application readiness from infrastructure connectivity alone.

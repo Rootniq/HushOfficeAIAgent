@@ -4,6 +4,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "preview" / "index.html"
+ENV_HTML = ROOT / "preview" / "environment.html"
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
     "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
@@ -30,6 +31,8 @@ def main():
     errors = []
     if not HTML.exists():
         errors.append("preview/index.html is missing")
+    if not ENV_HTML.exists():
+        errors.append("preview/environment.html is missing")
     else:
         source = HTML.read_text(encoding="utf-8")
         parser = PreviewParser()
@@ -42,6 +45,12 @@ def main():
             errors.append(f"Tab/panel mismatch: tabs={parser.tabs}, panels={parser.panels}")
         if parser.external_refs:
             errors.append(f"External runtime dependencies found: {parser.external_refs}")
+    if ENV_HTML.exists():
+        env_source = ENV_HTML.read_text(encoding="utf-8")
+        if not env_source.lstrip().lower().startswith("<!doctype html>"):
+            errors.append("Environment preview HTML5 doctype missing")
+        if "DATABASE_URL" not in env_source or "hushoffice_sandbox_app" not in env_source:
+            errors.append("Environment preview is missing expected environment state")
     for doc in REQUIRED_DOCS:
         if not (ROOT / doc).exists():
             errors.append(f"Required documentation missing: {doc}")

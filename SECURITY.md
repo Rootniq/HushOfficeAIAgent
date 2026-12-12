@@ -80,3 +80,14 @@ Threat model, retention schedule, identity provider, hosting controls, incident 
 ## 8. HO-ARCH-01-R1: CAD and AI security
 
 Treat DWG, GLB, FBX, USDZ, 3DS and PBOX as untrusted input. Quarantine before parsing; enforce size/type/decompression limits; scan for malware; use isolated conversion workers with no unnecessary network. Never execute embedded scripts, macros, external references or linked resources. Record uploader, source, timestamp, original name, SHA-256, parser/converter version, rights evidence and validation report. Use least privilege and short-lived signed URLs. Do not automate pCon or use credentials without explicit authorization and terms review. AI cannot alter protected geometry, approved catalogue, compatibility rules, pricing or rights. Validate AI output against a versioned schema and deterministic rules. Unknown rights block publication or external sharing.
+
+## 9. HO-ENV-01 environment security
+
+- Secrets are stored only as sensitive Vercel environment variables; Git stores names and scopes, not values.
+- `DATABASE_URL` has disjoint values and scopes: Production branch for Production; Sandbox branch for Preview and Development.
+- Runtime roles are distinct per branch and have read/write scope to the application database and public schema. `hushoffice_owner` is reserved for controlled migrations/admin operations.
+- Do not use owner credentials in application runtime, logs, local `.env.example`, screenshots or support tickets.
+- Do not expose server-side variables with `NEXT_PUBLIC_` prefixes.
+- Rotate the relevant branch role password at Neon and update only the corresponding Vercel scope.
+- Database tables do not exist yet; RLS and tenant isolation are mandatory before storing customer/session data.
+- Static Preview is publicly reviewable and contains no secrets or customer data. It does not read the configured database.

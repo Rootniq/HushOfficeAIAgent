@@ -65,3 +65,19 @@ Status: Accepted. AI returns structured candidate operations only. Protected geo
 ## ADR-HO-ARCH-01-R1-04: asset rights and accuracy gates
 
 Status: Accepted. Rights evidence and accuracy class are mandatory. Unknown rights or unverified geometry block manufacturer-accurate publication.
+
+## ADR-HO-ENV-01-01: One Neon project with environment branches
+
+Status: Accepted. One dedicated Neon project hosts `production` and `sandbox` branches in EU Central. Branches provide environment isolation while sharing the governed project and migration model. No application data is copied into Sandbox because Production is empty at bootstrap.
+
+## ADR-HO-ENV-01-02: Separate branch-specific runtime roles
+
+Status: Accepted. `hushoffice_prod_app` and `hushoffice_sandbox_app` are distinct least-privilege read/write roles. `hushoffice_owner` is not used by application runtime.
+
+## ADR-HO-ENV-01-03: Canonical Vercel variable scopes
+
+Status: Accepted. Same variable names across environments, distinct values and target scopes. `DATABASE_URL` is sensitive; `APP_ENV` is plain. No secret values are stored in Git.
+
+## ADR-HO-ENV-01-04: Vercel Hobby deployment limitation
+
+Status: Accepted with constraint. Deployment policy controls require Pro. Automatic Git deployments remain active; main merges may create a Production deployment of the static preview. The app runtime remains unimplemented and no Production application release is implied.
