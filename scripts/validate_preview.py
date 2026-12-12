@@ -1,0 +1,55 @@
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = ROOT / "preview" / "index.html"
+REQUIRED_DOCS = [
+    "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
+    "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
+    "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
+    "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
+]
+
+class PreviewParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tabs, self.panels, self.external_refs = [], [], []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "button" and a.get("data-tab"):
+            self.tabs.append(a["data-tab"])
+        if tag == "section" and "panel" in a.get("class", "").split():
+            self.panels.append(a.get("id"))
+        for key in ("src", "href"):
+            value = a.get(key, "")
+            if value.startswith(("http://", "https://")) and (tag == "script" or (tag == "link" and key == "href")):
+                self.external_refs.append(value)
+
+def main():
+    errors = []
+    if not HTML.exists():
+        errors.append("preview/index.html is missing")
+    else:
+        source = HTML.read_text(encoding="utf-8")
+        parser = PreviewParser()
+        parser.feed(source)
+        if not source.lstrip().lower().startswith("<!doctype html>"):
+            errors.append("HTML5 doctype missing")
+        if not parser.tabs:
+            errors.append("No tab controls found")
+        if set(parser.tabs) != set(parser.panels):
+            errors.append(f"Tab/panel mismatch: tabs={parser.tabs}, panels={parser.panels}")
+        if parser.external_refs:
+            errors.append(f"External runtime dependencies found: {parser.external_refs}")
+    for doc in REQUIRED_DOCS:
+        if not (ROOT / doc).exists():
+            errors.append(f"Required documentation missing: {doc}")
+    if errors:
+        print("\n".join(f"FAIL: {error}" for error in errors))
+        return 1
+    print("PASS: standalone preview and required documentation structure")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

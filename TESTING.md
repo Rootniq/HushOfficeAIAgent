@@ -1,0 +1,98 @@
+# Testing Strategy and Acceptance
+
+**Status:** test strategy for future implementation. No application test suite is present yet.
+
+## 1. Test layers
+
+| Layer | Scope | Evidence |
+|---|---|---|
+| Unit | RulesEngine, parsers, state transitions, validators | Automated test report |
+| Contract | API schemas, adapters and worker messages | Contract test results |
+| Integration | PostgreSQL, object storage, queue, AI adapter | Sandbox integration report |
+| Asset validation | GLB structure, dimensions, checksum, provenance | Asset validation report |
+| Geometry | Protected dimensions, doors, glazing and technical details | Numeric / structural comparison |
+| Visual regression | Camera, materials, output consistency | Reference captures and diffs |
+| Security | RBAC, secrets, consent, uploads and environment isolation | Security test report |
+| Performance | Session response, 3D interaction, render throughput | Measured benchmark |
+| UAT | Visitor, consultant and admin workflows | Signed Sandbox UAT checklist |
+
+## 2. PRD-derived MVP scenarios
+
+The supplied PRD's DiagnosticsRunner examples and acceptance requirements are the baseline for Sales & Product Studio:
+
+- Missing users_count or use_case_code returns INSUFFICIENT_DATA and handoff.
+- No published product within capacity returns NO_CATALOG_MATCH and handoff.
+- A capacity and use-case match returns an explainable candidate.
+- Unsupported standard equipment requires handoff.
+- Any custom_equipment entry requires consultant review.
+- Voice mode cannot start without explicit microphone consent.
+- Kiosk inactivity timeout defaults to 180 seconds.
+- Session summary can be exported as HTML and JSON.
+- Lead handoff requires explicit contact consent.
+- Demo catalog records remain marked is_demo=true.
+
+The PRD also names example demo SKUs DEMO-POD-01 and DEMO-MEET-02. They are fixtures only, not real catalog claims.
+
+## 3. 3D and rendering acceptance scenarios
+
+- Asset checksum matches the registered SHA-256.
+- Asset rights and provenance are present and approved.
+- Asset accuracy class is explicit.
+- Exact geometry claims require manufacturer CAD or an explicitly approved equivalent.
+- Dimensions, door structure, glazing and technical component placement remain within manufacturer-approved tolerances.
+- Materials and accessories are allowed by the active rule set.
+- Creative environment changes do not alter the protected product region.
+- A failed critical QA check blocks release.
+- REVIEW requires human approval.
+- Render artifact references immutable scene and asset versions.
+
+Numeric tolerances, target resolutions and performance thresholds must be set with the product owner / manufacturer, not invented by engineering.
+
+## 4. Test data policy
+
+- Demo records must be synthetic and clearly marked.
+- Never seed production with example personal data from the prototype.
+- Use synthetic contact records for automated tests.
+- Do not store raw voice recordings in test fixtures.
+
+## 5. CI and Preview checks
+
+- Formatting, lint and type checking.
+- Unit and contract tests.
+- Dependency and secret scanning.
+- Build verification.
+- Asset validation where assets are changed.
+- Standalone HTML Preview validation.
+- Preview smoke tests.
+- Sandbox UAT evidence before merge.
+
+## 6. Chapter evidence
+
+Each chapter records: commit SHA, PR URL, CI run IDs, Preview URL or documented infrastructure blocker, test results, UAT actor/date, unresolved issues and GO / NO-GO decision.
+
+## 7. Current validation result
+
+HO-ARCH-01 is documentation and preview only. There are no application unit, integration or runtime tests to report. Documentation consistency and HTML static validation must be completed before merge.
+
+## 8. HO-ARCH-01-R1: Hushfree M test scenarios
+
+| ID | Scenario | Expected |
+|---|---|---|
+| HFM-001 | Load product baseline | Facts retain source/revision |
+| HFM-002 | Unsupported finish | Deterministic reject/review |
+| HFM-003 | Change enclosure/door/glass | Protected geometry blocks |
+| HFM-004 | Move furniture without clearance evidence | REVIEW_REQUIRED |
+| HFM-005 | Unknown accessory | Reject unknown ID |
+| HFM-006 | Polish prompt | Preserve intent and assumptions |
+| HFM-007 | Malformed CAD | Quarantine and fail safely |
+| HFM-008 | DWG unknown units | Stop pending unit confirmation |
+| HFM-009 | Duplicate file | SHA-256 identifies duplicate |
+| HFM-010 | AI alters dimensions | Server rules reject |
+| HFM-011 | Missing rights evidence | Block publication |
+| HFM-012 | Manual pCon export | Record format, hash, metadata and rights; do not infer API provenance |
+
+No CAD geometry test is PASS until the supplied DWG has been inspected for units, coordinate system, layers, geometry and dimensions. AC1027 header indicates a DWG format generation only, not geometry validity.
+
+## Repository-level automated validation
+
+`python3 scripts/validate_preview.py` checks the HTML5 entry point, tab/panel ID parity, absence of external runtime dependencies and presence of the 16 mandatory project documents. GitHub Actions runs the same check for pull requests to `main` and pushes to `main`. This validates the standalone architecture preview only; it is not CAD, API, database or production application QA.

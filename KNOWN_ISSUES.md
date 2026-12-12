@@ -1,0 +1,51 @@
+# Known Issues and Constraints
+
+## Repository and infrastructure
+
+| ID | Issue | Severity | Status | Remediation |
+|---|---|---|---|---|
+| HO-KI-001 | No HushOffice Vercel project / deployment found in audit dated 2026-12-12 | High | BLOCKED | Provision and bind project in HO-DEP-01 |
+| HO-KI-002 | No dedicated HushOffice Neon project found | High | BLOCKED | Provision under HO-DB-01 after architecture review |
+| HO-KI-003 | No HushOffice ElevenLabs agent found | Medium | OPEN | Decide if ElevenLabs is required; create only after approval |
+| HO-KI-004 | GitHub branch protection / rulesets not verified by available connector | Medium | UNKNOWN | Verify via GitHub settings/API before merge |
+| HO-KI-005 | No application source or CI workflow exists yet | High | EXPECTED | Application foundation follows architecture and environment chapters |
+
+## Product data and IP
+
+| ID | Issue | Severity | Status | Remediation |
+|---|---|---|---|---|
+| HO-KI-006 | No official manufacturer CAD / GLB supplied | Critical | BLOCKED | Obtain one approved representative product asset |
+| HO-KI-007 | Formal product compatibility rules not supplied | Critical | BLOCKED | Obtain signed-off rule matrix and owner |
+| HO-KI-008 | Rights / licensing evidence for product assets is incomplete | High | OPEN | Legal / IP review before ingestion |
+| HO-KI-009 | Approved material and color library not supplied | High | OPEN | Obtain approved codes, references and usage limits |
+| HO-KI-010 | Geometry and visual QA tolerances not agreed | High | OPEN | Define with product / engineering owner |
+
+## Prototype limitations
+
+- Sales & Product Studio HTML is a single-file demonstration. It uses demo catalog records, in-memory session data and mock adapters.
+- The PRD explicitly excludes production SSO, certified catalog / pricing and durable backend from MVP prototype scope.
+- The prototype's browser-side provider integration and key placeholder are not a production security design.
+- The Enterprise 3D Copilot prototype uses procedural geometry and browser-side Three.js. It is not evidence of manufacturer CAD accuracy.
+- UI QA labels in the prototype are not backed by a verified geometry / material QA pipeline.
+- External CDNs are used by the supplied HTML prototypes. The HO-ARCH-01 architecture preview is intentionally self-contained and does not use external dependencies.
+
+## Portfolio reuse constraints
+
+- The HO-P0 audit identified useful YourSauna patterns but did not approve source-code transfer.
+- \`WebGL3D.tsx\` was reported with \`// @ts-nocheck\`; it is not approved as a ready-to-copy component.
+- No runtime coupling to Nexora, MACE or YourSauna is allowed.
+
+## Release gate
+
+Any critical blocker affecting product identity, geometry, rights or compatibility prevents a manufacturer-accurate PoC claim. Use a clearly labelled demo or proxy mode until evidence is available.
+
+## HO-ARCH-01-R1 limitations
+
+- pCon.box was not fully interacted with programmatically; screenshots and public entry point only.
+- No public pCon API, export automation or permission for automated access verified.
+- Supplied DWG header is AC1027, but geometry, units, coordinate system, layers and dimensions are unvalidated.
+- Product images are references, not source geometry. Gemini-generated image is concept-only.
+- Archive contains no verified GLB/FBX/USDZ/PBOX export.
+- Asset ownership and derivative/distribution rights not established.
+- Manufacturer page says current technical specifications and options should be confirmed with current technical documentation or an authorized representative.
+- Configurator journey is architecture/UX specification only; no working configurator, CAD importer, AI design agent or renderer exists.

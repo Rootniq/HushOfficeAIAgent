@@ -1,0 +1,57 @@
+# Contributing
+
+## 1. Repository principles
+
+- Keep HushOffice independent from Nexora and YourSauna.
+- Do not copy repositories or unreviewed code.
+- Prefer documented contracts and small domain-focused modules.
+- Keep product facts and compatibility deterministic.
+- Do not commit secrets, customer data or unlicensed assets.
+- Update documentation with every behavior or architecture change.
+
+## 2. Chapter workflow
+
+1. Confirm the current roadmap and chapter.
+2. Perform a read-only audit of GitHub, Vercel, Neon, integrations, documentation and prior work.
+3. Present the audit and chapter scope for approval.
+4. Work on one chapter branch.
+5. Complete local changes and tests before pushing.
+6. Push the completed chapter and open one PR.
+7. Generate one final Vercel Preview for the chapter where infrastructure exists.
+8. Run validation and Sandbox UAT.
+9. Update the changelog, roadmap, tests and known issues.
+10. Record Merge readiness and GO / NO-GO.
+11. Merge only after explicit approval where required.
+
+## 3. Branch and commit conventions
+
+- Default branch: \`main\`.
+- Chapter branch format: \`<chapter>/<short-scope>\`.
+- Example: \`ho-arch-01/architecture-baseline\`.
+- Use clear imperative commit messages.
+- Squash merge is the preferred merge strategy under HO-GOV-001.
+- Do not force-push shared branches.
+- Do not create parallel chapter branches without approval.
+
+## 4. Pull request requirements
+
+Every PR must include:
+
+- chapter ID and scope;
+- source requirements and acceptance criteria;
+- summary of files changed;
+- test evidence;
+- security and data impact;
+- Preview URL or explicit Preview blocker;
+- standalone HTML Preview where UI / workflow / documentation is affected;
+- updated documentation;
+- rollback / recovery note;
+- merge readiness and GO / NO-GO.
+
+## 5. Code quality
+
+The implementation baseline must include formatter, linter, type checker, automated tests, dependency scanning and secret scanning. Exact tool versions will be selected in the application foundation chapter.
+
+## 6. Assets and licensing
+
+Do not add product models, textures, photos, fonts or brand assets without source and rights metadata. Preserve license notices. Generated content must not be presented as official product geometry without verification.
