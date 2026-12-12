@@ -30,39 +30,48 @@ class PreviewParser(HTMLParser):
             if value.startswith(("http://", "https://")) and (tag == "script" or (tag == "link" and key == "href")):
                 self.external_refs.append(value)
 
+def check_html(path, label):
+    errors = []
+    if not path.exists():
+        return [f"{label} is missing"]
+    source = path.read_text(encoding="utf-8")
+    if not source.lstrip().lower().startswith("<!doctype html>"):
+        errors.append(f"{label} HTML5 doctype missing")
+    if 'src="http' in source or 'href="http' in source:
+        errors.append(f"{label} has external runtime dependencies")
+    return errors
+
 def main():
     errors = []
-    if not HTML.exists():
-        errors.append("preview/index.html is missing")
-    else:
+    errors.extend(check_html(HTML, "preview/index.html"))
+    errors.extend(check_html(ENV_HTML, "preview/environment.html"))
+    errors.extend(check_html(DB_HTML, "preview/database.html"))
+    errors.extend(check_html(SEC_HTML, "preview/security.html"))
+
+    if HTML.exists():
         source = HTML.read_text(encoding="utf-8")
         parser = PreviewParser()
         parser.feed(source)
-        if not source.lstrip().lower().startswith("<!doctype html>"):
-            errors.append("HTML5 doctype missing")
         if not parser.tabs:
             errors.append("No tab controls found")
         if set(parser.tabs) != set(parser.panels):
             errors.append(f"Tab/panel mismatch: tabs={parser.tabs}, panels={parser.panels}")
-        if parser.external_refs:
-            errors.append(f"External runtime dependencies found: {parser.external_refs}")
-        if "environment.html" not in source:
-            errors.append("Architecture preview does not link to environment preview")
+        for page in ("environment.html", "database.html", "security.html"):
+            if page not in source:
+                errors.append(f"Architecture preview does not link to {page}")
 
-    if not ENV_HTML.exists():
-        errors.append("preview/environment.html is missing")
-    if not DB_HTML.exists():
-        errors.append("preview/database.html is missing")
-    if not SEC_HTML.exists():
-        errors.append("preview/security.html is missing")
-    else:
+    if ENV_HTML.exists():
         env_source = ENV_HTML.read_text(encoding="utf-8")
-        if not env_source.lstrip().lower().startswith("<!doctype html>"):
-            errors.append("Environment preview HTML5 doctype missing")
         if "DATABASE_URL" not in env_source or "hushoffice_sandbox_app" not in env_source:
             errors.append("Environment preview is missing expected environment state")
-        if "src=\"http" in env_source or "href=\"http" in env_source:
-            errors.append("Environment preview has external runtime dependencies")
+    if DB_HTML.exists():
+        db_source = DB_HTML.read_text(encoding="utf-8")
+        if "38" not in db_source or "20" not in db_source or "0002_auth_sessions_invitations" not in db_source:
+            errors.append("Database preview is missing current schema state")
+    if SEC_HTML.exists():
+        sec_source = SEC_HTML.read_text(encoding="utf-8")
+        if "OIDC" not in sec_source or "auth_sessions" not in sec_source:
+            errors.append("Security preview is missing authentication state")
 
     for doc in REQUIRED_DOCS:
         if not (ROOT / doc).exists():
@@ -71,7 +80,7 @@ def main():
     if errors:
         print("\n".join(f"FAIL: {error}" for error in errors))
         return 1
-    print("PASS: architecture, environment and database previews plus required documentation")
+    print("PASS: architecture, environment, database and security previews plus required documentation")
     return 0
 
 if __name__ == "__main__":
