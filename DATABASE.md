@@ -112,3 +112,13 @@ Both branches have 36 tables, 18 RLS-enabled and FORCE-RLS tables. The schema co
 The Sandbox and Production branches each contain six baseline roles in the `roles` table. No tenant, customer, lead, session or product records were seeded.
 
 RLS context uses transaction-local PostgreSQL settings `app.tenant_id` and `app.user_id`. The trusted application API must validate user membership before setting these values. RLS is defense-in-depth; direct client connections are not permitted. The server must set context inside each transaction and must never trust tenant IDs supplied by the browser without authorization.
+
+## 11. HO-SEC-01: authentication persistence
+
+Migration: database/migrations/0002_auth_sessions_invitations.sql. Runtime grants: database/grants/sandbox-auth.sql and database/grants/production-auth.sql.
+
+Adds auth_sessions with provider/subject, token hash, expiry, revocation, last-seen and optional MFA timestamp. Raw session tokens are never stored. RLS self-scope is based on current_app_user_id(); the runtime role can SELECT/INSERT/UPDATE only its own session rows.
+
+Adds tenant_invitations with normalized email, role, inviter membership, token hash, status and expiry. RLS requires an active membership with tenant_admin or platform_admin role in the current tenant for SELECT/INSERT/UPDATE. Composite FK ties the inviter membership to the same tenant. Partial unique index prevents multiple pending invitations for the same tenant/email.
+
+Migration 0002_auth_sessions_invitations is applied to both branches and recorded with repository blob fingerprint 197e52afd3de6f25a9eed464c2e3155460d40b9467af180bca71d39e43f8e118. Both branches now contain 38 tables and 20 FORCE-RLS tables. Structural schema parity remains; only runtime role ACL names differ.

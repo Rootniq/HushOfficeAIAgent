@@ -115,3 +115,21 @@ Preview and Development share the Sandbox database branch. Production receives o
 - No tenant, customer, lead, session or product records are seeded.
 - Runtime roles have least-privilege table grants; default privileges for future tables/sequences are revoked and must be explicitly granted by each later migration.
 - Tenant RLS context is not yet wired to an application API. See HO-SEC-01 before enabling live tenant operations.
+
+## HO-SEC-01 reserved identity variables
+
+The following variables are registered but not configured. Do not enable staff login until all required values are supplied and validated.
+
+| Variable | Type | Purpose | Status |
+|---|---|---|---|
+| OIDC_ISSUER_URL | plain | Exact OIDC issuer URL | PENDING provider selection |
+| OIDC_CLIENT_ID | plain | OIDC application client ID | PENDING provider registration |
+| OIDC_CLIENT_SECRET | sensitive | OIDC confidential client secret | PENDING provider registration |
+| OIDC_REDIRECT_URI | plain | Exact callback URL | PENDING app routing |
+| OIDC_SCOPES | plain | Requested OIDC scopes | PENDING provider policy |
+| AUTH_SESSION_SECRET | sensitive | Session cookie signing/encryption key | PENDING runtime implementation |
+| AUTH_SESSION_TTL_SECONDS | plain | Absolute session lifetime | PENDING security defaults |
+| AUTH_ALLOWED_EMAIL_DOMAINS | plain | Optional organization domain allowlist | PENDING business policy |
+| AUTH_REQUIRE_MFA | plain | Require provider MFA claim | PENDING security policy |
+
+HO-SEC-01 migration 0002 is applied to both branches. The database now contains 38 tables and 20 FORCE-RLS tables, including auth_sessions and tenant_invitations. No OIDC secrets or provider credentials have been stored.

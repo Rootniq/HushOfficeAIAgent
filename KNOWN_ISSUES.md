@@ -68,3 +68,12 @@ Any critical blocker affecting product identity, geometry, rights or compatibili
 - No production product catalogue data, official CAD assets or customer data have been seeded.
 - Retention, deletion, redaction and backup/restore runbooks remain pending.
 - Connection strings are direct Neon endpoints; pooled connection strategy must be evaluated before high concurrency serverless workloads.
+
+## HO-SEC-01 known limitations
+
+- OIDC provider is not selected/configured. No issuer, client ID, client secret, redirect URI or staff identity exists yet.
+- Auth database tables and RLS are ready, but no application callback/session runtime exists. Staff access remains disabled.
+- The PRD's Consultant/Admin modal is a demo role selector only and must not be used for production authorization.
+- app.user_id and app.tenant_id transaction context must be set by a trusted server after token verification and active membership checks. This integration is pending HO-BASE-01.
+- CSRF, CORS, CSP, HSTS and distributed rate limiting are specified but not yet enforced by an application runtime.
+- MFA enforcement depends on provider claims and organization policy; no provider configuration exists.
