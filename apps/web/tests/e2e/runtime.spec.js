@@ -10,7 +10,7 @@ test("liveness endpoint reports a safe sandbox runtime state", async ({ request 
     environment: "sandbox",
     authentication: "disabled"
   });
-  expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:///i);
+  expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:/i);
 });
 
 test("readiness endpoint fails closed without a database URL", async ({ request }) => {
@@ -22,7 +22,7 @@ test("readiness endpoint fails closed without a database URL", async ({ request 
     environment: "sandbox",
     database: "not_configured"
   });
-  expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:///i);
+  expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:/i);
 });
 
 test("home page exposes product modules and keeps staff login disabled", async ({ page }) => {
@@ -45,7 +45,7 @@ test("security headers and noindex policy are present", async ({ request }) => {
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
   expect(headers["permissions-policy"]).toContain("microphone=()");
   const html = await response.text();
-  expect(html).toMatch(/name="robots"[^>]*content="noindex, nofollow"/i);
+  expect(html).toMatch(/name="robots"[^>]*content="noindex,\s*nofollow"/i);
 });
 
 test("robots endpoint prevents indexing of the runtime workspace", async ({ request }) => {
