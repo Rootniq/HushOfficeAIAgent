@@ -35,7 +35,7 @@ test("home page exposes product modules and keeps staff login disabled", async (
   await expect(page.getByRole("heading", { name: "Staff authentication" })).toBeVisible();
   await expect(page.getByText("DISABLED")).toBeVisible();
   const readinessLabel = process.env.EXPECT_DATABASE_READY === "true" ? "READY" : "NOT READY";
-  await expect(page.getByText(readinessLabel)).toBeVisible();
+  await expect(page.locator(".health-card .status")).toHaveText(readinessLabel);
 });
 
 test("security headers and noindex policy are present", async ({ request }) => {
