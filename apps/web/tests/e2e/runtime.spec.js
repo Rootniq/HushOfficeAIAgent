@@ -15,13 +15,14 @@ test("liveness endpoint reports a safe sandbox runtime state", async ({ request 
 
 test("readiness endpoint fails closed without a database URL", async ({ request }) => {
   const response = await request.get("/api/health/ready");
-  expect(response.status()).toBe(503);
+  const expectDatabaseReady = process.env.EXPECT_DATABASE_READY === "true";
+  expect(response.status()).toBe(expectDatabaseReady ? 200 : 503);
   const payload = await response.json();
-  expect(payload).toMatchObject({
-    status: "not_ready",
-    environment: "sandbox",
-    database: "not_configured"
-  });
+  if (expectDatabaseReady) {
+    expect(payload).toMatchObject({ status: "ready", environment: "sandbox", database: "connected", roleScope: "verified", postgresMajor: 18 });
+  } else {
+    expect(payload).toMatchObject({ status: "not_ready", environment: "sandbox", database: "not_configured" });
+  }
   expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:/i);
 });
 

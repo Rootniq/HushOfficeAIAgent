@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  statuses: read
 
 jobs:
   preview-docs-runtime-and-e2e:
@@ -105,4 +106,40 @@ jobs:
         env:
           CI: 1
           APP_ENV: sandbox
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Wait for the Vercel Sandbox Preview deployment
+        if: github.event_name == 'pull_request' && github.head_ref == 'ho-test-01/runtime-validation'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request
+          repo, sha, token = os.environ["GH_REPOSITORY"], os.environ["GH_SHA"], os.environ["GH_TOKEN"]
+          url = f"https://api.github.com/repos/{repo}/commits/{sha}/status"
+          for attempt in range(60):
+              request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  payload = json.loads(response.read().decode("utf-8"))
+              vercel = [item for item in payload.get("statuses", []) if item.get("context") == "Vercel"]
+              if vercel and vercel[0].get("state") == "success":
+                  print("Vercel Preview deployment is READY")
+                  break
+              if vercel and vercel[0].get("state") == "failure":
+                  sys.exit("Vercel Preview deployment failed")
+              time.sleep(10)
+          else:
+              sys.exit("Timed out waiting for Vercel Preview deployment")
+          PY
+
+      - name: Run E2E tests against live Vercel Sandbox Preview
+        if: github.event_name == 'pull_request' && github.head_ref == 'ho-test-01/runtime-validation'
+        working-directory: apps/web
+        run: npm run test:e2e
+        env:
+          CI: 1
+          PLAYWRIGHT_BASE_URL: https://hushoffice-ai-visual-studio-git-ho-tes-43bacc-rootniqs-projects.vercel.app
+          EXPECT_DATABASE_READY: "true"
           NEXT_TELEMETRY_DISABLED: 1
