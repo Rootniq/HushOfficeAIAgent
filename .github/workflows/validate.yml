@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  preview-and-docs:
-    name: Preview and documentation validation
+  preview-docs-and-runtime:
+    name: Preview, documentation and Next.js runtime
     runs-on: ubuntu-latest
     steps:
       - name: Retrieve validation inputs through GitHub REST API
@@ -31,7 +31,25 @@ jobs:
               "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
               "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
               "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
-              "preview/index.html", "preview/environment.html", "preview/database.html", "preview/security.html", "preview/runtime.html", "database/migrations/0001_initial_domain_schema.sql", "database/migrations/0002_auth_sessions_invitations.sql", "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql", "database/grants/sandbox.sql", "database/grants/production.sql", "database/seeds/0001_default_roles.sql", "scripts/validate_preview.py", "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md"
+              "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md",
+              "preview/index.html", "preview/environment.html", "preview/database.html",
+              "preview/security.html", "preview/runtime.html",
+              "database/migrations/0001_initial_domain_schema.sql",
+              "database/migrations/0002_auth_sessions_invitations.sql",
+              "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql",
+              "database/grants/sandbox.sql", "database/grants/production.sql",
+              "database/seeds/0001_default_roles.sql", "scripts/validate_preview.py",
+              "apps/web/package.json", "apps/web/next.config.mjs",
+              "apps/web/src/app/layout.js", "apps/web/src/app/page.js",
+              "apps/web/src/app/globals.css", "apps/web/src/app/robots.js",
+              "apps/web/src/app/api/health/route.js",
+              "apps/web/src/app/api/health/ready/route.js",
+              "apps/web/src/components/health-panel.js",
+              "apps/web/src/lib/runtime-config.js",
+              "apps/web/src/lib/runtime-config.test.js",
+              "apps/web/src/lib/server/database.js",
+              "apps/web/.env.example", "apps/web/.nvmrc", "apps/web/.gitignore",
+              "apps/web/README.md", "apps/web/public/favicon.svg"
           ]
           for path in paths:
               url = f"https://api.github.com/repos/{repo}/contents/{path}?ref={ref}"
@@ -48,5 +66,28 @@ jobs:
               destination.write_bytes(data)
           print(f"Retrieved {len(paths)} repository files at {ref}")
           PY
-      - name: Validate standalone HTML preview and required docs
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate standalone previews and required documentation
         run: python3 scripts/validate_preview.py
+
+      - name: Install web runtime dependencies
+        working-directory: apps/web
+        run: npm install --no-audit --no-fund
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Run runtime configuration tests
+        working-directory: apps/web
+        run: npm test
+
+      - name: Build Next.js runtime
+        working-directory: apps/web
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          APP_ENV: sandbox
