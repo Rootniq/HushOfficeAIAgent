@@ -66,7 +66,8 @@ test("mobile layout collapses the product module grid", async ({ page }) => {
 
 test("customer kiosk completes a local demo handoff without persistence",async({page})=>{
  await page.goto("/kiosk");
- await expect(page.getByRole("heading",{name:"Kiosk klienta"})).toBeVisible();
+ await expect(page.locator(".ho-header-title")).toHaveText("Kiosk klienta");
+ await expect(page.getByRole("heading",{name:"Znajdź rozwiązanie dla swojej przestrzeni."})).toBeVisible();
  await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
  await page.getByLabel("Dodatkowe wymagania").fill("Ekran do wideokonferencji.");
  await page.getByRole("button",{name:"Przejdź do podsumowania"}).click();
@@ -79,7 +80,8 @@ test("customer kiosk completes a local demo handoff without persistence",async({
 
 test("consultant workspace filters synthetic sessions and adds an ephemeral note",async({page})=>{
  await page.goto("/workspace");
- await expect(page.getByRole("heading",{name:"Workspace konsultanta"})).toBeVisible();
+ await expect(page.locator(".ho-header-title")).toHaveText("Workspace konsultanta");
+ await expect(page.getByRole("heading",{name:"Sesje i przekazania klientów."})).toBeVisible();
  await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
  await page.getByRole("button",{name:"Handoff"}).click();
  await expect(page.getByText("DEMO-1042")).toBeVisible();
