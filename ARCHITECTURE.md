@@ -50,3 +50,12 @@ CAD and 3D files are untrusted input. Quarantine, isolated parsing, provenance, 
 ## Current implementation boundary
 
 The dashboard, health endpoints, database schema, RLS, grants and security contracts exist. OIDC callback, authenticated staff session, tenant transaction wrapper, customer kiosk, product catalogue import, live 3D configurator, AI provider and rendering worker remain unimplemented.
+
+## HO-BASE-02 presentation implementation
+
+- `/kiosk`: customer requirements capture, summary review and local-only handoff demonstration.
+- `/workspace`: consultant inbox, session filtering, synthetic session details and ephemeral notes.
+- Both routes use a shared presentation component and isolated demo fixtures. They do not call APIs or access Neon.
+- No role selector is treated as authorization. Both pages explicitly disclose the demo boundary.
+- Production staff access remains blocked until OIDC, secure session lifecycle, trusted tenant context and RBAC runtime are delivered in HO-SEC-02.
+- The standalone UI preview is served from `/ho-base-02-preview.html` and contains no external runtime dependencies.

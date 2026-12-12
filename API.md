@@ -32,3 +32,13 @@ Product catalogue, configuration schema, design proposals, validation, scene cre
 - Verify tenant membership and role before setting transaction-local app.user_id and app.tenant_id.
 - Use deterministic product rules after AI proposal generation.
 - Never expose raw tokens, token hashes, provider credentials or DB connection details.
+
+## HO-BASE-02 presentation routes
+
+| Method | Path | State | Purpose |
+|---|---|---|---|
+| GET | /kiosk | Implemented, demo-only | Client-side requirements capture and local handoff preview |
+| GET | /workspace | Implemented, demo-only | Consultant UI with synthetic sessions and ephemeral notes |
+| GET | /ho-base-02-preview.html | Implemented | Standalone UI/UX preview |
+
+These are page routes, not data APIs. They do not read or write Neon, accept customer records, authenticate staff or transmit form data. No new backend endpoint was introduced in HO-BASE-02.

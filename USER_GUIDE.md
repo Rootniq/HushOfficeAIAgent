@@ -33,3 +33,15 @@ Kiosk entry does not require account creation and must not collect personal data
 ## Staff access
 
 Production staff login is disabled until OIDC provider registration and runtime session integration are complete. The prototype Consultant/Admin selector is demonstrational and does not authorize production operations.
+
+## HO-BASE-02 demonstrators
+
+### Customer kiosk
+
+Open `/kiosk`. Select a demo solution type, user count, use case, acoustic expectation, equipment and timeline. Add optional non-sensitive notes, review the summary and select the demo consent checkbox to create a local handoff preview. The preview is not sent or stored.
+
+### Consultant workspace
+
+Open `/workspace`. Filter the synthetic session queue by All, Handoff or Review. Select a session to inspect its sample requirements and add a local note. Notes are held only in browser memory and disappear after refresh.
+
+Both routes are demonstrations. Do not enter real personal data. Staff authentication and real customer workflows are not enabled.
