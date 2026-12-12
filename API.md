@@ -132,3 +132,12 @@ Proposed contracts only; runtime handlers are not implemented until HO-BASE-01.
 | POST | /api/v1/invitations/accept | Accept one-time invitation after OIDC identity/email verification |
 
 All endpoints require server-side auth and RBAC. State-changing endpoints require CSRF and same-origin checks. Login and invitation endpoints are rate-limited. Responses must not expose raw tokens, token hashes, provider credentials or DB connection details.
+
+## 10. HO-BASE-01 runtime endpoints
+
+| Method | Path | Purpose | Data exposure |
+|---|---|---|---|
+| GET | /api/health | Liveness and safe environment/auth status | No secrets or DB details |
+| GET | /api/health/ready | Read-only database readiness and role-scope verification | Status, environment, role verified/mismatch and PostgreSQL major only |
+
+Both endpoints are dynamic and set Cache-Control: no-store. The readiness route uses the server-side Neon HTTP driver. It does not expose raw query errors or connection details. Customer, session, lead, product-write and auth endpoints are not implemented yet.

@@ -75,3 +75,7 @@ Migrations are versioned under `database/migrations/`. Apply each migration to S
 ## 10. Identity and tenant invitation administration
 
 The production staff login boundary is provider-agnostic OIDC. Configure issuer, client ID, client secret, redirect URI and scopes only in Vercel sensitive/plain environment variables according to ENVIRONMENT_REGISTRY.md. Do not use the prototype role picker as authentication. Tenant invitations require an active tenant administrator/platform administrator membership; invitation token hashes are stored, not raw tokens. Revoke sessions by setting revoked_at; never delete audit history to hide an access event. Live OIDC configuration is intentionally pending provider tenant details.
+
+## 11. Runtime operations
+
+The web application runs from apps/web on Node 22.x in Vercel FRA1. Check /api/health for liveness and /api/health/ready for read-only database readiness. The readiness endpoint confirms the runtime role matches APP_ENV and PostgreSQL major 18; it does not validate customer data or tenant authorization. OIDC is disabled until provider variables and the secure session callback are implemented. Never expose DATABASE_URL to client code or use Production credentials locally.

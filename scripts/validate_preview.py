@@ -7,6 +7,7 @@ HTML = ROOT / "preview" / "index.html"
 ENV_HTML = ROOT / "preview" / "environment.html"
 DB_HTML = ROOT / "preview" / "database.html"
 SEC_HTML = ROOT / "preview" / "security.html"
+RUNTIME_HTML = ROOT / "preview" / "runtime.html"
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
     "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
@@ -47,6 +48,7 @@ def main():
     errors.extend(check_html(ENV_HTML, "preview/environment.html"))
     errors.extend(check_html(DB_HTML, "preview/database.html"))
     errors.extend(check_html(SEC_HTML, "preview/security.html"))
+    errors.extend(check_html(RUNTIME_HTML, "preview/runtime.html"))
 
     if HTML.exists():
         source = HTML.read_text(encoding="utf-8")
@@ -56,7 +58,7 @@ def main():
             errors.append("No tab controls found")
         if set(parser.tabs) != set(parser.panels):
             errors.append(f"Tab/panel mismatch: tabs={parser.tabs}, panels={parser.panels}")
-        for page in ("environment.html", "database.html", "security.html"):
+        for page in ("environment.html", "database.html", "security.html", "runtime.html"):
             if page not in source:
                 errors.append(f"Architecture preview does not link to {page}")
 
@@ -68,6 +70,10 @@ def main():
         db_source = DB_HTML.read_text(encoding="utf-8")
         if "38" not in db_source or "20" not in db_source or "0002_auth_sessions_invitations" not in db_source:
             errors.append("Database preview is missing current schema state")
+    if RUNTIME_HTML.exists():
+        runtime_source = RUNTIME_HTML.read_text(encoding="utf-8")
+        if "/api/health/ready" not in runtime_source or "NODE 22" not in runtime_source:
+            errors.append("Runtime preview is missing the current runtime contract")
     if SEC_HTML.exists():
         sec_source = SEC_HTML.read_text(encoding="utf-8")
         if "OIDC" not in sec_source or "auth_sessions" not in sec_source:

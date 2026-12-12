@@ -127,3 +127,18 @@ Next chapter remains HO-ENV-01, blocked until HO-ARCH-01 review, asset-rights an
 - [ ] Configure the chosen OIDC provider and credentials after tenant/admin onboarding details are available.
 
 **Next chapter:** HO-BASE-01, application runtime scaffold and integration of the security boundary. Production staff access remains disabled until that chapter is validated.
+
+## HO-BASE-01: Web runtime foundation
+
+- [x] Establish Next.js App Router application in apps/web.
+- [x] Pin Next.js 16.4, React 19.3 and Node.js 22.
+- [x] Add liveness and read-only database readiness endpoints.
+- [x] Verify APP_ENV to branch-specific database role mapping.
+- [x] Add safe runtime dashboard and security headers.
+- [x] Add unit tests for environment and role mapping.
+- [x] Extend CI to install, test and build the application.
+- [ ] Integrate authenticated staff session and trusted tenant context.
+- [ ] Implement customer kiosk and configurator flows.
+- [ ] Provision AI provider, storage and render worker adapters.
+
+**Next chapter:** HO-TEST-01, end-to-end runtime, environment and security validation.

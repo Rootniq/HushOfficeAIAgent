@@ -88,3 +88,11 @@ Vercel project `hushoffice-ai-visual-studio` uses `preview/` as its static root 
 Neon project `hushoffice-ai-platform` (PostgreSQL 18.7, `aws-eu-central-1`) contains `production` and `sandbox` branches. Vercel Production `DATABASE_URL` points to `hushoffice_prod_app` on Production. Preview and Development `DATABASE_URL` point to `hushoffice_sandbox_app` on Sandbox. Exact connection strings are stored as sensitive Vercel variables only.
 
 Run `python3 scripts/validate_preview.py` for repository/preview structure checks. Database connectivity has been verified independently against both branches. Schema migrations are not yet present; do not treat an empty database as application-ready.
+
+## HO-BASE-01 runtime deployment
+
+Vercel project `hushoffice-ai-visual-studio` now targets `apps/web`, framework Next.js, Node.js 22.x, `npm install`, `npm run build`, function region FRA1. Production environment uses `APP_ENV=production` and the Production Neon runtime role; Preview/Development use `APP_ENV=sandbox` and the Sandbox runtime role. Values remain in Vercel sensitive environment variables.
+
+Runtime endpoints: `/api/health` is liveness; `/api/health/ready` performs a read-only database query and confirms the current role matches the configured environment. It returns no database host, username, password, SQL error or connection string. A 503 is expected when environment configuration is missing or inconsistent.
+
+Local run: Node 22, copy `.env.example` to `.env.local`, use only Sandbox DATABASE_URL, run `npm install`, `npm test`, `npm run build`, then `npm run dev` from `apps/web`.

@@ -117,3 +117,13 @@ Treat DWG, GLB, FBX, USDZ, 3DS and PBOX as untrusted input. Quarantine before pa
 - Do not log access tokens, session cookies, invitation tokens, connection strings or full customer transcripts.
 
 Provider-agnostic OIDC is the chosen boundary. Microsoft Entra ID is a candidate consistent with the brief's Microsoft 365 context, but no tenant, issuer, client ID or secret has been supplied/configured. Authentication remains fail-closed until a provider is configured.
+
+## 12. HO-BASE-01 runtime security controls
+
+- Vercel root is apps/web, Node 22.x, functions FRA1.
+- Security headers: HSTS, nosniff, X-Frame-Options DENY, strict Referrer-Policy, restrictive Permissions-Policy, COOP and CORP.
+- Server-only database module imports server-only and reads DATABASE_URL only on the server.
+- Health readiness is read-only, no-store and returns only safe status fields. Raw DB exceptions are not returned or logged.
+- Client component calls only the same-origin readiness route; it never receives DATABASE_URL.
+- OIDC is not configured; no login/session endpoint is exposed. No customer data endpoints are exposed.
+- CSP nonce integration, CSRF, CORS allowlist, distributed rate limiting and authenticated tenant transaction wrapper remain release gates for the next security/runtime increment.

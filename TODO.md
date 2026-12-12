@@ -70,3 +70,13 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Add CSRF, same-origin CORS, CSP, HSTS and rate-limiter middleware in the application runtime.
 - [ ] Add session rotation, revocation, invitation expiry and one-time acceptance integration tests.
 - [ ] Configure MFA requirement based on provider claims and organization policy.
+
+## HO-BASE-01 follow-up
+
+- [ ] Generate and commit a reproducible npm lockfile when a network-enabled build environment is available.
+- [ ] Implement OIDC callback/session lifecycle and transaction-local tenant context.
+- [ ] Add CSP nonce handling and runtime CSRF/CORS enforcement.
+- [ ] Add distributed rate limiting and structured redacted logs.
+- [ ] Build customer kiosk, consultant workspace and Hushfree M configurator flows.
+- [ ] Add product catalogue import and asset storage adapters.
+- [ ] Add rendering queue/worker and QA publication gate.
