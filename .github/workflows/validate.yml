@@ -1,0 +1,20 @@
+name: HushOffice validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview-and-docs:
+    name: Preview and documentation validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate standalone HTML preview and required docs
+        run: python3 scripts/validate_preview.py

@@ -92,3 +92,7 @@ HO-ARCH-01 is documentation and preview only. There are no application unit, int
 | HFM-012 | Manual pCon export | Record format, hash, metadata and rights; do not infer API provenance |
 
 No CAD geometry test is PASS until the supplied DWG has been inspected for units, coordinate system, layers, geometry and dimensions. AC1027 header indicates a DWG format generation only, not geometry validity.
+
+## Repository-level automated validation
+
+`python3 scripts/validate_preview.py` checks the HTML5 entry point, tab/panel ID parity, absence of external runtime dependencies and presence of the 16 mandatory project documents. GitHub Actions runs the same check for pull requests to `main` and pushes to `main`. This validates the standalone architecture preview only; it is not CAD, API, database or production application QA.

@@ -77,3 +77,12 @@ A roadmap change requires an explicit decision record. Do not start a later chap
 - [ ] Complete architecture review and Sandbox UAT.
 
 Next chapter remains HO-ENV-01, blocked until HO-ARCH-01 review, asset-rights and evidence gates are accepted.
+
+## HO-ARCH-01 closure evidence
+
+- [x] Static deployment entry point `preview/index.html` added.
+- [x] Repository validation script added.
+- [x] GitHub Actions validation workflow added for PR and main push.
+- [ ] Execute CI and confirm green result after the workflow is recognized by GitHub.
+- [ ] Vercel Preview and Sandbox UAT.
+- [ ] Technical CAD geometry validation remains a product-asset evidence gate; do not fabricate geometry or mark it approved.

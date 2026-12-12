@@ -78,3 +78,7 @@ The supplied HTML prototypes are demonstrations, not production systems. Their s
 First reference product: Hushfree M. Official product facts, source limits and finish families: PRODUCT_PROFILE_HUSHFREE_M.md. Target journey: CONFIGURATOR_WORKFLOW.md. Source inventory and SHA-256: ASSET_REGISTER.md.
 
 Official page: https://hushoffice.com/pl/produkty/hushfree-m/ . Configurator reference: https://box.pcon-solutions.com/ . pCon is treated as an observed manual workflow only. No public API, automated export, account entitlement or redistribution rights have been verified.
+
+## Local validation
+
+Run `python3 scripts/validate_preview.py` to validate the standalone preview and required documentation files. The deployable static entry point is `preview/index.html`.

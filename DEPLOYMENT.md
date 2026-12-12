@@ -76,3 +76,7 @@ Do not run long, memory-intensive high-resolution rendering as a default Vercel 
 - Secrets: rotate compromised credentials and invalidate dependent sessions.
 
 Exact provider-specific commands and runbooks are deferred until the infrastructure chapter provisions the services.
+
+## Static architecture preview
+
+The standalone entry point is `preview/index.html`. It has no build step or external runtime dependencies. The Vercel project should use repository root directory `preview`, no framework, and serve the directory as static output. Preview deployments only; do not promote to Production until the application and release gates are approved.
