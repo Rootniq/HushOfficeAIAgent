@@ -1,0 +1,62 @@
+import { test, expect } from "@playwright/test";
+
+test("liveness endpoint reports a safe sandbox runtime state", async ({ request }) => {
+  const response = await request.get("/api/health");
+  expect(response.status()).toBe(200);
+  const payload = await response.json();
+  expect(payload).toMatchObject({
+    status: "ok",
+    service: "hushoffice-ai-visual-studio",
+    environment: "sandbox",
+    authentication: "disabled"
+  });
+  expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:///i);
+});
+
+test("readiness endpoint fails closed without a database URL", async ({ request }) => {
+  const response = await request.get("/api/health/ready");
+  expect(response.status()).toBe(503);
+  const payload = await response.json();
+  expect(payload).toMatchObject({
+    status: "not_ready",
+    environment: "sandbox",
+    database: "not_configured"
+  });
+  expect(JSON.stringify(payload)).not.toMatch(/password|secret|DATABASE_URL|postgresql:///i);
+});
+
+test("home page exposes product modules and keeps staff login disabled", async ({ page }) => {
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: "Product modules" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sales & Product Studio" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Enterprise 3D Copilot" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Staff authentication" })).toBeVisible();
+  await expect(page.getByText("DISABLED")).toBeVisible();
+  await expect(page.getByText("NOT READY")).toBeVisible();
+});
+
+test("security headers and noindex policy are present", async ({ request }) => {
+  const response = await request.get("/");
+  const headers = response.headers();
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["strict-transport-security"]).toContain("max-age=31536000");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(headers["permissions-policy"]).toContain("microphone=()");
+  const html = await response.text();
+  expect(html).toMatch(/name="robots"[^>]*content="noindex, nofollow"/i);
+});
+
+test("robots endpoint prevents indexing of the runtime workspace", async ({ request }) => {
+  const response = await request.get("/robots.txt");
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain("Disallow: /");
+});
+
+test("mobile layout collapses the product module grid", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const columns = await page.locator(".module-grid").evaluate((node) => getComputedStyle(node).gridTemplateColumns);
+  expect(columns.split(" ").filter(Boolean)).toHaveLength(1);
+});

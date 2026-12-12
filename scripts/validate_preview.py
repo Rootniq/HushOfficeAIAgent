@@ -8,7 +8,7 @@ PREVIEWS = [
     ROOT / "preview" / "environment.html",
     ROOT / "preview" / "database.html",
     ROOT / "preview" / "security.html",
-    ROOT / "preview" / "runtime.html",
+    ROOT / "preview" / "runtime.html",\n    ROOT / "preview" / "testing.html",
 ]
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
@@ -26,7 +26,7 @@ APP_REQUIRED_FILES = [
     "apps/web/src/components/health-panel.js",
     "apps/web/src/lib/runtime-config.js",
     "apps/web/src/lib/runtime-config.test.js",
-    "apps/web/src/lib/server/database.js",
+    "apps/web/src/lib/server/database.js",\n    "apps/web/playwright.config.js", "apps/web/tests/e2e/runtime.spec.js",\n    "database/tests/schema-invariants.sql", "database/tests/README.md",
 ]
 
 class PreviewParser(HTMLParser):
@@ -64,7 +64,7 @@ def main():
             errors.append("No tab controls found")
         if set(parser.tabs) != set(parser.panels):
             errors.append(f"Tab/panel mismatch: tabs={parser.tabs}, panels={parser.panels}")
-        for page in ("environment.html", "database.html", "security.html", "runtime.html"):
+        for page in ("environment.html", "database.html", "security.html", "runtime.html", "testing.html"):
             if page not in source:
                 errors.append(f"Architecture preview does not link to {page}")
 

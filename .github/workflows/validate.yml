@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  preview-docs-and-runtime:
-    name: Preview, documentation and Next.js runtime
+  preview-docs-runtime-and-e2e:
+    name: Documentation, runtime build and browser E2E
     runs-on: ubuntu-latest
     steps:
       - name: Retrieve validation inputs through GitHub REST API
@@ -33,13 +33,15 @@ jobs:
               "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
               "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md",
               "preview/index.html", "preview/environment.html", "preview/database.html",
-              "preview/security.html", "preview/runtime.html",
+              "preview/security.html", "preview/runtime.html", "preview/testing.html",
               "database/migrations/0001_initial_domain_schema.sql",
               "database/migrations/0002_auth_sessions_invitations.sql",
               "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql",
               "database/grants/sandbox.sql", "database/grants/production.sql",
-              "database/seeds/0001_default_roles.sql", "scripts/validate_preview.py",
+              "database/seeds/0001_default_roles.sql", "database/tests/schema-invariants.sql",
+              "database/tests/README.md", "scripts/validate_preview.py",
               "apps/web/package.json", "apps/web/next.config.mjs",
+              "apps/web/playwright.config.js",
               "apps/web/src/app/layout.js", "apps/web/src/app/page.js",
               "apps/web/src/app/globals.css", "apps/web/src/app/robots.js",
               "apps/web/src/app/api/health/route.js",
@@ -48,6 +50,7 @@ jobs:
               "apps/web/src/lib/runtime-config.js",
               "apps/web/src/lib/runtime-config.test.js",
               "apps/web/src/lib/server/database.js",
+              "apps/web/tests/e2e/runtime.spec.js",
               "apps/web/.env.example", "apps/web/.nvmrc", "apps/web/.gitignore",
               "apps/web/README.md", "apps/web/public/favicon.svg"
           ]
@@ -72,16 +75,16 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate standalone previews and required documentation
+      - name: Validate standalone previews and required files
         run: python3 scripts/validate_preview.py
 
-      - name: Install web runtime dependencies
+      - name: Install runtime and test dependencies
         working-directory: apps/web
         run: npm install --no-audit --no-fund
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
-      - name: Run runtime configuration tests
+      - name: Run unit tests
         working-directory: apps/web
         run: npm test
 
@@ -91,3 +94,15 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
           APP_ENV: sandbox
+
+      - name: Install Chromium for Playwright
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser end-to-end tests
+        working-directory: apps/web
+        run: npm run test:e2e
+        env:
+          CI: 1
+          APP_ENV: sandbox
+          NEXT_TELEMETRY_DISABLED: 1
