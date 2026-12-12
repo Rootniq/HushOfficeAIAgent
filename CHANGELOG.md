@@ -61,3 +61,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added security response headers and environment/role mapping unit tests.
 - Extended GitHub Actions to install dependencies, run tests and build the app.
 - OIDC remains disabled; no customer CRUD, AI provider or rendering worker is active.
+
+## Unreleased / HO-TEST-01
+
+- Added Playwright Chromium E2E coverage for liveness, readiness, module dashboard, security headers, robots policy and mobile layout.
+- Added live Vercel Sandbox Preview E2E run that verifies the real Neon Sandbox runtime role and PostgreSQL 18.
+- Added read-only schema invariant query for both Neon branches.
+- Reconciled stale environment/database/deployment/security documentation.
+- Added standalone Test Control HTML preview.
+- Validation completed: 3 unit tests, 6 local browser tests, 6 live Preview browser tests and both database invariant checks passed.

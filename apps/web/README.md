@@ -22,3 +22,10 @@ Next.js App Router foundation for the HushOffice AI Visual Studio.
 The readiness endpoint never returns database host, username, password, SQL error or connection string. It returns HTTP 503 when configuration is missing, the role does not match the environment, or PostgreSQL major version is not 18.
 
 OIDC login remains disabled until provider configuration and server-side session integration are completed. Do not use the prototype role picker as production authentication.
+
+## Automated tests
+- Unit tests: npm test
+- Browser E2E: npm run test:e2e (Playwright Chromium)
+- Production build: npm run build
+
+CI builds with APP_ENV=sandbox and no DATABASE_URL to verify fail-closed readiness. The read-only database invariant query is in database/tests/schema-invariants.sql and is executed against both Neon branches during the database validation stage.

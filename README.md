@@ -1,100 +1,76 @@
 # HushOffice AI Visual Studio
 
-HushOffice AI Visual Studio is an independent product initiative for guided acoustic-pod product discovery, deterministic configuration, 3D assembly, visualization, quality assurance and consultant handoff.
+Independent enterprise product for customer qualification, product configuration and governed 3D visualization. HushOffice is architecturally independent from Nexora and YourSauna.
 
-**Current delivery status:** architecture baseline in progress. This repository does not yet contain a production application.
+## Current release state
 
-## Product scope
+**Runtime foundation deployed.** The application is a Next.js dashboard with liveness and read-only database readiness endpoints. The Neon domain schema and tenant security policies are provisioned in Sandbox and Production. OIDC staff login, customer kiosk, AI orchestration, product configurator and rendering worker are not yet active.
 
-The product contains two coordinated but independently scoped experiences:
+## Product modules
 
-1. **Sales & Product Studio:** multilingual kiosk and consultant workflow for qualifying customer requirements, matching catalog products through deterministic rules, capturing optional leads and exporting a session summary.
-2. **Enterprise 3D Copilot:** product-aware 3D configuration and visualization workflow using approved geometry, materials, accessories and controlled rendering.
+- Sales & Product Studio: kiosk, requirements capture, deterministic Rules Engine, product recommendations and consultant handoff.
+- Enterprise 3D Copilot: product selection, material/finish/accessory configuration, scene composition and visualization.
+- AI Design Agent: typed proposals only; no direct write access to approved product truth or protected geometry.
+- Product Intelligence: versioned product catalogue, variants, compatibility rules, assets and provenance.
+- Quality & Approval: PASS / REVIEW / FAIL, QA evidence and human approval.
+- Rendering Workers: isolated asynchronous rendering, not provisioned yet.
 
-They may share domain contracts, identity, persistence and audit services. Their UI flows and rendering responsibilities remain separate.
+## Technology
 
-## Core principles
+- Next.js 16.4 App Router, React 19.3, Node.js 22.x.
+- Vercel, functions in FRA1.
+- Neon PostgreSQL 18.7, one dedicated project with separate Sandbox and Production branches.
+- Server-side Neon HTTP driver for read-only readiness.
+- Playwright Chromium E2E, Node.js unit tests, SQL schema invariants.
 
-- Product catalog and manufacturer rules are authoritative. An LLM may interpret language but cannot invent product facts or approve compatibility.
-- Approved geometry is protected from generative image modification.
-- Every model, material and reference image has provenance, version and rights metadata.
-- Demo data is always visibly marked as demo and cannot be represented as a certified product fact.
-- Human approval is required for REVIEW outcomes and final release of controlled artifacts.
-- HushOffice remains independent from Nexora and YourSauna. No runtime dependency or unapproved code transfer is permitted.
+## Repository layout
 
-## Current repository state
+- apps/web: deployable Next.js runtime.
+- database/migrations: versioned PostgreSQL migrations.
+- database/grants: environment-specific runtime permissions.
+- database/seeds: static RBAC role definitions.
+- database/tests: read-only schema invariant checks.
+- preview: self-contained HTML architecture, environment, database, security, runtime and test previews.
+- scripts: repository/preview validation.
+- docs at repository root: architecture, API, database, security, deployment, testing and operating guides.
 
-- GitHub repository: private, default branch \`main\`.
-- Bootstrap commit: \`2f58a258438410f31991cb80daded91bf4bf163ac57e22be4f2b854d1a2e716b\`.
-- Active architecture branch: \`ho-arch-01/architecture-baseline\`.
-- The bootstrap commit contains only this repository initialization note. The architecture baseline is being delivered as a single chapter commit and pull request.
-- No production Vercel project, HushOffice Neon project or HushOffice ElevenLabs agent was found in the 12 December 2026 read-only audit.
+## Local development
 
-## Documentation map
+Requirements: Node.js 22 and npm.
 
-| Document | Purpose |
-|---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | System boundaries, modules, data and runtime flows |
-| [ROADMAP.md](ROADMAP.md) | Chapter sequence and delivery status |
-| [CHANGELOG.md](CHANGELOG.md) | Version and chapter history |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Environment and deployment model |
-| [API.md](API.md) | Proposed service contracts |
-| [DATABASE.md](DATABASE.md) | Proposed relational model |
-| [SECURITY.md](SECURITY.md) | Security, privacy and governance controls |
-| [TESTING.md](TESTING.md) | Test strategy and acceptance evidence |
-| [USER_GUIDE.md](USER_GUIDE.md) | Visitor and consultant workflows |
-| [ADMIN_GUIDE.md](ADMIN_GUIDE.md) | Administrative workflows |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Git, review and chapter workflow |
-| [LICENSE.md](LICENSE.md) | Current licensing notice |
-| [TODO.md](TODO.md) | Backlog and blockers |
-| [DECISIONS.md](DECISIONS.md) | Architecture decision record |
-| [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | Known limitations and remediation |
-| [preview/HO-ARCH-01-architecture-preview.html](preview/HO-ARCH-01-architecture-preview.html) | Standalone visual architecture preview |
+1. Copy apps/web/.env.example to apps/web/.env.local.
+2. Use only the dedicated Neon Sandbox DATABASE_URL.
+3. Set APP_ENV=sandbox.
+4. From apps/web run npm install, npm test, npm run build and npm run dev.
+5. For browser E2E, install Chromium with npx playwright install chromium and run npm run test:e2e.
 
-## Source basis and status notation
+Never use Production credentials locally. Do not expose DATABASE_URL through NEXT_PUBLIC variables.
 
-The initial baseline uses the supplied HO-P0 audit, Sales & Product Studio MVP 1.0 PRD, two supplied HTML prototypes and the supplied AI solution brief. Statements about current external infrastructure are based on the read-only connector audit dated 12 December 2026.
+## Runtime endpoints
 
-- **Source requirement:** explicitly present in supplied product material.
-- **Approved governance:** covered by the accepted HO-GOV-001 delivery standard.
-- **Proposed:** architecture recommendation requiring validation before implementation.
-- **Blocked:** cannot be validated or completed with current evidence.
+- GET /api/health: liveness and safe environment/authentication state.
+- GET /api/health/ready: read-only Neon connectivity, expected branch-role and PostgreSQL major verification.
 
-## Getting started
+The readiness endpoint returns no database host, name, username, password, connection string or raw SQL error. It returns 503 when configuration is absent or mismatched.
 
-This chapter is documentation-only. There is no application runtime to install yet.
+## Environment mapping
 
-1. Read [ARCHITECTURE.md](ARCHITECTURE.md).
-2. Review open decisions in [DECISIONS.md](DECISIONS.md).
-3. Review blockers in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
-4. Use the standalone HTML preview for a visual overview. It does not require the application runtime or external libraries.
+- Vercel Preview and Development: APP_ENV=sandbox, Neon Sandbox runtime role.
+- Vercel Production: APP_ENV=production, Neon Production runtime role.
+- Database secrets are stored only in Vercel sensitive environment variables.
 
-## Product disclaimer
+## Security state
 
-The supplied HTML prototypes are demonstrations, not production systems. Their sample catalog records are demo records. UI badges and prototype QA labels are not evidence of validated manufacturer geometry, compatibility or render quality.
+- 38 PostgreSQL tables, 20 FORCE-RLS tables on both branches.
+- Separate runtime roles and least-privilege grants.
+- OIDC is not configured. Staff login remains disabled.
+- No customer CRUD or tenant-facing API is exposed yet.
+- The prototype role selector is demo-only.
 
-## HO-ARCH-01-R1: Hushfree M baseline
+## Documentation
 
-First reference product: Hushfree M. Official product facts, source limits and finish families: PRODUCT_PROFILE_HUSHFREE_M.md. Target journey: CONFIGURATOR_WORKFLOW.md. Source inventory and SHA-256: ASSET_REGISTER.md.
+See ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, DEPLOYMENT.md, API.md, DATABASE.md, SECURITY.md, TESTING.md, USER_GUIDE.md, ADMIN_GUIDE.md, CONTRIBUTING.md, LICENSE.md, TODO.md, DECISIONS.md, KNOWN_ISSUES.md, ENVIRONMENT_REGISTRY.md and AUTHENTICATION.md.
 
-Official page: https://hushoffice.com/pl/produkty/hushfree-m/ . Configurator reference: https://box.pcon-solutions.com/ . pCon is treated as an observed manual workflow only. No public API, automated export, account entitlement or redistribution rights have been verified.
+## Validation status
 
-## Local validation
-
-Run `python3 scripts/validate_preview.py` to validate the standalone preview and required documentation files. The deployable static entry point is `preview/index.html`.
-
-## Environment baseline
-
-The dedicated Neon project, Production/Sandbox branches, branch-specific runtime roles and Vercel environment variable scopes are recorded in [ENVIRONMENT_REGISTRY.md](ENVIRONMENT_REGISTRY.md). Secret values remain in Vercel and are not stored in Git. The database is provisioned but the application schema is not yet migrated.
-
-## Database foundation
-
-HO-DB-01 adds the versioned domain schema, tenant-scoped persistence, row-level security and environment-specific grants. See `database/migrations/0001_initial_domain_schema.sql`, `database/grants/` and `database/seeds/`. The schema is applied to both Neon branches; no customer or tenant records are seeded.
-
-## Security foundation
-
-HO-SEC-01 adds server-managed auth sessions, tenant invitations, role-gated invitation policies and the OIDC security contract. See AUTHENTICATION.md. Provider credentials remain unconfigured; the existing demo role selector is not a production identity mechanism.
-
-## Application runtime baseline
-
-The web runtime now lives in `apps/web`, using Next.js 16.4, React 19.3 and Node.js 22. Vercel root directory is moved to `apps/web`. The first runtime exposes liveness and read-only database readiness endpoints; it does not expose customer data or staff login. Run `npm install`, `npm test`, `npm run build` and `npm run dev` from `apps/web`.
+HO-TEST-01 is complete: static/documentation checks PASS, 3 unit tests PASS, Next.js build PASS, 6 local Chromium E2E tests PASS, 6 live Vercel Sandbox Preview E2E tests PASS and read-only database invariants PASS on both Neon branches.
