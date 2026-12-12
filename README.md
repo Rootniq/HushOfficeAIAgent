@@ -70,3 +70,7 @@ The readiness endpoint returns no database host, name, username, password, conne
 ## Documentation
 
 See ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, DEPLOYMENT.md, API.md, DATABASE.md, SECURITY.md, TESTING.md, USER_GUIDE.md, ADMIN_GUIDE.md, CONTRIBUTING.md, LICENSE.md, TODO.md, DECISIONS.md, KNOWN_ISSUES.md, ENVIRONMENT_REGISTRY.md and AUTHENTICATION.md.
+
+## Validation status
+
+HO-TEST-01 is complete: static/documentation checks PASS, 3 unit tests PASS, Next.js build PASS, 6 local Chromium E2E tests PASS, 6 live Vercel Sandbox Preview E2E tests PASS and read-only database invariants PASS on both Neon branches.

@@ -28,3 +28,19 @@ One chapter = one branch, one PR, one final Vercel Preview and one validation cy
 ## Current limitations
 
 OIDC callback, session lifecycle, tenant transaction wrapper, customer CRUD, kiosk, configurator, AI and rendering are not implemented. Their tests are not claimed as PASS.
+
+
+## HO-TEST-01 execution results (2026-12-12)
+
+| Validation | Result | Evidence |
+|---|---|---|
+| Standalone HTML / required documentation | PASS | GitHub Actions run 49001598103 |
+| Node.js unit tests | PASS, 3/3 | GitHub Actions run 49001598103 |
+| Next.js production build | PASS | GitHub Actions run 49001598103 |
+| Local Playwright Chromium E2E | PASS, 6/6 | GitHub Actions run 49001598103 |
+| Live Vercel Sandbox Preview E2E | PASS, 6/6 | GitHub Actions run 49001598103 |
+| Live database readiness | PASS | Sandbox role verified, PostgreSQL major 18 |
+| Schema invariants | PASS on both branches | Read-only query returned all assertions true |
+| Tenant isolation / invitation RLS | PASS in Sandbox | Temporary test fixtures removed |
+
+The live Preview test confirms the actual Vercel Preview is connected to the Neon Sandbox branch with the expected runtime role. The dashboard reports READY. Production branch was validated separately through read-only SQL invariants; no Production customer data was used.

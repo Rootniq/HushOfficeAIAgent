@@ -80,3 +80,9 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Build customer kiosk, consultant workspace and Hushfree M configurator flows.
 - [ ] Add product catalogue import and asset storage adapters.
 - [ ] Add rendering queue/worker and QA publication gate.
+
+## HO-TEST-01 closure follow-up
+
+- [ ] Generate and commit package-lock.json from a network-enabled build environment.
+- [ ] Add automated backup/restore and retention validation.
+- [ ] Configure GitHub branch rules when repository plan/API supports it.
