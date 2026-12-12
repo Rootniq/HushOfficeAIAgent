@@ -71,3 +71,7 @@ Use `ENVIRONMENT_REGISTRY.md` as the canonical variable and scope reference. Cre
 ## 9. Database migration administration
 
 Migrations are versioned under `database/migrations/`. Apply each migration to Sandbox first using the `hushoffice_owner` role, execute its verification scenarios, then apply the same SQL to Production. Apply the corresponding environment grant file after schema creation. Record the migration version and repository blob fingerprint in `schema_migrations`. Never use the application runtime role for DDL. Keep default privileges revoked; later migrations must explicitly grant required table permissions. Before release, confirm schema parity with Neon branch comparison.
+
+## 10. Identity and tenant invitation administration
+
+The production staff login boundary is provider-agnostic OIDC. Configure issuer, client ID, client secret, redirect URI and scopes only in Vercel sensitive/plain environment variables according to ENVIRONMENT_REGISTRY.md. Do not use the prototype role picker as authentication. Tenant invitations require an active tenant administrator/platform administrator membership; invitation token hashes are stored, not raw tokens. Revoke sessions by setting revoked_at; never delete audit history to hide an access event. Live OIDC configuration is intentionally pending provider tenant details.

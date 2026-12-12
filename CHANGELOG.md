@@ -44,3 +44,11 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added separate Sandbox and Production grants, catalog read-only permissions, protected migration/configuration tables and revoked default grants.
 - Seeded six baseline RBAC roles in both branches.
 - Applied schema to Sandbox, validated, then applied the same migration to Production.
+
+## Unreleased / HO-SEC-01
+
+- Added auth_sessions and tenant_invitations tables, RLS policies and least-privilege grants.
+- Added tenant-admin/platform-admin-only invitation policy at database level.
+- Applied migration 0002 to Sandbox and Production and recorded the same migration fingerprint.
+- Defined provider-agnostic OIDC + PKCE, session cookie, CSRF, CORS, headers, rate-limit and RBAC controls.
+- Added security workflow preview and authentication documentation. No OIDC provider credentials or live staff login were configured.

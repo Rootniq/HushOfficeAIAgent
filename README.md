@@ -90,3 +90,7 @@ The dedicated Neon project, Production/Sandbox branches, branch-specific runtime
 ## Database foundation
 
 HO-DB-01 adds the versioned domain schema, tenant-scoped persistence, row-level security and environment-specific grants. See `database/migrations/0001_initial_domain_schema.sql`, `database/grants/` and `database/seeds/`. The schema is applied to both Neon branches; no customer or tenant records are seeded.
+
+## Security foundation
+
+HO-SEC-01 adds server-managed auth sessions, tenant invitations, role-gated invitation policies and the OIDC security contract. See AUTHENTICATION.md. Provider credentials remain unconfigured; the existing demo role selector is not a production identity mechanism.

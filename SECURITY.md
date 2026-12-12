@@ -101,3 +101,19 @@ Treat DWG, GLB, FBX, USDZ, 3DS and PBOX as untrusted input. Quarantine before pa
 - Default privileges for future tables and sequences are revoked for runtime roles. Each migration must explicitly grant only required access.
 - RLS context values are trusted server context, not browser claims. API authentication and tenant membership checks must precede `SET LOCAL app.tenant_id` and `SET LOCAL app.user_id`.
 - The database runtime roles do not own tables and do not bypass RLS. Owner role is reserved for migrations.
+
+## 11. HO-SEC-01 identity and access policy
+
+- Production staff access must use a server-verified OIDC identity. The PRD's demo role selector remains demo-only and must never grant real Consultant/Admin permissions.
+- OIDC uses Authorization Code + PKCE (S256), exact issuer/audience validation, signature verification against issuer JWKS, nonce/state validation, short clock skew and an explicit algorithm allowlist.
+- Session cookies are opaque, random, HttpOnly, Secure, SameSite=Lax, Path=/ and host-only (__Host- prefix). Persist only a SHA-256 token hash. Revoke sessions server-side on logout, expiry or security event.
+- Staff sessions use configurable idle and absolute expiry. Kiosk sessions retain the PRD's 180-second inactivity reset; kiosk sessions are not staff identities.
+- Tenant selection is not authorization. Resolve the authenticated subject to app_users, verify an active tenant membership and role, then set transaction-local app.user_id and app.tenant_id.
+- Enforce RBAC server-side on every staff endpoint. Deny by default. platform_admin is not a blanket cross-tenant data bypass; every operation still requires an explicit tenant context.
+- Invitation tokens are random, single-use, hashed at rest, expiry-bound and accepted only after identity verification. Invitation creation is restricted by RLS to tenant administrators/platform administrators.
+- Protect state-changing endpoints with CSRF tokens and Origin checks. CORS is same-origin/allowlist only; never combine wildcard origins with credentials.
+- Apply CSP, HSTS, nosniff, strict referrer policy, frame denial and a restrictive Permissions-Policy. Enable microphone only on kiosk routes after explicit user consent.
+- Rate-limit login, callbacks, invitation creation/acceptance, lead submission, AI requests and render requests. Use a distributed limiter before multi-instance production use.
+- Do not log access tokens, session cookies, invitation tokens, connection strings or full customer transcripts.
+
+Provider-agnostic OIDC is the chosen boundary. Microsoft Entra ID is a candidate consistent with the brief's Microsoft 365 context, but no tenant, issuer, client ID or secret has been supplied/configured. Authentication remains fail-closed until a provider is configured.

@@ -97,3 +97,15 @@ Status: Accepted. Catalog data is read-only to runtime roles; operational tenant
 ## ADR-HO-DB-01-04: Sandbox-first migration promotion
 
 Status: Accepted. Apply and validate migrations in Sandbox before Production. Both branches currently hold identical schema version 0001 and identical seeded RBAC role definitions.
+
+## ADR-HO-SEC-01-01: Provider-agnostic OIDC boundary
+
+Status: Accepted for implementation. Staff identity uses OIDC Authorization Code + PKCE, with issuer/audience/signature/state/nonce validation. Microsoft Entra ID is a candidate based on the supplied brief's Microsoft 365 context, but no provider tenant or credentials are configured. The MVP's demo role selector remains demo-only.
+
+## ADR-HO-SEC-01-02: Server-managed opaque sessions
+
+Status: Accepted. Browser receives only a secure opaque __Host- cookie. Server persists a hash of the token in auth_sessions; raw session tokens and provider tokens are not stored in the browser's local storage or Git.
+
+## ADR-HO-SEC-01-03: Tenant invitations require tenant admin role
+
+Status: Accepted. Database RLS requires an active membership with tenant_admin or platform_admin role for invitation operations. API must repeat authorization checks and validate the target role.

@@ -133,3 +133,20 @@ Do not infer application readiness from infrastructure connectivity alone.
 | DB-013 | Test fixture cleanup | PASS, temporary tenant/user/session fixtures removed |
 
 No production customer data was used. Six static RBAC role definitions are seeded in both branches. Runtime API integration and transaction-local tenant context remain unimplemented and belong to HO-SEC-01.
+
+## 11. HO-SEC-01 security validation
+
+| ID | Test | Result |
+|---|---|---|
+| SEC-001 | Migration 0002 applied to Sandbox | PASS |
+| SEC-002 | Migration 0002 applied to Production | PASS |
+| SEC-003 | Auth session self-scope | PASS in Sandbox, current user sees own session only |
+| SEC-004 | Tenant admin creates invitation | PASS in Sandbox |
+| SEC-005 | Consultant creates invitation | DENIED by RLS in Sandbox |
+| SEC-006 | Token storage | PASS, only token hash column exists |
+| SEC-007 | Expiry and single pending invitation constraints | PASS, DB constraints/index present |
+| SEC-008 | Schema parity | PASS, 38 tables / 20 FORCE-RLS on both branches |
+| SEC-009 | OIDC callback and browser session | NOT RUN, runtime not implemented/provider not configured |
+| SEC-010 | CSRF/CORS/security headers | SPECIFIED, runtime validation in HO-BASE-01 |
+
+No live staff credentials were issued. No tenant/user fixture remains after tests.

@@ -113,3 +113,17 @@ Next chapter remains HO-ENV-01, blocked until HO-ARCH-01 review, asset-rights an
 - [ ] Add transactional migration runner and integration tests in runtime.
 
 **Next chapter:** HO-SEC-01, server-side security, authentication boundary and tenant-context enforcement.
+
+## HO-SEC-01: Authentication and authorization foundation
+
+- [x] Add server-managed auth session records storing token hashes only.
+- [x] Add tenant invitation records with expiry, revocation and one-pending-invite-per-email constraints.
+- [x] Enforce invitation writes through tenant-admin/platform-admin RLS policy.
+- [x] Apply migration and environment-specific grants to Sandbox first, then Production.
+- [x] Validate auth-session self-scope and tenant-admin invitation access in Sandbox.
+- [x] Validate 38 tables / 20 FORCE-RLS tables and schema parity across branches.
+- [x] Define provider-agnostic OIDC, PKCE, session-cookie, CSRF, CORS, security-header and RBAC contracts.
+- [ ] Implement the runtime OIDC callback, cookie/session lifecycle and tenant context in HO-BASE-01.
+- [ ] Configure the chosen OIDC provider and credentials after tenant/admin onboarding details are available.
+
+**Next chapter:** HO-BASE-01, application runtime scaffold and integration of the security boundary. Production staff access remains disabled until that chapter is validated.

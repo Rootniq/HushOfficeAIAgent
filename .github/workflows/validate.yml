@@ -31,7 +31,7 @@ jobs:
               "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
               "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
               "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
-              "preview/index.html", "preview/environment.html", "preview/database.html", "database/migrations/0001_initial_domain_schema.sql", "database/grants/sandbox.sql", "database/grants/production.sql", "database/seeds/0001_default_roles.sql", "scripts/validate_preview.py", "ENVIRONMENT_REGISTRY.md"
+              "preview/index.html", "preview/environment.html", "preview/database.html", "preview/security.html", "database/migrations/0001_initial_domain_schema.sql", "database/migrations/0002_auth_sessions_invitations.sql", "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql", "database/grants/sandbox.sql", "database/grants/production.sql", "database/seeds/0001_default_roles.sql", "scripts/validate_preview.py", "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md"
           ]
           for path in paths:
               url = f"https://api.github.com/repos/{repo}/contents/{path}?ref={ref}"

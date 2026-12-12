@@ -52,3 +52,9 @@ This guide describes target workflows. The current repository contains architect
 Select Hushoffice → Hushfree → Hushfree M. Inspect exterior/interior in interactive 3D. Choose only options in the approved configuration schema. Describe an idea in PL/EN/DE/FR. Review the AI's structured proposal and assumptions. Run compatibility and protected-geometry validation. Inspect the candidate preview, request a render, review QA and obtain consultant/manufacturer approval where required. Export/share only the approved project package.
 
 Official product page describes capacity 1-4 persons, external dimensions 2210 × 1390 × 2300 mm and removable furniture. Current options must be confirmed against current manufacturer data. pCon screenshots show a manual workflow, not a live integration. This is a target workflow, not an implemented application.
+
+## 7. Staff access and customer privacy
+
+The kiosk customer journey does not require account creation and must not collect personal data at session start. Microphone use requires explicit consent; raw audio is not stored by default. Contact details are collected only at the Summary & Handoff step with explicit contact consent.
+
+Consultant and Administrator access in the supplied MVP prototype uses a demonstrational role selector. It is not production authentication and must not be used to protect live customer data. Production staff access will use the configured OIDC provider, tenant membership and server-side RBAC. Until provider credentials and the runtime callback are configured, staff login remains disabled.

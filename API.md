@@ -116,3 +116,19 @@ Proposed only, not deployed:
 | POST | /api/v1/projects/{id}/approval-events | Record human approval/rejection |
 
 AI proposal payload contains schema version, product ID/revision, configuration ID, locale, user intent and allowed operation classes. Response contains proposal ID, status, operations, assumptions, required rule checks and explanation. AI output is untrusted. Server schema validation and deterministic product rules run before scene assembly. APPROVED is not an AI response status. No undocumented pCon endpoints or unauthorized browser automation.
+
+## 9. HO-SEC-01 authentication and invitation contracts
+
+Proposed contracts only; runtime handlers are not implemented until HO-BASE-01.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /api/v1/auth/login | Start OIDC Authorization Code + PKCE; issue state/nonce |
+| GET | /api/v1/auth/callback | Validate state, nonce, issuer, audience and token signature; establish server session |
+| GET | /api/v1/auth/session | Return safe current-user and tenant-membership projection, never provider tokens |
+| POST | /api/v1/auth/logout | Revoke current auth session and clear cookie |
+| GET | /api/v1/tenants | List only active memberships for authenticated user |
+| POST | /api/v1/tenants/{tenantId}/invitations | Create tenant invitation after tenant-admin/platform-admin authorization |
+| POST | /api/v1/invitations/accept | Accept one-time invitation after OIDC identity/email verification |
+
+All endpoints require server-side auth and RBAC. State-changing endpoints require CSRF and same-origin checks. Login and invitation endpoints are rate-limited. Responses must not expose raw tokens, token hashes, provider credentials or DB connection details.

@@ -60,3 +60,13 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Add retention/redaction policies for conversation messages and PII.
 - [ ] Add backup/restore and point-in-time recovery runbook.
 - [ ] Evaluate pooled connection URLs and serverless connection limits before production traffic.
+
+## HO-SEC-01 follow-up
+
+- [ ] Select and provision the OIDC tenant/provider (Microsoft Entra ID is a candidate, not yet approved/configured).
+- [ ] Add server callback with PKCE S256, state, nonce, issuer/audience/signature checks.
+- [ ] Implement secure __Host- session cookie and hashed session token persistence.
+- [ ] Implement transaction wrapper that maps verified OIDC subject to app_users, checks membership/role, then sets app.user_id and app.tenant_id.
+- [ ] Add CSRF, same-origin CORS, CSP, HSTS and rate-limiter middleware in the application runtime.
+- [ ] Add session rotation, revocation, invitation expiry and one-time acceptance integration tests.
+- [ ] Configure MFA requirement based on provider claims and organization policy.
