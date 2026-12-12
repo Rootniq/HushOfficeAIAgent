@@ -130,10 +130,9 @@ jobs:
           import json, os, re, sys, time, urllib.request
           repo, number, sha, token = os.environ["GH_REPOSITORY"], os.environ["GH_PR_NUMBER"], os.environ["GH_SHA"], os.environ["GH_TOKEN"]
           headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
-          pull_url = f"https://api.github.com/repos/{repo}/pulls/{number}"
-          request = urllib.request.Request(pull_url, headers=headers)
-          with urllib.request.urlopen(request, timeout=30) as response:
-              pr = json.loads(response.read().decode("utf-8"))
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as handle:
+              event = json.load(handle)
+          pr = event.get("pull_request") or {}
           match = re.search(r"^Preview URL:\s*(https://\S+)", pr.get("body") or "", re.MULTILINE)
           if not match:
               sys.exit("PR body must include a final Preview URL: https://... line")
