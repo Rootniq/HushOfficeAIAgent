@@ -4,7 +4,7 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**Runtime foundation deployed.** The application is a Next.js dashboard with liveness and read-only database readiness endpoints. The Neon domain schema and tenant security policies are provisioned in Sandbox and Production. OIDC staff login, customer kiosk, AI orchestration, product configurator and rendering worker are not yet active.
+**Runtime foundation and HO-BASE-02 UI shells deployed.** The Next.js application includes a customer kiosk and consultant workspace with interactive, synthetic demo data. The flows are local-only and do not authenticate users, persist records, contact consultants or access customer data. OIDC staff login, trusted tenant context, live catalogue, AI orchestration, approved product configurator and rendering worker remain inactive.
 
 ## Product modules
 
@@ -65,7 +65,7 @@ The readiness endpoint returns no database host, name, username, password, conne
 - Separate runtime roles and least-privilege grants.
 - OIDC is not configured. Staff login remains disabled.
 - No customer CRUD or tenant-facing API is exposed yet.
-- The prototype role selector is demo-only.
+- The customer kiosk and consultant workspace are demo-only. They use synthetic data and local browser state; do not enter personal or confidential information.
 
 ## Documentation
 
@@ -76,3 +76,10 @@ See ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, DEPLOYMENT.md, API.md, DATABASE.m
 HO-TEST-01 is complete: static/documentation checks PASS, 3 unit tests PASS, Next.js build PASS, 6 local Chromium E2E tests PASS, 6 live Vercel Sandbox Preview E2E tests PASS and read-only database invariants PASS on both Neon branches.
 
 Repository governance and release controls are documented in GOVERNANCE.md. Branch protection/rulesets are unavailable on the current GitHub Free private-repository plan; compensating controls are enforced through CODEOWNERS, PR metadata validation and live environment E2E checks.
+
+## HO-BASE-02: Staff Workspace & Kiosk
+
+- Customer kiosk: `/kiosk`, requirements capture, review and local-only handoff preview.
+- Consultant workspace: `/workspace`, synthetic session queue, filters, session details and ephemeral notes.
+- Standalone preview: `/ho-base-02-preview.html`.
+- No OIDC, customer persistence, production data access or live consultant delivery is enabled.

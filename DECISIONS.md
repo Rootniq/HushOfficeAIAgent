@@ -34,3 +34,6 @@ Status: Accepted. Do not make the enterprise product repository public to obtain
 ## ADR-HO-REPO-01-02: Compensating release controls
 
 Status: Accepted. Until branch protection is available, enforce chapter naming, PR metadata, CODEOWNERS, CI, live Preview E2E, manual review and squash-only merge process. These are compensating controls, not equivalent to branch protection.
+
+### ADR-HO-BASE-02: Demo-first workspace and kiosk shell
+Accepted for HO-BASE-02. Deliver the customer and consultant presentation workflows using synthetic fixtures and ephemeral browser state. Do not enable real customer data, staff authorization, persistence or outbound handoff until OIDC, trusted tenant context, RBAC and retention controls are implemented and separately validated.

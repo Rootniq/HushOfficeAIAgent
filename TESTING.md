@@ -50,3 +50,17 @@ The live Preview test confirms the actual Vercel Preview is connected to the Neo
 - Pull Request: CI reads the final Preview URL from the PR body, waits for Vercel status success and runs the browser suite against the live Sandbox Preview. Readiness must report the Sandbox role and PostgreSQL 18.
 - Main push: CI waits for Vercel Production status success and runs the same read-only suite against the stable Production alias. Readiness must report the Production role and PostgreSQL 18.
 - These are read-only smoke tests; they do not create or alter customer data.
+
+## HO-BASE-02 UI validation
+
+The Playwright suite adds two browser scenarios:
+
+- Customer kiosk: enter requirements, review the summary, require explicit demo consent, create a local-only handoff preview and verify that no persistence is claimed.
+- Consultant workspace: filter synthetic sessions, inspect a session and add an ephemeral note.
+
+Manual checks:
+- [ ] Verify both routes at desktop and 390px mobile widths.
+- [ ] Confirm demo-only notice is visible on both routes.
+- [ ] Confirm no request is made to customer/session APIs.
+- [ ] Confirm no real customer data or credentials are present in fixtures.
+- [ ] Open `/ho-base-02-preview.html` without network dependencies.

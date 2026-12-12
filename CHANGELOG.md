@@ -77,3 +77,16 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added PR metadata governance validation.
 - Generalized CI to wait for live Vercel Preview and run Sandbox E2E; main CI waits for Production and runs read-only Production smoke tests.
 - Documented GitHub private-repository plan limitation preventing branch protection and rulesets.
+
+## 2026-12-13
+
+### HO-REPO-01 closure
+- Merged PR #7 by squash as commit `2d1cb4371155b04afd0bcb9792354781a0844b7a`.
+- CI run #40 passed after the main deployment, including read-only Production E2E smoke tests.
+
+### HO-BASE-02
+- Added a customer kiosk route at `/kiosk` with requirements capture, review and local-only handoff preview.
+- Added a consultant workspace at `/workspace` with synthetic session queue, filters, details and ephemeral notes.
+- Added an explicit demo-only security boundary. No authentication, database persistence, customer records or external delivery is enabled.
+- Added a self-contained standalone HTML preview at `/ho-base-02-preview.html`.
+- Added Playwright coverage for both workflows.

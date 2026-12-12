@@ -77,7 +77,7 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Implement OIDC callback/session lifecycle and transaction-local tenant context.
 - [ ] Add CSP nonce handling and runtime CSRF/CORS enforcement.
 - [ ] Add distributed rate limiting and structured redacted logs.
-- [ ] Build customer kiosk, consultant workspace and Hushfree M configurator flows.
+- [x] Build demo-only customer kiosk and consultant workspace shells (HO-BASE-02).\n- [ ] Build the Hushfree M configurator after manufacturer data and approved assets are available.
 - [ ] Add product catalogue import and asset storage adapters.
 - [ ] Add rendering queue/worker and QA publication gate.
 
@@ -92,3 +92,13 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Upgrade private repository owner to GitHub Pro, if approved, then enable main branch ruleset with PR review, required CI, conversation resolution and force-push denial.
 - [ ] Delete superseded ho-env-01/environment-baseline branch from GitHub after final confirmation.
 - [ ] Restrict repository merge methods to squash only and enable delete-branch-on-merge when repository administration access permits.
+
+## HO-BASE-02 closure checks
+- [x] Customer kiosk route and requirements capture.
+- [x] Summary review and explicit demo consent gate.
+- [x] Local-only handoff preview with no server transmission.
+- [x] Consultant workspace with synthetic session queue and filters.
+- [x] Session detail and ephemeral note interaction.
+- [x] Responsive styling and standalone HTML preview.
+- [x] Playwright coverage for kiosk and consultant flows.
+- [ ] HO-SEC-02: OIDC, trusted tenant context and RBAC runtime before real staff/customer data.

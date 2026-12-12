@@ -43,3 +43,11 @@ Secrets exist only in Vercel sensitive environment variables. No secret values b
 ## Release gates
 
 No customer data workflows until OIDC, server session, trusted tenant transaction context, CSRF/CORS/CSP, rate limiting, retention and Sandbox UAT are complete.
+
+## HO-BASE-02 demo route boundary
+
+- `/kiosk` and `/workspace` are demonstrators, not authenticated production workflows.
+- Session fixtures are synthetic and embedded in the presentation component.
+- Form data, consent toggle and consultant notes remain in client memory only. They are not sent to server routes or persisted.
+- The pages display a warning not to enter personal or confidential data.
+- The routes must not be used to process real customer information before HO-SEC-02 implements OIDC, secure sessions, trusted tenant context, RBAC, CSRF and audit controls.

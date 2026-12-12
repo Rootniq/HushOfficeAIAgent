@@ -62,3 +62,28 @@ test("mobile layout collapses the product module grid", async ({ page }) => {
   const columns = await page.locator(".module-grid").evaluate((node) => getComputedStyle(node).gridTemplateColumns);
   expect(columns.split(" ").filter(Boolean)).toHaveLength(1);
 });
+
+
+test("customer kiosk completes a local demo handoff without persistence",async({page})=>{
+ await page.goto("/kiosk");
+ await expect(page.getByRole("heading",{name:"Kiosk klienta"})).toBeVisible();
+ await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
+ await page.getByLabel("Dodatkowe wymagania").fill("Ekran do wideokonferencji.");
+ await page.getByRole("button",{name:"Przejdź do podsumowania"}).click();
+ await expect(page.getByRole("heading",{name:"Podsumowanie sesji"})).toBeVisible();
+ await page.getByRole("checkbox").check();
+ await page.getByRole("button",{name:"Utwórz podgląd przekazania"}).click();
+ await expect(page.getByRole("heading",{name:"Przekazanie przygotowane lokalnie"})).toBeVisible();
+ await expect(page.getByText(/Nie zostało zapisane w bazie/i)).toBeVisible();
+});
+
+test("consultant workspace filters synthetic sessions and adds an ephemeral note",async({page})=>{
+ await page.goto("/workspace");
+ await expect(page.getByRole("heading",{name:"Workspace konsultanta"})).toBeVisible();
+ await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
+ await page.getByRole("button",{name:"Handoff"}).click();
+ await expect(page.getByText("DEMO-1042")).toBeVisible();
+ await page.getByLabel("Dodaj notatkę lokalną").fill("Potwierdzić wymagania.");
+ await page.getByRole("button",{name:"Dodaj notatkę"}).click();
+ await expect(page.getByText("Potwierdzić wymagania.")).toBeVisible();
+});

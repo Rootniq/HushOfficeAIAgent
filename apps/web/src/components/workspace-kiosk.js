@@ -1,0 +1,46 @@
+"use client";
+import {useMemo,useState} from "react";
+
+const DEMO=[
+ {id:"DEMO-1042",title:"Spotkania i wideokonferencje",product:"Rozwiązanie dwuosobowe (demo)",users:2,lang:"PL",status:"handoff",requirements:"Wysoka izolacja · Uchwyt monitora · Termin: 3 miesiące"},
+ {id:"DEMO-1041",title:"Praca indywidualna",product:"Rozwiązanie jednoosobowe (demo)",users:1,lang:"EN",status:"review",requirements:"Wyciszenie · Blat roboczy"},
+ {id:"DEMO-1039",title:"Spotkanie zespołu",product:"Rozwiązanie zespołowe (demo)",users:4,lang:"DE",status:"active",requirements:"Stół konferencyjny · Ekran"}
+];
+const STATUS={handoff:"Oczekuje na konsultanta",review:"Wymaga weryfikacji",active:"W toku"};
+function Header({title}){return <header className="ho-app-header"><a className="ho-brand" href="/"><span className="ho-brand-mark">HO</span><span><small>HUSHOFFICE AI</small><strong>Visual Studio</strong></span></a><strong className="ho-header-title">{title}</strong><a className="ho-back-link" href="/">Panel główny</a></header>}
+function Notice(){return <div className="ho-demo-notice"><b>TRYB DEMONSTRACYJNY</b><span>Dane syntetyczne. Brak logowania, zapisu do bazy i wysyłania danych. Nie wpisuj danych osobowych ani poufnych informacji.</span></div>}
+
+function Kiosk(){
+ const [step,setStep]=useState("form"),[consent,setConsent]=useState(false);
+ const [form,setForm]=useState({model:"Rozwiązanie dwuosobowe (demo)",users:"2",purpose:"Spotkania i wideokonferencje",acoustics:"Wysoka",equipment:"Uchwyt monitora",timeline:"W ciągu 3 miesięcy",notes:""});
+ const update=(k,v)=>setForm(s=>({...s,[k]:v}));
+ return <main className="ho-product-shell"><Header title="Kiosk klienta"/><Notice/>
+ <section className="ho-page-intro"><div><p className="ho-eyebrow">Sales & Product Studio / Customer journey</p><h1>Znajdź rozwiązanie dla swojej przestrzeni.</h1><p>Odpowiedz na pytania, sprawdź podsumowanie i przygotuj demonstracyjne przekazanie do konsultanta.</p></div><span className="ho-chip">KROK {step==="form"?"1":step==="summary"?"2":"3"} / 3</span></section>
+ <div className="ho-progress"><span className={step!=="form"?"done":"current"}/><span className={step==="done"?"done":""}/><span className={step==="done"?"done":""}/></div>
+ {step==="form"&&<section className="ho-form-layout"><div className="ho-surface"><p className="ho-eyebrow">Profil potrzeb</p><h2>Opowiedz o zastosowaniu</h2><div className="ho-form-grid">
+ <label>Typ rozwiązania<select value={form.model} onChange={e=>update("model",e.target.value)}><option>Rozwiązanie jednoosobowe (demo)</option><option>Rozwiązanie dwuosobowe (demo)</option><option>Rozwiązanie zespołowe (demo)</option></select></label>
+ <label>Liczba użytkowników<select value={form.users} onChange={e=>update("users",e.target.value)}><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="4">3 do 6 osób</option></select></label>
+ <label className="ho-full">Główne zastosowanie<select value={form.purpose} onChange={e=>update("purpose",e.target.value)}><option>Rozmowy telefoniczne</option><option>Praca indywidualna</option><option>Spotkania i wideokonferencje</option><option>Spotkanie zespołu</option></select></label>
+ <label>Izolacja<select value={form.acoustics} onChange={e=>update("acoustics",e.target.value)}><option>Standardowa</option><option>Wysoka</option><option>Do ustalenia</option></select></label>
+ <label>Wyposażenie<select value={form.equipment} onChange={e=>update("equipment",e.target.value)}><option>Blat roboczy</option><option>Uchwyt monitora</option><option>Sofy</option><option>Stół konferencyjny</option><option>Do ustalenia</option></select></label>
+ <label className="ho-full">Planowany termin<select value={form.timeline} onChange={e=>update("timeline",e.target.value)}><option>Jak najszybciej</option><option>W ciągu 3 miesięcy</option><option>W ciągu 6 miesięcy</option><option>Na etapie planowania</option></select></label>
+ <label className="ho-full">Dodatkowe wymagania<textarea rows={3} value={form.notes} onChange={e=>update("notes",e.target.value)} placeholder="Opis potrzeb, bez danych osobowych"/></label></div>
+ <div className="ho-form-actions"><span className="ho-muted-small">Opcje są przykładowe, nie stanowią oferty producenta.</span><button className="ho-button ho-primary" onClick={()=>setStep("summary")}>Przejdź do podsumowania</button></div></div>
+ <aside className="ho-surface"><p className="ho-eyebrow">Przepływ</p><div className="ho-side-step"><b>01</b><span><strong>Potrzeby</strong><small>Cel, liczba osób i wyposażenie.</small></span></div><div className="ho-side-step"><b>02</b><span><strong>Podsumowanie</strong><small>Weryfikacja wymagań.</small></span></div><div className="ho-side-step"><b>03</b><span><strong>Konsultant</strong><small>Podgląd handoff.</small></span></div><div className="ho-info-note">Katalog producenta i deterministyczne reguły nie są jeszcze podłączone.</div></aside></section>}
+ {step==="summary"&&<section className="ho-surface ho-summary-card"><p className="ho-eyebrow">Review required</p><h2>Podsumowanie sesji</h2><div className="ho-summary-grid">{[["Typ rozwiązania",form.model],["Liczba użytkowników",form.users],["Zastosowanie",form.purpose],["Izolacja",form.acoustics],["Wyposażenie",form.equipment],["Termin",form.timeline],["Dodatkowe wymagania",form.notes||"Nie podano"]].map(([k,v])=><div key={k}><span>{k}</span><strong>{v}</strong></div>)}</div><div className="ho-warning-note"><b>Wynik reguł: REVIEW_REQUIRED.</b> Kompatybilność i dane katalogowe wymagają zatwierdzonego Product Intelligence.</div><label className="ho-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> Rozumiem, że to demonstracja i zgadzam się przygotować lokalny podgląd przekazania.</label><div className="ho-form-actions"><button className="ho-button ho-secondary" onClick={()=>setStep("form")}>Wróć do edycji</button><button className="ho-button ho-primary" disabled={!consent} onClick={()=>setStep("done")}>Utwórz podgląd przekazania</button></div></section>}
+ {step==="done"&&<section className="ho-surface ho-complete-card" aria-live="polite"><div className="ho-success-mark">✓</div><p className="ho-eyebrow">Handoff preview</p><h2>Przekazanie przygotowane lokalnie</h2><p>Podsumowanie nie zostało zapisane w bazie, wysłane do konsultanta ani powiązane z prawdziwym klientem.</p><div className="ho-handoff-id">DEMO-HANDOFF · LOCAL ONLY</div><button className="ho-button ho-primary" onClick={()=>{setStep("form");setConsent(false)}}>Rozpocznij nową sesję</button></section>}</main>
+}
+function Workspace(){
+ const [filter,setFilter]=useState("all"),[active,setActive]=useState(DEMO[0].id),[note,setNote]=useState(""),[notes,setNotes]=useState({});
+ const visible=useMemo(()=>DEMO.filter(s=>filter==="all"||s.status===filter),[filter]);
+ const selected=DEMO.find(s=>s.id===active)||visible[0]||DEMO[0];
+ const add=()=>{if(!note.trim())return;setNotes(n=>({...n,[selected.id]:[...(n[selected.id]||[]),note.trim()]}));setNote("")};
+ return <main className="ho-product-shell"><Header title="Workspace konsultanta"/><Notice/>
+ <section className="ho-page-intro"><div><p className="ho-eyebrow">Sales & Product Studio / Consultant workspace</p><h1>Sesje i przekazania klientów.</h1><p>Przeglądaj przykładowe sesje, wymagania i notatki. Wszystkie rekordy są syntetyczne.</p></div><span className="ho-chip">3 SESJE DEMO</span></section>
+ <section className="ho-workspace-grid"><aside className="ho-surface"><p className="ho-eyebrow">Inbox</p><h2>Kolejka sesji</h2><div className="ho-filter-row">{[["all","Wszystkie"],["handoff","Handoff"],["review","Review"]].map(([v,l])=><button key={v} className={filter===v?"selected":""} onClick={()=>setFilter(v)}>{l}</button>)}</div>
+ <div className="ho-session-items">{visible.map(s=><button key={s.id} className={active===s.id?"ho-session-item active":"ho-session-item"} onClick={()=>setActive(s.id)}><b>{s.id}</b><strong>{s.title}</strong><small>{s.users} os. · {s.lang} · {STATUS[s.status]}</small></button>)}</div></aside>
+ <section className="ho-surface"><p className="ho-eyebrow">Session detail</p><h2>{selected.id}</h2><h3>{selected.title}</h3><p className="ho-muted-small">{selected.product} · {STATUS[selected.status]}</p><div className="ho-summary-grid"><div><span>Liczba osób</span><strong>{selected.users}</strong></div><div><span>Język</span><strong>{selected.lang}</strong></div><div className="ho-full"><span>Wymagania</span><strong>{selected.requirements}</strong></div></div>
+ <div className="ho-notes"><h3>Notatki konsultanta</h3><p>Przykładowa notatka, dane syntetyczne.</p>{(notes[selected.id]||[]).map((n,i)=><p key={i}>{n}</p>)}</div><div className="ho-note-entry"><label htmlFor="consultant-note">Dodaj notatkę lokalną</label><textarea id="consultant-note" rows={3} value={note} onChange={e=>setNote(e.target.value)} placeholder="Notatka demonstracyjna..."/><button className="ho-button ho-primary" disabled={!note.trim()} onClick={add}>Dodaj notatkę</button></div></section></section>
+ <p className="ho-footnote">Rzeczywisty dostęp wymaga OIDC, tenant context, RBAC i serwerowej persystencji. Nie są one częścią tego demonstratora.</p></main>
+}
+export function WorkspaceKiosk({mode}){return mode==="kiosk"?<Kiosk/>:<Workspace/>}

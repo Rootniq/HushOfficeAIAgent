@@ -24,3 +24,10 @@ OIDC provider is not configured. Do not enable staff login or use the prototype 
 ## Recovery
 
 Retain previous READY deployments for rollback. For database changes, prefer additive migrations and tested forward-fix/restore plans. Do not drop or rewrite production data as part of routine rollback.
+
+## HO-BASE-02 routes
+
+- `/kiosk` and `/workspace` are public demo surfaces using synthetic fixtures only.
+- `/ho-base-02-preview.html` is a standalone UI review artifact.
+- Do not use these routes for real customer sessions or consultant operations.
+- Do not remove the demo warning or connect the local form state to a database before HO-SEC-02 security review and a separate approved persistence increment.

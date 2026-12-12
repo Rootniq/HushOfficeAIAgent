@@ -58,3 +58,7 @@ Vercel Hobby does not expose all deployment protection controls. GitHub branch r
 ## Production regression
 
 On pushes to main, GitHub Actions waits for the Vercel Production status to become READY and runs the same read-only Playwright E2E suite against https://hushoffice-ai-visual-studio.vercel.app. It verifies APP_ENV=production, Production database role mapping, PostgreSQL 18, security headers, noindex and responsive dashboard. No customer data is created or modified.
+
+## HO-BASE-02 Preview
+
+The standalone UI artifact is served by Next.js from `apps/web/public/ho-base-02-preview.html` at `/ho-base-02-preview.html`. It is self-contained and does not load external scripts, fonts or images. The application routes `/kiosk` and `/workspace` are included in the Vercel Preview build, but remain demo-only.
