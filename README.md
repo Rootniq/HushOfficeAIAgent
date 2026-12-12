@@ -86,3 +86,7 @@ Run `python3 scripts/validate_preview.py` to validate the standalone preview and
 ## Environment baseline
 
 The dedicated Neon project, Production/Sandbox branches, branch-specific runtime roles and Vercel environment variable scopes are recorded in [ENVIRONMENT_REGISTRY.md](ENVIRONMENT_REGISTRY.md). Secret values remain in Vercel and are not stored in Git. The database is provisioned but the application schema is not yet migrated.
+
+## Database foundation
+
+HO-DB-01 adds the versioned domain schema, tenant-scoped persistence, row-level security and environment-specific grants. See `database/migrations/0001_initial_domain_schema.sql`, `database/grants/` and `database/seeds/`. The schema is applied to both Neon branches; no customer or tenant records are seeded.

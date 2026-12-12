@@ -91,3 +91,13 @@ Treat DWG, GLB, FBX, USDZ, 3DS and PBOX as untrusted input. Quarantine before pa
 - Rotate the relevant branch role password at Neon and update only the corresponding Vercel scope.
 - Database tables do not exist yet; RLS and tenant isolation are mandatory before storing customer/session data.
 - Static Preview is publicly reviewable and contains no secrets or customer data. It does not read the configured database.
+
+## 10. HO-DB-01 tenant and database controls
+
+- Tenant-scoped tables have RLS enabled and FORCE RLS applied.
+- Tenant policies compare `tenant_id` with transaction-local `app.tenant_id`; `app_users` uses `app.user_id` for self-scope.
+- Composite foreign keys enforce tenant consistency across memberships, sessions, messages, configurations, render jobs and related child records.
+- Runtime roles are branch-specific. Catalog tables are SELECT-only; tenant operational tables are DML; audit logs are insert/select only; migration and integration/environment configuration tables are denied.
+- Default privileges for future tables and sequences are revoked for runtime roles. Each migration must explicitly grant only required access.
+- RLS context values are trusted server context, not browser claims. API authentication and tenant membership checks must precede `SET LOCAL app.tenant_id` and `SET LOCAL app.user_id`.
+- The database runtime roles do not own tables and do not bypass RLS. Owner role is reserved for migrations.

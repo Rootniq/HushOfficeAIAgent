@@ -113,3 +113,23 @@ No CAD geometry test is PASS until the supplied DWG has been inspected for units
 | ENV-010 | Production app deployment and DB use | NOT RUN, runtime not implemented |
 
 Do not infer application readiness from infrastructure connectivity alone.
+
+## 10. HO-DB-01 database validation
+
+| ID | Test | Result |
+|---|---|---|
+| DB-001 | Migration creates domain tables | PASS, 36 tables on each branch |
+| DB-002 | RLS enabled and forced | PASS, 18 tables on each branch |
+| DB-003 | Sandbox app catalog SELECT / INSERT | PASS / DENIED |
+| DB-004 | Sandbox app operational session INSERT | GRANTED |
+| DB-005 | Migration history hidden from runtime | PASS, no SELECT privilege |
+| DB-006 | Audit log append-only runtime scope | PASS, INSERT granted, UPDATE denied |
+| DB-007 | RLS tenant visibility | PASS, tenant A sees only its own test rows |
+| DB-008 | Cross-tenant session insert | PASS, rejected by RLS |
+| DB-009 | Cross-tenant child/session relation | PASS, rejected by composite FK |
+| DB-010 | Production app grants and RLS | PASS, same checks on Production |
+| DB-011 | Schema parity | PASS, structural schema identical; only environment role ACL names differ |
+| DB-012 | Migration history fingerprint | PASS, same version/checksum recorded on both branches |
+| DB-013 | Test fixture cleanup | PASS, temporary tenant/user/session fixtures removed |
+
+No production customer data was used. Six static RBAC role definitions are seeded in both branches. Runtime API integration and transaction-local tenant context remain unimplemented and belong to HO-SEC-01.

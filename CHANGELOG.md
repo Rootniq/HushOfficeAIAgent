@@ -35,3 +35,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Configured Vercel `DATABASE_URL` as separate sensitive values for Production and Preview/Development, plus scoped `APP_ENV` markers.
 - Added canonical environment registry and standalone environment dashboard.
 - Verified both branch connections and runtime role identities.
+
+## Unreleased / HO-DB-01
+
+- Added initial versioned PostgreSQL schema with 36 tables for identity, tenant, product catalogue, asset provenance, sessions, leads, configuration, rendering, QA, approval, integration and audit domains.
+- Added tenant RLS policies and forced RLS on 18 tenant-scoped tables.
+- Added composite foreign keys to prevent cross-tenant relationship references.
+- Added separate Sandbox and Production grants, catalog read-only permissions, protected migration/configuration tables and revoked default grants.
+- Seeded six baseline RBAC roles in both branches.
+- Applied schema to Sandbox, validated, then applied the same migration to Production.

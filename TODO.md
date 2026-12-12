@@ -50,3 +50,13 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [ ] Add app-specific auth, AI, storage and render-worker variables only when those adapters are implemented.
 - [ ] Add database schema and RLS policies in HO-DB-01.
 - [ ] Evaluate pooled Neon connections before enabling high-concurrency serverless database access.
+
+## HO-DB-01 follow-up
+
+- [ ] Implement server-side transaction wrapper that sets `app.tenant_id` and `app.user_id` only after auth and membership checks.
+- [ ] Add auth provider identity mapping and secure membership bootstrap.
+- [ ] Add automated migration runner with checksum verification and transactional rollback.
+- [ ] Add DB integration tests for every tenant-scoped table and cross-tenant foreign key.
+- [ ] Add retention/redaction policies for conversation messages and PII.
+- [ ] Add backup/restore and point-in-time recovery runbook.
+- [ ] Evaluate pooled connection URLs and serverless connection limits before production traffic.
