@@ -6,10 +6,10 @@ Dedicated Neon project: hushoffice-ai-visual-studio. Database: hushoffice. Postg
 
 | Environment | Branch | Tables | FORCE-RLS tables | Applied migrations |
 |---|---|---:|---:|---|
-| Sandbox | br-mute-wind-bhpolefe | 39 | 20 | 0001, 0002, 0003 |
+| Sandbox | br-mute-wind-bhpolefe | 42 | 23 | 0001, 0002, 0003; 0004 schema present, ledger entry missing |
 | Production | br-raspy-meadow-bhvz2l40 | 38 | 20 | 0001, 0002 |
 
-Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC login activation require separate release approval. Both environments have zero seeded product catalogue rows. Read-only counts confirmed zero rows in products, product_revisions, product_variants, product_components, product_dimensions, materials, finishes, accessories, compatibility_rules, geometry_assets, asset_versions, asset_provenance, material_textures and scene_presets.
+Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC login activation require separate release approval. Sandbox now contains one Hushfree M draft product, one pending source revision, three published dimensions, one draft source-baseline variant, ten internal component groups, eight material families, 35 unverified finish records, one REVIEW_REQUIRED compatibility policy and 11 quarantined/metadata-only asset intake records. No accessories have been invented. Production remains empty and unchanged.
 
 ## Migration files
 
@@ -25,6 +25,7 @@ Migration checksums recorded in schema_migrations:
 - 0001_initial_domain_schema: 7acc187d1e54dfd08f150ee0738693546394650ae7ff60f2bb986cf966f1594e.
 - 0002_auth_sessions_invitations: 197e52afd3de6f25a9eed464c2e3155460d40b9467af180bca71d39e43f8e118.
 - Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.
+- HO-PROD-01 0004_catalogue_governance: 19ce244dcf24579e06e361ea17b67aae451c82539be7cac372d44b8154372153. GitHub Contents blob SHA verified against existing 0001/0002/0003 ledger entries.
 
 ## Actual domain tables
 
@@ -77,3 +78,18 @@ Migration 0003 adds auth_rate_limits and restricted functions for identity resol
 - Result: 39 tables, 20 FORCE-RLS tables, migration history 0001/0002/0003, runtime role grants PASS.
 - Synthetic identity/session/tenant isolation tests PASS; all temporary fixtures removed.
 - Production branch remains unchanged at 38 tables and migrations 0001/0002.
+
+## HO-PROD-01 migration 0004 (Sandbox only, schema and ledger reconciled)
+
+Migration file: `database/migrations/0004_catalogue_governance.sql`.
+
+Adds `catalogue_import_batches`, `catalogue_import_events` and `asset_intake_records`. All three tables have ENABLE RLS and FORCE RLS, no direct runtime table grants, and no broad write path. Sandbox application role receives EXECUTE only on `catalogue_create_import_batch`, `catalogue_review_import_batch`, `catalogue_list_import_batches`, `catalogue_list_asset_intake` and `catalogue_review_asset_intake`. Each function validates an active platform_admin membership. Production application role receives no access to the new tables or functions.
+
+The Hushfree M baseline is a draft record, with revision state pending. Dimensions are source-backed and stored in millimetres. Materials/finishes remain unverified. The internal rule `OPTION_MATRIX_UNVERIFIED` returns review-required. Asset intake contains metadata only; storage_key remains NULL and rights_status remains unknown. The referenced DWG has no binary in the current attachment runtime.
+
+Production remains at 38 tables and migrations 0001/0002. Do not apply migration 0004 to Production without separate release approval.
+
+
+### HO-PROD-01 audit correction
+
+The live Sandbox branch contains all three catalogue governance tables, five restricted catalogue functions, 42 public tables and 23 FORCE-RLS tables. The 0004 schema objects, seed records and migration-history row are now reconciled. The recorded checksum matches the GitHub Contents blob SHA and the established 0001/0002/0003 convention. Production remains at 38 tables and migrations 0001/0002.

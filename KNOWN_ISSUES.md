@@ -44,3 +44,22 @@ Branch protection/rulesets are not confirmed as server-enforced. CODEOWNERS, PR 
 - Kiosk dynamic rendering now permits per-request CSP nonce injection while retaining strict CSP without unsafe-inline.
 - CI now uses the stable Vercel branch alias for live Preview E2E instead of a stale pull-request deployment URL.
 - PR #9 was merged and post-merge Production smoke validation passed.
+
+## HO-PROD-01 known limitations
+
+- OIDC provider credentials are absent. Administrative catalogue import and approval APIs are implemented but cannot pass authenticated Sandbox UAT yet.
+- No private object storage adapter is provisioned. Supplied binaries are not copied into the application; intake records are metadata-only.
+- Rights to supplied images, CAD and pCon exports are unverified. All intake rights statuses remain UNKNOWN.
+- Original HUSH FREE M.dwg bytes are not present in the current attachment runtime. The asset record is metadata-only.
+- No manufacturer-approved configuration matrix, accessory compatibility matrix or component part IDs have been supplied.
+- The Hushfree M product and revision remain draft/pending. Finish records remain unverified. The compatibility engine deliberately returns REVIEW_REQUIRED.
+- The catalogue UI uses a schematic CSS representation, not the existing renderer or certified product geometry.
+- Production remains at migrations 0001/0002. Sandbox is at migration 0004.
+
+
+## HO-PROD-01 migration and validation reconciliation
+
+- Resolved 2026-12-13: corrected the PL/pgSQL dollar-quote delimiter and reconciled the Sandbox `0004_catalogue_governance` ledger row using the verified GitHub blob SHA.
+- Resolved 2026-12-13: split shared baseline invariants from Sandbox-only catalogue assertions. Both scripts now pass on their intended branches.
+- CI validates SQL dollar-quote balance. Database invariants remain explicit read-only branch checks, not part of GitHub Actions.
+- Remaining release gates: GitHub `main` branch protection, Neon Production branch protection capability, formal human review of PR #13.

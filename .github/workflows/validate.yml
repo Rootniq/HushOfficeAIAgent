@@ -35,19 +35,28 @@ jobs:
               "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md", "GOVERNANCE.md",
               "preview/index.html", "preview/environment.html", "preview/database.html",
               "preview/security.html", "preview/runtime.html", "preview/testing.html",
-              "preview/governance.html",
+              "preview/governance.html", "preview/ho-prod-01-preview.html",
               "database/migrations/0001_initial_domain_schema.sql",
-              "database/migrations/0002_auth_sessions_invitations.sql", "database/migrations/0003_oidc_runtime_security_functions.sql",
+              "database/migrations/0002_auth_sessions_invitations.sql", "database/migrations/0003_oidc_runtime_security_functions.sql", "database/migrations/0004_catalogue_governance.sql",
               "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql",
               "database/grants/sandbox.sql", "database/grants/production.sql",
-              "database/seeds/0001_default_roles.sql", "database/tests/schema-invariants.sql",
-              "database/tests/README.md", "scripts/validate_preview.py",
+              "database/seeds/0001_default_roles.sql", "database/tests/schema-invariants.sql", "database/tests/schema-invariants-sandbox.sql",
+              "database/tests/README.md", "scripts/validate_preview.py", "scripts/validate_sql_migrations.py",
               "scripts/validate_pr_governance.py",
               ".github/CODEOWNERS", ".github/pull_request_template.md",
               ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/feature_request.yml",
               "apps/web/package.json", "apps/web/next.config.mjs",
               "apps/web/playwright.config.js",
-              "apps/web/src/app/layout.js", "apps/web/src/app/page.js",
+              "apps/web/src/app/layout.js", "apps/web/src/app/page.js", "apps/web/src/app/catalogue/page.js",
+              "apps/web/src/components/catalogue-studio.js",
+              "apps/web/src/lib/server/catalogue.js", "apps/web/src/lib/catalogue-validation.js",
+              "apps/web/src/lib/catalogue-validation.test.js",
+              "apps/web/src/app/api/v1/catalogue/products/route.js",
+              "apps/web/src/app/api/v1/admin/catalogue/imports/route.js",
+              "apps/web/src/app/api/v1/admin/catalogue/imports/[batchId]/review/route.js",
+              "apps/web/src/app/api/v1/admin/catalogue/assets/route.js",
+              "apps/web/src/app/api/v1/admin/catalogue/assets/[assetId]/review/route.js",
+              "apps/web/src/app/api/v1/catalogue/products/[modelCode]/route.js",
               "apps/web/src/app/kiosk/page.js", "apps/web/src/app/workspace/page.js",
               "apps/web/src/app/globals.css", "apps/web/src/app/robots.js",
               "apps/web/src/app/api/health/route.js",
@@ -60,7 +69,7 @@ jobs:
               "apps/web/src/app/api/v1/tenants/[tenantId]/sessions/route.js",
               "apps/web/src/components/health-panel.js",
               "apps/web/src/components/workspace-kiosk.js", "apps/web/src/components/auth-gate.js",
-              "apps/web/public/ho-base-02-preview.html", "apps/web/public/ho-sec-02-preview.html",
+              "apps/web/public/ho-base-02-preview.html", "apps/web/public/ho-sec-02-preview.html", "apps/web/public/ho-prod-01-preview.html",
               "apps/web/src/lib/runtime-config.js",
               "apps/web/src/lib/runtime-config.test.js",
               "apps/web/src/lib/server/database.js",
@@ -99,6 +108,9 @@ jobs:
 
       - name: Validate standalone previews and required files
         run: python3 scripts/validate_preview.py
+
+      - name: Validate SQL migration dollar-quote delimiters
+        run: python3 scripts/validate_sql_migrations.py
 
       - name: Install runtime and test dependencies
         working-directory: apps/web

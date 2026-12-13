@@ -50,3 +50,12 @@ Both routes are demonstrations. Do not enter real personal data. Staff authentic
 ## HO-SEC-02 staff access
 
 When an OIDC provider is configured, open `/workspace` and choose **Zaloguj przez dostawcę organizacji**. After successful identity verification, the application checks that the user is active and has an active tenant membership. If more than one tenant is available, choose the intended organization. Tenant switching rotates the browser session. Use **Wyloguj** to revoke the session. If the provider is not configured, staff login remains disabled and the workspace displays the synthetic demo. Do not enter real customer data into the demo queue.
+
+
+## Product Intelligence
+
+Open `/catalogue` to view the manufacturer catalogue. The Hushfree M record is a source-backed draft. Dimensions are displayed in millimetres. Materials and finish codes are listed as unverified until the manufacturer confirms the complete option matrix. The compatibility policy therefore returns REVIEW_REQUIRED.
+
+The component view distinguishes internal canonical groups from manufacturer part identifiers. Protected geometry includes the enclosure, door construction, glazing layout, acoustic and technical systems, and mounting interfaces. The catalogue does not authorize edits to protected geometry.
+
+The asset intake view records file metadata and SHA-256. Quarantined metadata is not the same as an uploaded or approved asset. The original DWG is metadata-only in this release. The standalone preview is available at `/ho-prod-01-preview.html`.

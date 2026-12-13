@@ -44,3 +44,16 @@ Screenshots show B2B manufacturer directory, Hushoffice, product family choices 
 | Gemini_Generated_Image_dwjsxxdwjsxxdwjs.png | 6937129 | 18ff9d4c765914a06147860984bb33cc47084ca83b51cd832bc3c1b60d42e851 |
 
 DWG header begins AC1027, consistent with AutoCAD 2013-era format. This does not validate geometry, units, coordinates or dimensions. Gemini image is concept-only. Rights for all assets remain unverified.
+
+
+## HO-PROD-01 catalogue status
+
+- Internal product code: `HUSHFREE-M`.
+- Product state in Sandbox: `draft`.
+- Source revision: `PUBLIC-SOURCE-2026-12-13`, approval state `pending`.
+- Published dimensions are stored as 2210 × 1390 × 2300 mm with the official product page as source reference.
+- Source facts and finish codes remain subject to current technical documentation.
+- All material/finish records are `unverified`; no combination matrix has been certified.
+- Accessories table remains empty. Published features are not automatically treated as separately orderable accessories.
+- `OPTION_MATRIX_UNVERIFIED` is an internal review gate, not a manufacturer rule.
+- The product is not active or certified.

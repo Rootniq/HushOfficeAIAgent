@@ -108,3 +108,28 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 - Runtime error aggregation: no errors reported in the last 24 hours.
 - No Production database migration or OIDC login activation occurred.
 - Production schema invariants: PASS, 38 tables and migrations 0001/0002; no migration or runtime changes made.
+
+
+## HO-PROD-01 validation coverage
+
+- Unit tests validate required product identity, revision, dimensions, finish references, collection types and SHA-256 metadata.
+- Playwright covers the Product Intelligence page, Hushfree M baseline, safe catalogue API response and admin fail-closed behavior.
+- Database invariants now assert migration 0004, 42 Sandbox tables, 23 FORCE-RLS tables, no direct runtime access to governance tables, restricted function grants and the Hushfree M draft seed.
+- Asset review rules require stored bytes and rights evidence before approval.
+- Sandbox authenticated UAT remains pending because OIDC provider credentials are not configured.
+- Production remains read-only and unchanged.
+
+
+## HO-PROD-01 live Preview test correction
+
+- Product Intelligence E2E verifies the Hushfree M baseline on the overview tab, then explicitly opens the `Materiały i warianty` tab before asserting the `UNVERIFIED` material status.
+- This follows the real user flow and avoids asserting hidden tab content while retaining the source-governance assertion.
+
+
+## HO-PROD-01 database verification correction
+
+- `database/tests/schema-invariants.sql` is the shared baseline query for both Neon branches. It does not reference catalogue tables that are intentionally absent from Production.
+- `database/tests/schema-invariants-sandbox.sql` is Sandbox-only and checks migration 0004, Hushfree M seed counts, quarantine state, RLS and restricted function grants.
+- GitHub Actions does not connect to Neon or execute either database query. The live Preview E2E suite verifies the deployed application and its Sandbox runtime connection, not the complete SQL invariant suite.
+- CI now runs `scripts/validate_sql_migrations.py`, a static guard for malformed or unbalanced PostgreSQL dollar-quote delimiters. This is not a substitute for executing migrations against PostgreSQL.
+- Audit initially found the Sandbox catalogue objects without a `0004_catalogue_governance` ledger row. The row is now recorded with the verified GitHub blob SHA. The shared baseline query passes on both branches, and every Sandbox-only catalogue assertion passes. No Production database changes were made.

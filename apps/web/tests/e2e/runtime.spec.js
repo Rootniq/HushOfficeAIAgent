@@ -112,3 +112,38 @@ test("OIDC endpoints fail closed until provider configuration is provisioned", a
   });
   expect(tenantSwitch.status()).toBe(403);
 });
+
+
+test("Product Intelligence catalogue page renders the Hushfree M baseline", async ({ page }) => {
+  const response = await page.goto("/catalogue");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: "Katalog produktów i konfiguracji." })).toBeVisible();
+  if (process.env.EXPECT_DATABASE_READY === "true") {
+    await expect(page.getByRole("heading", { name: "Hushfree M" })).toBeVisible();
+    await expect(page.getByText("PUBLIC-SOURCE-2026-12-13")).toBeVisible();
+    await page.getByRole("button", { name: "Materiały i warianty" }).click();
+    await expect(page.getByRole("heading", { name: "Materiały i wykończenia" })).toBeVisible();
+    await expect(page.getByText("UNVERIFIED").first()).toBeVisible();
+  } else {
+    await expect(page.getByText(/Baza katalogowa jest chwilowo niedostępna/)).toBeVisible();
+  }
+});
+
+test("catalogue API returns the expected safe environment state", async ({ request }) => {
+  const response = await request.get("/api/v1/catalogue/products");
+  if (process.env.EXPECT_DATABASE_READY === "true") {
+    expect(response.status()).toBe(200);
+    const payload = await response.json();
+    expect(payload.products.some((product) => product.model_code === "HUSHFREE-M")).toBeTruthy();
+    expect(JSON.stringify(payload)).not.toMatch(/postgresql:|password|secret/i);
+  } else {
+    expect(response.status()).toBe(503);
+    expect(await response.json()).toMatchObject({ status: "catalogue_unavailable" });
+  }
+});
+
+test("catalogue administration remains unavailable without an authenticated platform administrator", async ({ request }) => {
+  const response = await request.get("/api/v1/admin/catalogue/imports");
+  expect(response.status()).toBe(403);
+  expect(await response.json()).toMatchObject({ status: "admin_forbidden" });
+});

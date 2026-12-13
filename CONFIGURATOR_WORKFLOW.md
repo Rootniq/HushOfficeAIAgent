@@ -22,3 +22,14 @@ UI regions: product selector; central 3D viewport; orbit/zoom/preset controls; f
 State lifecycle: DRAFT → OPTIONS_SELECTED → INTENT_CAPTURED → PROPOSAL_READY → VALIDATING → VALIDATED / REVIEW_REQUIRED / REJECTED → PREVIEW_READY → RENDER_QUEUED → QA_PENDING → APPROVED / REVIEW / FAILED.
 
 Submitted scene specs are immutable; edits create a new revision. Distinguish manufacturer-available, proposed, unverified and rejected options. Provide keyboard-operable controls and a non-3D summary.
+
+
+## HO-PROD-01 implemented catalogue boundary
+
+The `/catalogue` route now displays the Hushfree M source-backed draft, dimensions, published source facts, unverified finish families, internal protected-component groups, the compatibility review gate and quarantined asset intake summary.
+
+The import API stages JSON as a pending review batch. A platform administrator can approve a batch into the internal draft catalogue, reject it or request changes. Approval does not activate the product or certify the manufacturer's option matrix.
+
+Asset intake records metadata and SHA-256 only. A metadata validation decision is separate from rights approval. Rights approval requires stored binary bytes, a storage key, evidence and permitted-use declarations. The current chapter does not provision object storage or ingest source CAD binaries.
+
+The standalone preview is `preview/ho-prod-01-preview.html` and is also served at `/ho-prod-01-preview.html`. It is an independent demonstrator and does not write to the database.

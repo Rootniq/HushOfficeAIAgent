@@ -42,3 +42,12 @@ Retain previous READY deployments for rollback. For database changes, prefer add
 - Keep `hushoffice_owner` for migrations and controlled identity provisioning. The branch-local runtime role receives EXECUTE on the narrow auth functions and cannot read the rate-limit table.
 - Migration 0003 is applied to Sandbox. Schema invariants, synthetic identity/session tests and tenant-isolation tests passed; temporary fixtures were removed. PR #9 is merged, run #51 passed post-merge Production smoke tests, and the matching Vercel Production deployment is READY. Complete Sandbox UAT with a provisioned provider and operational security review before login activation. Production migration 0003 and provider activation require separate release approval.
 - Login returns 503 while OIDC configuration is incomplete. This is expected fail-closed behavior.
+
+
+## Product catalogue administration
+
+Catalogue administration requires an authenticated `platform_admin` membership. OIDC is currently not configured, so import, review and asset administration are fail-closed.
+
+A JSON import must contain product identity, revision identity and optional arrays for dimensions, variants, components, materials, finishes, accessories, rules and asset metadata. The import is staged as `pending_review`. Approval writes the data into the internal draft catalogue and leaves the product revision pending. This action does not certify manufacturer availability or publish the product.
+
+Asset intake defaults to quarantined with unknown rights. Metadata validation does not imply geometry validation. Approval is blocked until the bytes are stored in a private storage adapter and rights evidence plus permitted uses are recorded. Do not upload source CAD or licensed imagery to the public GitHub repository.

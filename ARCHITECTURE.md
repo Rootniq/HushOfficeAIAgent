@@ -70,3 +70,16 @@ The dashboard, health endpoints, database schema, RLS, grants and security contr
 - Tenant-scoped queries execute in one Neon HTTP transaction after transaction-local `app.user_id` and `app.tenant_id` are set. The read-only sessions route is the first runtime proof of this boundary.
 - Next.js Proxy creates a per-request CSP nonce. Cookie-authenticated writes require same-origin Origin/Referer and double-submit CSRF validation. Login/callback attempts use database-backed rate limiting.
 - OIDC configuration is absent in current Vercel environments. Login therefore remains disabled by default; no Production login is active.
+
+
+## HO-PROD-01: Product Intelligence and catalogue governance
+
+The catalogue uses the existing product domain tables: products, product_revisions, product_variants, product_components, product_dimensions, materials, finishes, accessories and compatibility_rules. No duplicate product schema was introduced.
+
+Sandbox migration 0004 adds three governance tables: catalogue_import_batches, catalogue_import_events and asset_intake_records. All three use ENABLE ROW LEVEL SECURITY and FORCE ROW LEVEL SECURITY without direct runtime table grants. The Sandbox application role receives EXECUTE only on narrowly scoped SECURITY DEFINER functions. Those functions verify an active platform_admin membership before staging, reviewing or listing imports and assets.
+
+Hushfree M is seeded as a draft product with a pending source revision. Source-listed finishes remain unverified. The compatibility policy returns REVIEW_REQUIRED until an authoritative manufacturer option matrix is available. Internal component identifiers are not represented as manufacturer part numbers.
+
+Asset intake stores metadata and SHA-256 only. No binary is copied to the public repository or application storage. Rights default to unknown. Asset approval requires stored bytes, documented rights evidence and permitted uses. The original DWG is recorded as metadata-only because its bytes were not present in the current attachment runtime.
+
+The existing renderer is unchanged. The product page uses a schematic CSS illustration and explicitly labels it as not-CAD.
