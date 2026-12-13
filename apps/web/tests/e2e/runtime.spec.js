@@ -67,8 +67,6 @@ test("mobile layout collapses the product module grid", async ({ page }) => {
 
 
 test("customer kiosk completes a local demo handoff without persistence",async({page})=>{
- page.on("console", message => console.log("[KIOSK CONSOLE]", message.type(), message.text()));
- page.on("pageerror", error => console.log("[KIOSK PAGE ERROR]", error.stack || error.message));
  await page.goto("/kiosk");
  await page.waitForLoadState("networkidle");
  await expect(page.locator(".ho-header-title")).toHaveText("Kiosk klienta");
@@ -76,7 +74,6 @@ test("customer kiosk completes a local demo handoff without persistence",async({
  await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
  await page.getByLabel("Dodatkowe wymagania").fill("Ekran do wideokonferencji.");
  await page.getByRole("button",{name:"Przejdź do podsumowania"}).click();
- console.log("[KIOSK BODY AFTER CLICK]", (await page.locator("body").innerText()).slice(0,2500));
  await expect(page.getByRole("heading",{name:"Podsumowanie sesji"})).toBeVisible({timeout:10000});
 
  await page.getByRole("checkbox").check();
