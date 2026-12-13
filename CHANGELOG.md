@@ -90,3 +90,14 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added an explicit demo-only security boundary. No authentication, database persistence, customer records or external delivery is enabled.
 - Added a self-contained standalone HTML preview at `/ho-base-02-preview.html`.
 - Added Playwright coverage for both workflows.
+
+
+## Unreleased / HO-SEC-02
+
+- Added provider-agnostic OIDC Authorization Code + PKCE runtime with discovery, JWKS verification and strict ID-token claim validation.
+- Added encrypted state/nonce/PKCE cookie, secure opaque sessions, token-hash persistence, logout revocation and session rotation on tenant switch.
+- Added tenant membership resolution and narrowly scoped SECURITY DEFINER functions, with runtime EXECUTE-only grants.
+- Added transaction-local tenant context and a read-only tenant sessions API proof route.
+- Added CSRF/same-origin checks, nonce-based CSP and database-backed login/callback rate limiting.
+- Added auth unit/E2E coverage and standalone HO-SEC-02 HTML Preview.
+- OIDC credentials remain unconfigured; login is disabled until environment configuration is complete.

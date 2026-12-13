@@ -1,6 +1,6 @@
 # Environment Configuration Registry
 
-**Last verified:** 2026-12-12  
+**Last verified:** 2026-12-13  
 **Status:** provisioned, branch-separated, application runtime deployed. Secret values intentionally omitted.
 
 ## GitHub
@@ -8,7 +8,7 @@
 | Property | Value |
 |---|---|
 | Repository | Rootniq/HushOfficeAIAgent |
-| Visibility | Private |
+| Visibility | Public |
 | Default branch | main |
 | Chapter workflow | One feature branch / one PR / one Preview |
 | Required CI | GitHub Actions validation workflow |
@@ -42,7 +42,7 @@
 | Production branch | br-raspy-meadow-bhvz2l40 |
 | Sandbox branch | br-mute-wind-bhpolefe |
 
-Both branches have 38 tables, 20 RLS-enabled and FORCE-RLS tables, migration versions 0001 and 0002, six baseline RBAC roles and structurally identical schema. No tenant, customer, lead, session or product records are seeded.
+Before HO-SEC-02 migration 0003, both branches have 38 tables, 20 RLS-enabled and FORCE-RLS tables, migrations 0001/0002 and six baseline RBAC roles. HO-SEC-02 applies migration 0003 to Sandbox first; Production remains unchanged. No tenant, customer, lead, session or product records are seeded.
 
 ## Runtime variables
 
@@ -60,6 +60,7 @@ The runtime readiness route verifies that APP_ENV maps to the expected branch ro
 | OIDC_ISSUER_URL | plain | not configured |
 | OIDC_CLIENT_ID | plain | not configured |
 | OIDC_CLIENT_SECRET | sensitive | not configured |
+| OIDC_CLIENT_AUTH_METHOD | plain | client_secret_basic (default) |
 | OIDC_REDIRECT_URI | plain | not configured |
 | OIDC_SCOPES | plain | not configured |
 | AUTH_SESSION_SECRET | sensitive | not configured |
@@ -84,7 +85,7 @@ AI provider, speech/voice, object storage, rendering queue, observability and em
 
 ## Repository governance
 
-- Main branch protection and repository rulesets return HTTP 403 under the current GitHub Free private-repository plan.
-- Rulesets require GitHub Pro or a public repository; HushOffice remains private.
+- Repository visibility changed to Public on 2026-12-13.
+- Rulesets API returned an empty list. Branch protection read returned 403 due connected integration permissions; no server-enforced rule is assumed until manually verified.
 - Compensating controls: CODEOWNERS, PR template, governance metadata validator, CI, live Sandbox Preview E2E and read-only Production E2E.
 - Stable Production alias: https://hushoffice-ai-visual-studio.vercel.app.

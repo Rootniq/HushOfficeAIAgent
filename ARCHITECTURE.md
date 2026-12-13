@@ -29,7 +29,7 @@ HushOffice AI Visual Studio is an independent product. It has no runtime, reposi
 
 ## Persistence
 
-The current schema has 38 tables and 20 FORCE-RLS tables. Migrations 0001_initial_domain_schema and 0002_auth_sessions_invitations are applied to both branches. The schema covers identity, tenants, RBAC, products, revisions, assets/provenance, sessions, leads, consent, configurations, AI proposals, render jobs, QA, approvals, integrations and audit.
+Production remains at 38 tables after migrations 0001/0002. Sandbox receives migration 0003 in HO-SEC-02 and moves to 39 tables; the 20 existing FORCE-RLS tables remain unchanged. The schema covers identity, tenants, RBAC, products, revisions, assets/provenance, sessions, leads, consent, configurations, AI proposals, render jobs, QA, approvals, integrations and audit.
 
 Runtime roles are branch-specific. Catalogue is SELECT-only, tenant operational tables are read/write, audit is append-only, and migration/integration/environment tables are denied. Default privileges for future tables/sequences are revoked.
 
@@ -49,7 +49,7 @@ CAD and 3D files are untrusted input. Quarantine, isolated parsing, provenance, 
 
 ## Current implementation boundary
 
-The dashboard, health endpoints, database schema, RLS, grants and security contracts exist. OIDC callback, authenticated staff session, tenant transaction wrapper, customer kiosk, product catalogue import, live 3D configurator, AI provider and rendering worker remain unimplemented.
+The dashboard, health endpoints, database schema, RLS, grants and security contracts exist. The HO-SEC-02 branch implements OIDC callback, secure staff sessions and trusted tenant transaction context; provider configuration and release validation remain pending. The kiosk is demo-only; product catalogue import, live 3D configurator, AI provider and rendering worker remain unimplemented.
 
 ## HO-BASE-02 presentation implementation
 
@@ -59,3 +59,14 @@ The dashboard, health endpoints, database schema, RLS, grants and security contr
 - No role selector is treated as authorization. Both pages explicitly disclose the demo boundary.
 - Production staff access remains blocked until OIDC, secure session lifecycle, trusted tenant context and RBAC runtime are delivered in HO-SEC-02.
 - The standalone UI preview is served from `/ho-base-02-preview.html` and contains no external runtime dependencies.
+
+
+## HO-SEC-02 authentication runtime
+
+- OIDC Authorization Code + PKCE adapter is provider-agnostic and uses discovery metadata, HTTPS endpoints, JWKS and strict ID-token validation.
+- Browser sessions use an opaque `__Host-ho_session` token; only its SHA-256 hash is persisted. State/nonce/PKCE verifier are held in a short-lived authenticated-encrypted state cookie.
+- `auth_resolve_identity`, `auth_create_session`, `auth_rotate_session`, `auth_session_context`, `auth_touch_session`, `auth_revoke_session` and `auth_consume_rate_limit` are narrowly scoped SECURITY DEFINER functions owned by `hushoffice_owner`. Runtime roles receive EXECUTE only; direct access to the rate-limit table is revoked.
+- Tenant selection is validated against active membership. Switching tenant rotates both session and CSRF tokens without extending the original absolute expiry.
+- Tenant-scoped queries execute in one Neon HTTP transaction after transaction-local `app.user_id` and `app.tenant_id` are set. The read-only sessions route is the first runtime proof of this boundary.
+- Next.js Proxy creates a per-request CSP nonce. Cookie-authenticated writes require same-origin Origin/Referer and double-submit CSRF validation. Login/callback attempts use database-backed rate limiting.
+- OIDC configuration is absent in current Vercel environments. Login therefore remains disabled by default; no Production login is active.

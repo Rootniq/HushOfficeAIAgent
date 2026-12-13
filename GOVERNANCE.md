@@ -2,7 +2,7 @@
 
 ## Current repository state
 
-- Private repository: Rootniq/HushOfficeAIAgent.
+- Public repository: Rootniq/HushOfficeAIAgent (visibility changed by repository owner on 2026-12-13).
 - Default branch: main.
 - GitHub account plan: Free.
 - Repository permissions: admin access confirmed for the connected GitHub integration.
@@ -10,13 +10,13 @@
 - Auto-merge disabled; update-branch disabled.
 - No active Pull Requests at the start of HO-REPO-01.
 
-## Branch protection limitation
+## Branch protection status
 
-The GitHub REST API returns HTTP 403 for both main branch protection and repository rulesets. The rulesets response explicitly states: "Upgrade to GitHub Pro or make this repository public to enable this feature." The branch-protection endpoint returns "Resource not accessible by integration."
+The repository rulesets endpoint returned an empty list after the visibility change. The main branch protection read still returns HTTP 403, "Resource not accessible by integration", so branch protection cannot be confirmed through the connected integration. Public-repository governance features are available under GitHub Free, but no ruleset is currently present.
 
 Therefore mandatory PR review, required status checks, restricted pushes and force-push denial cannot be confirmed or enforced through the current private-repository plan/connection. Do not claim branch protection is active.
 
-**Recommended durable fix:** upgrade the private repository owner to GitHub Pro, then configure a main ruleset requiring pull requests, one approval, the HushOffice validation workflow, conversation resolution, no force pushes and no branch deletion. Making this enterprise product repository public is not recommended as a workaround.
+**Recommended durable fix:** configure a main branch ruleset through GitHub UI, requiring pull requests, one approval, the HushOffice validation workflow, conversation resolution, no force pushes and no branch deletion. The API connection cannot currently verify or administer branch protection.
 
 ## Compensating controls implemented
 
@@ -29,7 +29,7 @@ Therefore mandatory PR review, required status checks, restricted pushes and for
 - Main CI waits for Vercel Production success and runs read-only E2E smoke tests against Production.
 - Operational merge process uses squash merge only, one chapter/one PR/one final Preview.
 
-These controls provide process validation but are not a substitute for server-enforced branch protection.
+These controls provide process validation but are not a substitute for server-enforced branch protection. The public-repository visibility change does not itself enable a ruleset.
 
 ## Branch lifecycle
 
@@ -52,3 +52,8 @@ These controls provide process validation but are not a substitute for server-en
 7. Documentation current and internally consistent.
 8. GO decision recorded; merge by squash only.
 9. Production deployment READY and read-only Production smoke test PASS.
+
+
+## Visibility change record, 2026-12-13
+
+The repository owner changed `Rootniq/HushOfficeAIAgent` from Private to Public to simplify collaboration. This is an explicit product-owner decision. No HushOffice CAD/GLB source assets or manufacturer files are to be committed to the public repository by default. Keep only code, documentation, non-sensitive manifests and approved derived assets. The connected integration can read the rulesets collection (currently empty) but cannot read branch protection details (403); manual verification in GitHub Settings remains outstanding.

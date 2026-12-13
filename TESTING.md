@@ -27,7 +27,7 @@ One chapter = one branch, one PR, one final Vercel Preview and one validation cy
 
 ## Current limitations
 
-OIDC callback, session lifecycle, tenant transaction wrapper, customer CRUD, kiosk, configurator, AI and rendering are not implemented. Their tests are not claimed as PASS.
+OIDC callback, secure session lifecycle and tenant transaction wrapper are implemented in the HO-SEC-02 feature branch; provider configuration and Sandbox/Preview validation are pending. Customer CRUD, persistent kiosk workflow, live configurator, AI and rendering remain unimplemented. Their tests are not claimed as PASS.
 
 
 ## HO-TEST-01 execution results (2026-12-12)
@@ -69,3 +69,12 @@ Manual checks:
 ## CI source hydration manifest
 
 The GitHub Actions workflow retrieves application source through the Contents API before build/test. Every new route, component and public preview added to an increment must be included in both the workflow retrieval manifest and `APP_REQUIRED_FILES` in `scripts/validate_preview.py`. HO-BASE-02 adds the kiosk/workspace routes, shared component and standalone HTML preview to both lists.
+
+
+## HO-SEC-02 validation additions
+
+- Node unit tests cover PKCE generation, encrypted state integrity/expiry, strong OIDC configuration, RS256 signature/JWKS validation, issuer/audience/nonce checks, mock-provider discovery/token exchange for Basic and Post client authentication, and rejection of unsigned tokens.
+- Playwright verifies CSP nonce headers and fail-closed behavior while OIDC variables are absent: login returns 503, session returns 401, logout and tenant switch reject missing CSRF.
+- Schema invariants are branch-aware: Production remains at 38 tables with migrations 0001/0002; Sandbox moves to 39 tables with migrations 0001/0002/0003. Both retain 20 FORCE-RLS tables, no user/session/invitation fixtures and least-privilege checks. Sandbox additionally verifies SECURITY DEFINER function grants and rate-limit table isolation.
+- Sandbox-specific SQL tests must exercise active identity lookup, session creation/rotation/revocation, membership selection and transaction-local tenant isolation using temporary synthetic fixtures that are removed in the same transaction.
+- No Production schema changes or login activation are part of Preview validation.

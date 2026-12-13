@@ -22,7 +22,7 @@ jobs:
           GH_REF_NAME: ${{ github.event.pull_request.head.ref || github.ref_name }}
         run: |
           python3 - <<'PY'
-          import base64, json, os, pathlib, urllib.request
+          import base64, json, os, pathlib, urllib.parse, urllib.request
 
           repo = os.environ["GH_REPOSITORY"]
           ref = os.environ["GH_REF_NAME"]
@@ -37,7 +37,7 @@ jobs:
               "preview/security.html", "preview/runtime.html", "preview/testing.html",
               "preview/governance.html",
               "database/migrations/0001_initial_domain_schema.sql",
-              "database/migrations/0002_auth_sessions_invitations.sql",
+              "database/migrations/0002_auth_sessions_invitations.sql", "database/migrations/0003_oidc_runtime_security_functions.sql",
               "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql",
               "database/grants/sandbox.sql", "database/grants/production.sql",
               "database/seeds/0001_default_roles.sql", "database/tests/schema-invariants.sql",
@@ -52,18 +52,28 @@ jobs:
               "apps/web/src/app/globals.css", "apps/web/src/app/robots.js",
               "apps/web/src/app/api/health/route.js",
               "apps/web/src/app/api/health/ready/route.js",
+              "apps/web/src/app/api/v1/auth/login/route.js",
+              "apps/web/src/app/api/v1/auth/callback/route.js",
+              "apps/web/src/app/api/v1/auth/session/route.js",
+              "apps/web/src/app/api/v1/auth/logout/route.js",
+              "apps/web/src/app/api/v1/tenants/active/route.js",
+              "apps/web/src/app/api/v1/tenants/[tenantId]/sessions/route.js",
               "apps/web/src/components/health-panel.js",
-              "apps/web/src/components/workspace-kiosk.js",
-              "apps/web/public/ho-base-02-preview.html",
+              "apps/web/src/components/workspace-kiosk.js", "apps/web/src/components/auth-gate.js",
+              "apps/web/public/ho-base-02-preview.html", "apps/web/public/ho-sec-02-preview.html",
               "apps/web/src/lib/runtime-config.js",
               "apps/web/src/lib/runtime-config.test.js",
               "apps/web/src/lib/server/database.js",
+              "apps/web/src/lib/server/oidc.js", "apps/web/src/lib/server/oidc.test.js",
+              "apps/web/src/lib/server/auth-store.js", "apps/web/src/lib/server/auth-context.js",
+              "apps/web/src/lib/server/auth-cookies.js", "apps/web/src/proxy.js",
               "apps/web/tests/e2e/runtime.spec.js",
               "apps/web/.env.example", "apps/web/.nvmrc", "apps/web/.gitignore",
               "apps/web/README.md", "apps/web/public/favicon.svg"
           ]
           for path in paths:
-              url = f"https://api.github.com/repos/{repo}/contents/{path}?ref={ref}"
+              encoded_path = urllib.parse.quote(path, safe="/")
+              url = f"https://api.github.com/repos/{repo}/contents/{encoded_path}?ref={ref}"
               request = urllib.request.Request(url, headers={
                   "Authorization": f"Bearer {token}",
                   "Accept": "application/vnd.github+json",

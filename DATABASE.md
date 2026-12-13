@@ -55,3 +55,8 @@ Apply to Sandbox first with hushoffice_owner, run database/tests/schema-invarian
 ## Runtime connection
 
 The Next.js readiness endpoint uses @neondatabase/serverless on the server for a read-only role/version check. It does not access tenant rows. Future tenant APIs must use a transactional driver/context wrapper rather than this simple readiness client.
+
+
+## HO-SEC-02 migration 0003
+
+Migration `0003_oidc_runtime_security_functions.sql` adds the internal `auth_rate_limits` table and narrowly scoped functions for identity resolution, session creation/rotation/context/touch/revocation and rate-limit consumption. The table is not directly accessible to runtime roles. Functions are SECURITY DEFINER, owned by `hushoffice_owner`, use a fixed `search_path` and have PUBLIC execution revoked; the two runtime roles receive explicit EXECUTE grants. The schema becomes 39 tables while the 20 existing FORCE-RLS tables remain unchanged. Apply to Sandbox first; do not apply to Production before the HO-SEC-02 release gate. Production remains at 38 tables until a separately approved migration.

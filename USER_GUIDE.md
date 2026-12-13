@@ -45,3 +45,8 @@ Open `/kiosk`. Select a demo solution type, user count, use case, acoustic expec
 Open `/workspace`. Filter the synthetic session queue by All, Handoff or Review. Select a session to inspect its sample requirements and add a local note. Notes are held only in browser memory and disappear after refresh.
 
 Both routes are demonstrations. Do not enter real personal data. Staff authentication and real customer workflows are not enabled.
+
+
+## HO-SEC-02 staff access
+
+When an OIDC provider is configured, open `/workspace` and choose **Zaloguj przez dostawcę organizacji**. After successful identity verification, the application checks that the user is active and has an active tenant membership. If more than one tenant is available, choose the intended organization. Tenant switching rotates the browser session. Use **Wyloguj** to revoke the session. If the provider is not configured, staff login remains disabled and the workspace displays the synthetic demo. Do not enter real customer data into the demo queue.

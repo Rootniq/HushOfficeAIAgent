@@ -46,6 +46,8 @@ test("security headers and noindex policy are present", async ({ request }) => {
   expect(headers["strict-transport-security"]).toContain("max-age=31536000");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
   expect(headers["permissions-policy"]).toContain("microphone=()");
+  expect(headers["content-security-policy"]).toContain("script-src 'self' 'nonce-");
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   const html = await response.text();
   expect(html).toMatch(/name="robots"[^>]*content="noindex,\s*nofollow"/i);
 });
@@ -88,4 +90,23 @@ test("consultant workspace filters synthetic sessions and adds an ephemeral note
  await page.getByLabel("Dodaj notatkę lokalną").fill("Potwierdzić wymagania.");
  await page.getByRole("button",{name:"Dodaj notatkę"}).click();
  await expect(page.getByText("Potwierdzić wymagania.")).toBeVisible();
+});
+
+
+test("OIDC endpoints fail closed until provider configuration is provisioned", async ({ request }) => {
+  const login = await request.get("/api/v1/auth/login");
+  expect(login.status()).toBe(503);
+  expect(await login.json()).toMatchObject({ status: "disabled" });
+
+  const session = await request.get("/api/v1/auth/session");
+  expect(session.status()).toBe(401);
+  expect(await session.json()).toMatchObject({ authenticated: false });
+
+  const logout = await request.post("/api/v1/auth/logout");
+  expect(logout.status()).toBe(403);
+
+  const tenantSwitch = await request.post("/api/v1/tenants/active", {
+    data: { tenantId: "00000000-0000-0000-0000-000000000001" }
+  });
+  expect(tenantSwitch.status()).toBe(403);
 });

@@ -2,15 +2,15 @@
 
 ## Current
 
-1. OIDC provider is not selected/provisioned. No issuer, client ID, secret, callback URI or staff identity exists.
-2. Auth tables and RLS are ready, but runtime callback, secure cookie/session lifecycle and trusted tenant transaction context are not implemented. Staff login remains disabled.
+1. OIDC runtime is implemented on the HO-SEC-02 branch, but no provider issuer, client ID/secret, callback URI or staff identity has been configured. Login remains disabled.
+2. Migration 0003 and its SECURITY DEFINER functions are part of HO-SEC-02 and require Sandbox application/validation before merge. Production remains unchanged.
 3. The web app includes an engineering dashboard plus demo-only customer kiosk and consultant workspace shells. Real authenticated staff operations, persistent customer workflows, product configuration, AI Design Agent and rendering worker remain unimplemented.
-4. CSP nonce, CSRF, explicit CORS allowlist, distributed rate limiting and structured redacted logs are not yet enforced by runtime.
+4. CSP nonce, same-origin/CSRF checks and database-backed login/callback rate limiting are implemented in HO-SEC-02. Distributed retention cleanup, security event auditing and provider-specific MFA verification remain follow-up items.
 5. Manufacturer-approved Hushfree M 3D geometry, current configuration/compatibility matrix and asset rights are not yet validated.
 6. pCon API/automation rights are unverified; manual import/export remains the only approved boundary.
 7. npm package versions are pinned but package-lock.json is not yet committed. CI/Vercel perform network-enabled installs; reproducible lockfile is still required.
 8. Live HTTP invocation of the readiness endpoint has not been independently observed from the authoring environment. CI verifies fail-closed behavior; Vercel build and deployment are READY.
-9. GitHub branch protection/rulesets were not verifiable through the available API. Manual review/merge governance remains required until configured.
+9. Repository is now Public. Rulesets API returned an empty list; branch protection read still returns 403 due integration permission. Verify and configure main ruleset manually.
 10. No retention, redaction, backup/restore or incident response runbook is complete.
 
 ## Not current issues
@@ -52,3 +52,16 @@ GitHub Free private-repository restrictions prevent enabling branch protection/r
 - Kiosk and consultant workspace are local demonstrations with synthetic fixtures only.
 - No real persistence, staff authentication, tenant context, customer API, live product catalog or consultant notification is available.
 - These are deliberate boundaries pending HO-SEC-02 and HO-PROD-01, not defects in the HO-BASE-02 shell.
+
+
+## Public repository exposure
+
+The repository is Public by owner decision. Never commit original manufacturer CAD/3D files, customer data, credentials, private supplier documents or unapproved assets. The public Git history must be treated as permanently disclosed; rotate any credential if it is ever committed.
+
+## HO-SEC-02 release gates
+
+- Migration 0003 must be applied and verified on Sandbox.
+- CI unit/build/local E2E and live Vercel Preview E2E must pass.
+- Sandbox UAT and security review must be recorded.
+- Provider credentials are intentionally absent; login remains disabled until configured.
+- No Production migration or login activation is included in this branch.
