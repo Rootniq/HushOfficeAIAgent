@@ -107,7 +107,7 @@ The feature branch implements the provider-agnostic OIDC Authorization Code + PK
 
 The login state cookie is authenticated-encrypted and expires after ten minutes. The browser receives only an opaque 256-bit session token. The database stores its SHA-256 hash. Session policy is 30-minute idle timeout and 8-hour absolute lifetime. Logout revokes the hash. Tenant switching verifies membership, rotates the session and CSRF token, and does not extend the absolute expiry.
 
-Migration 0003 adds SECURITY DEFINER functions for pre-auth identity/session resolution and rate limiting. These functions are owned by `hushoffice_owner`, use a fixed search_path, revoke PUBLIC execution and grant EXECUTE only to runtime roles. `auth_rate_limits` is inaccessible directly to runtime roles. Application data queries set transaction-local `app.user_id` and `app.tenant_id` only after membership verification.
+Migration 0003 adds SECURITY DEFINER functions for pre-auth identity/session resolution and rate limiting. These functions are owned by `hushoffice_owner`, use a fixed search_path, revoke PUBLIC execution and grant EXECUTE only to the branch-local runtime role that exists in that Neon branch. `auth_rate_limits` is inaccessible directly to runtime roles. Application data queries set transaction-local `app.user_id` and `app.tenant_id` only after membership verification.
 
 No OIDC provider is configured in the current environments. Login returns 503 until all required environment values are present. There is no automatic account or tenant provisioning. `app_users` identity mapping uses `auth_provider = 'oidc:' + normalized issuer` and the provider `sub`; user and active tenant membership must be provisioned by an administrator before login can succeed.
 

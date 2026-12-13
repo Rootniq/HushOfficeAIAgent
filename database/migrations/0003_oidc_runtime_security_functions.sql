@@ -1,8 +1,8 @@
 -- HO-SEC-02 / Migration 0003
 -- Narrow SECURITY DEFINER functions provide pre-auth identity/session lookup
 -- while preserving FORCE ROW LEVEL SECURITY for application queries.
--- The function owner is hushoffice_owner (BYPASSRLS); runtime roles receive
--- EXECUTE only. No raw bearer tokens are stored.
+-- The function owner is hushoffice_owner (BYPASSRLS); branch-local runtime roles receive EXECUTE only.
+-- No raw bearer tokens are stored.
 
 CREATE TABLE auth_rate_limits (
   bucket_hash char(64) PRIMARY KEY CHECK(bucket_hash ~ '^[0-9a-f]{64}$'),
@@ -12,8 +12,15 @@ CREATE TABLE auth_rate_limits (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 REVOKE ALL PRIVILEGES ON auth_rate_limits FROM PUBLIC;
-REVOKE ALL PRIVILEGES ON auth_rate_limits FROM hushoffice_sandbox_app;
-REVOKE ALL PRIVILEGES ON auth_rate_limits FROM hushoffice_prod_app;
+
+DO $$
+DECLARE role_name text;
+BEGIN
+  FOR role_name IN SELECT rolname FROM pg_roles WHERE rolname IN ('hushoffice_sandbox_app','hushoffice_prod_app') LOOP
+    EXECUTE format('REVOKE ALL PRIVILEGES ON TABLE public.auth_rate_limits FROM %I', role_name);
+  END LOOP;
+END;
+$$;
 
 CREATE OR REPLACE FUNCTION auth_resolve_identity(p_provider text, p_subject text)
 RETURNS TABLE(user_id uuid, email text, display_name text, tenant_id uuid, tenant_name text, membership_id uuid, role_codes text[])
@@ -152,10 +159,18 @@ REVOKE ALL ON FUNCTION auth_session_context(char(64), uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION auth_touch_session(char(64)) FROM PUBLIC;
 REVOKE ALL ON FUNCTION auth_revoke_session(char(64)) FROM PUBLIC;
 REVOKE ALL ON FUNCTION auth_consume_rate_limit(char(64), integer, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION auth_resolve_identity(text, text) TO hushoffice_sandbox_app, hushoffice_prod_app;
-GRANT EXECUTE ON FUNCTION auth_create_session(uuid, text, text, char(64), timestamptz, char(64), char(64)) TO hushoffice_sandbox_app, hushoffice_prod_app;
-GRANT EXECUTE ON FUNCTION auth_rotate_session(char(64), char(64)) TO hushoffice_sandbox_app, hushoffice_prod_app;
-GRANT EXECUTE ON FUNCTION auth_session_context(char(64), uuid) TO hushoffice_sandbox_app, hushoffice_prod_app;
-GRANT EXECUTE ON FUNCTION auth_touch_session(char(64)) TO hushoffice_sandbox_app, hushoffice_prod_app;
-GRANT EXECUTE ON FUNCTION auth_revoke_session(char(64)) TO hushoffice_sandbox_app, hushoffice_prod_app;
-GRANT EXECUTE ON FUNCTION auth_consume_rate_limit(char(64), integer, integer) TO hushoffice_sandbox_app, hushoffice_prod_app;
+
+DO $$
+DECLARE role_name text;
+BEGIN
+  FOR role_name IN SELECT rolname FROM pg_roles WHERE rolname IN ('hushoffice_sandbox_app','hushoffice_prod_app') LOOP
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.auth_resolve_identity(text,text) TO %I', role_name);
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.auth_create_session(uuid,text,text,char(64),timestamptz,char(64),char(64)) TO %I', role_name);
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.auth_rotate_session(char(64),char(64)) TO %I', role_name);
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.auth_session_context(char(64),uuid) TO %I', role_name);
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.auth_touch_session(char(64)) TO %I', role_name);
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.auth_revoke_session(char(64)) TO %I', role_name);
+    EXECUTE format('GRANT EXECUTE ON FUNCTION public.auth_consume_rate_limit(char(64),integer,integer) TO %I', role_name);
+  END LOOP;
+END;
+$$;
