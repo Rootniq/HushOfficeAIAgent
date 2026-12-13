@@ -6,7 +6,7 @@ Dedicated Neon project: hushoffice-ai-visual-studio. Database: hushoffice. Postg
 
 | Environment | Branch | Tables | FORCE-RLS tables | Applied migrations |
 |---|---|---:|---:|---|
-| Sandbox | br-mute-wind-bhpolefe | 42 | 23 | 0001, 0002, 0003, 0004 |
+| Sandbox | br-mute-wind-bhpolefe | 42 | 23 | 0001, 0002, 0003; 0004 schema present, ledger entry missing |
 | Production | br-raspy-meadow-bhvz2l40 | 38 | 20 | 0001, 0002 |
 
 Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC login activation require separate release approval. Sandbox now contains one Hushfree M draft product, one pending source revision, three published dimensions, one draft source-baseline variant, ten internal component groups, eight material families, 35 unverified finish records, one REVIEW_REQUIRED compatibility policy and 11 quarantined/metadata-only asset intake records. No accessories have been invented. Production remains empty and unchanged.
@@ -24,7 +24,7 @@ Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC
 Migration checksums recorded in schema_migrations:
 - 0001_initial_domain_schema: 7acc187d1e54dfd08f150ee0738693546394650ae7ff60f2bb986cf966f1594e.
 - 0002_auth_sessions_invitations: 197e52afd3de6f25a9eed464c2e3155460d40b9467af180bca71d39e43f8e118.
-- Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.
+- Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.\n- HO-PROD-01 0004 checksum is not recorded. Do not insert a migration-history row until the repository fingerprint convention and full schema equivalence are verified.
 
 ## Actual domain tables
 
@@ -78,7 +78,7 @@ Migration 0003 adds auth_rate_limits and restricted functions for identity resol
 - Synthetic identity/session/tenant isolation tests PASS; all temporary fixtures removed.
 - Production branch remains unchanged at 38 tables and migrations 0001/0002.
 
-## HO-PROD-01 migration 0004 (Sandbox only)
+## HO-PROD-01 migration 0004 (Sandbox schema present, ledger reconciliation pending)
 
 Migration file: `database/migrations/0004_catalogue_governance.sql`.
 
@@ -87,3 +87,8 @@ Adds `catalogue_import_batches`, `catalogue_import_events` and `asset_intake_rec
 The Hushfree M baseline is a draft record, with revision state pending. Dimensions are source-backed and stored in millimetres. Materials/finishes remain unverified. The internal rule `OPTION_MATRIX_UNVERIFIED` returns review-required. Asset intake contains metadata only; storage_key remains NULL and rights_status remains unknown. The referenced DWG has no binary in the current attachment runtime.
 
 Production remains at 38 tables and migrations 0001/0002. Do not apply migration 0004 to Production without separate release approval.
+
+
+### HO-PROD-01 audit correction
+
+The live Sandbox branch contains all three catalogue governance tables, five restricted catalogue functions, 42 public tables and 23 FORCE-RLS tables. The live `schema_migrations` registry contains only 0001, 0002 and 0003. The 0004 schema objects and seed records are present, but the migration history row and repository checksum have not been reconciled. Treat 0004 as operationally present but not migration-ledger-closed. Production remains at 38 tables and migrations 0001/0002.

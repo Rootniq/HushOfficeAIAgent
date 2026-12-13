@@ -271,7 +271,7 @@ BEGIN
   END IF;
   RETURN QUERY SELECT a.id,a.review_status,a.rights_status FROM asset_intake_records a WHERE a.id=p_asset_id;
 END;
-$
+$;
 
 CREATE OR REPLACE FUNCTION public.catalogue_list_asset_intake(p_actor uuid)
 RETURNS TABLE(id uuid,original_filename text,asset_type text,mime_type text,byte_size bigint,sha256 char(64),width_px integer,height_px integer,accuracy_class text,rights_status text,availability_status text,review_status text,storage_key text,rights_evidence text,permitted_uses jsonb,review_note text,source_reference text,notes text,created_at timestamptz)

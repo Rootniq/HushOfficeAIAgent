@@ -90,3 +90,8 @@ The stable Vercel branch alias for the merged HO-SEC-02 branch is https://hushof
 Migration 0004 is applied to Neon Sandbox only. The Sandbox schema has 42 public tables and 23 FORCE-RLS tables. Production remains at migrations 0001/0002, 38 tables and 20 FORCE-RLS tables. Do not apply 0004 to Production as part of this chapter.
 
 Vercel Preview uses the existing Sandbox environment scope. The `/catalogue` route and `/ho-prod-01-preview.html` are deployed through the existing Git-connected project. No new Vercel project or Production environment change is required. OIDC remains disabled until a test provider and credentials are provisioned.
+
+
+## HO-PROD-01 migration-ledger release gate
+
+The current Sandbox database contains the HO-PROD-01 catalogue schema and seed data, but its `schema_migrations` registry does not yet contain the 0004 row. Do not mark HO-PROD-01 migration closure complete or promote any database change until the migration source, repository fingerprint and live schema are reconciled. Production remains unchanged at migrations 0001/0002.

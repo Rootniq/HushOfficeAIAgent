@@ -55,3 +55,11 @@ Branch protection/rulesets are not confirmed as server-enforced. CODEOWNERS, PR 
 - The Hushfree M product and revision remain draft/pending. Finish records remain unverified. The compatibility engine deliberately returns REVIEW_REQUIRED.
 - The catalogue UI uses a schematic CSS representation, not the existing renderer or certified product geometry.
 - Production remains at migrations 0001/0002. Sandbox is at migration 0004.
+
+
+## HO-PROD-01 migration and validation reconciliation
+
+- Sandbox contains the HO-PROD-01 catalogue tables, functions and seed records, but `schema_migrations` has no `0004_catalogue_governance` entry. The repository migration file had a malformed PL/pgSQL dollar-quote delimiter, corrected in the active PR.
+- The previous shared schema-invariants query referenced Sandbox-only tables and could not run against Production. The checks are split into a shared baseline query and a Sandbox-only HO-PROD-01 query.
+- CI previously did not execute SQL invariants. A static delimiter guard is being added; database assertions remain explicit read-only branch checks.
+- Do not close HO-PROD-01 or merge PR #13 until migration-ledger reconciliation, branch governance review and final validation are complete.

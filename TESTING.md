@@ -124,3 +124,12 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 
 - Product Intelligence E2E verifies the Hushfree M baseline on the overview tab, then explicitly opens the `Materiały i warianty` tab before asserting the `UNVERIFIED` material status.
 - This follows the real user flow and avoids asserting hidden tab content while retaining the source-governance assertion.
+
+
+## HO-PROD-01 database verification correction
+
+- `database/tests/schema-invariants.sql` is the shared baseline query for both Neon branches. It does not reference catalogue tables that are intentionally absent from Production.
+- `database/tests/schema-invariants-sandbox.sql` is Sandbox-only and checks migration 0004, Hushfree M seed counts, quarantine state, RLS and restricted function grants.
+- GitHub Actions does not connect to Neon or execute either database query. The live Preview E2E suite verifies the deployed application and its Sandbox runtime connection, not the complete SQL invariant suite.
+- CI now runs `scripts/validate_sql_migrations.py`, a static guard for malformed or unbalanced PostgreSQL dollar-quote delimiters. This is not a substitute for executing migrations against PostgreSQL.
+- Audit found the Sandbox catalogue objects present but the `0004_catalogue_governance` row absent from `schema_migrations`. Migration-ledger reconciliation remains an explicit release blocker. No Production database changes are authorized.

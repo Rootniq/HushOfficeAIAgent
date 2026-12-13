@@ -93,3 +93,12 @@ The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md,
 - Asset bytes are not uploaded to object storage. Rights remain unknown; approval is blocked until storage and rights evidence exist.
 - Standalone Preview and runtime catalogue UI are included.
 - Production, renderer, OIDC configuration and production migration history remain unchanged.
+
+
+## HO-PROD-01 audit status (2026-12-13)
+
+- PR #13 remains open and draft. Application build, unit tests, local browser E2E and live Sandbox Preview E2E are passing.
+- Sandbox catalogue objects and seed data are present. The 0004 migration-history entry is missing, so migration closure is not complete.
+- Migration source delimiter and database invariant test boundaries are being corrected in the same HO-PROD-01 PR.
+- GitHub rulesets list is empty. Branch-protection read is unavailable to the connected integration, so server-enforced protection remains unverified.
+- HO-AI-01 must not start until HO-PROD-01 is reconciled, reviewed and explicitly closed.

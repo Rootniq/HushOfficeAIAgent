@@ -40,8 +40,8 @@ jobs:
               "database/migrations/0002_auth_sessions_invitations.sql", "database/migrations/0003_oidc_runtime_security_functions.sql", "database/migrations/0004_catalogue_governance.sql",
               "database/grants/sandbox-auth.sql", "database/grants/production-auth.sql",
               "database/grants/sandbox.sql", "database/grants/production.sql",
-              "database/seeds/0001_default_roles.sql", "database/tests/schema-invariants.sql",
-              "database/tests/README.md", "scripts/validate_preview.py",
+              "database/seeds/0001_default_roles.sql", "database/tests/schema-invariants.sql", "database/tests/schema-invariants-sandbox.sql",
+              "database/tests/README.md", "scripts/validate_preview.py", "scripts/validate_sql_migrations.py",
               "scripts/validate_pr_governance.py",
               ".github/CODEOWNERS", ".github/pull_request_template.md",
               ".github/ISSUE_TEMPLATE/bug_report.yml", ".github/ISSUE_TEMPLATE/feature_request.yml",
@@ -108,6 +108,9 @@ jobs:
 
       - name: Validate standalone previews and required files
         run: python3 scripts/validate_preview.py
+
+      - name: Validate SQL migration dollar-quote delimiters
+        run: python3 scripts/validate_sql_migrations.py
 
       - name: Install runtime and test dependencies
         working-directory: apps/web

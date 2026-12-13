@@ -136,3 +136,11 @@ All notable project changes are recorded here. Dates use ISO 8601.
 ### HO-PROD-01 validation correction
 - Corrected the Product Intelligence Playwright scenario to navigate from the default product overview to the material/variant tab before checking UNVERIFIED finish statuses.
 - Updated test evidence documentation. No runtime, database or renderer behavior changed.
+
+
+### HO-PROD-01 audit corrections (2026-12-13)
+
+- Corrected the PL/pgSQL dollar-quote delimiter in the Sandbox catalogue migration source.
+- Split shared Neon schema invariants from Sandbox-only catalogue assertions so Production validation does not reference absent Sandbox tables.
+- Added a static SQL dollar-quote guard to GitHub Actions.
+- Reconciled documentation with the live finding that Sandbox schema objects exist but the 0004 migration-history entry is missing. No Production database, Vercel Production or renderer changes.
