@@ -114,11 +114,16 @@ test("OIDC endpoints fail closed until provider configuration is provisioned", a
 });
 
 
-test("Product Intelligence catalogue page renders the Hushfree M baseline", async ({ page }) => {
+test("Product Intelligence catalogue page reflects the actual environment data", async ({ page }) => {
   const response = await page.goto("/catalogue");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Katalog produktów i konfiguracji." })).toBeVisible();
-  if (process.env.EXPECT_DATABASE_READY === "true") {
+  const environment = process.env.EXPECTED_ENVIRONMENT || "sandbox";
+  if (environment === "production") {
+    await expect(page.getByRole("heading", { name: "Katalog jest pusty" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Hushfree M" })).toHaveCount(0);
+    await expect(page.getByText("PUBLIC-SOURCE-2026-12-13")).toHaveCount(0);
+  } else if (process.env.EXPECT_DATABASE_READY === "true") {
     await expect(page.getByRole("heading", { name: "Hushfree M" })).toBeVisible();
     await expect(page.getByText("PUBLIC-SOURCE-2026-12-13")).toBeVisible();
     await page.getByRole("button", { name: "Materiały i warianty" }).click();
@@ -126,12 +131,19 @@ test("Product Intelligence catalogue page renders the Hushfree M baseline", asyn
     await expect(page.getByText("UNVERIFIED").first()).toBeVisible();
   } else {
     await expect(page.getByText(/Baza katalogowa jest chwilowo niedostępna/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Hushfree M" })).toHaveCount(0);
   }
 });
 
 test("catalogue API returns the expected safe environment state", async ({ request }) => {
   const response = await request.get("/api/v1/catalogue/products");
-  if (process.env.EXPECT_DATABASE_READY === "true") {
+  const environment = process.env.EXPECTED_ENVIRONMENT || "sandbox";
+  if (environment === "production") {
+    expect(response.status()).toBe(200);
+    const payload = await response.json();
+    expect(payload.products).toEqual([]);
+    expect(JSON.stringify(payload)).not.toMatch(/HUSHFREE-M|postgresql:|password|secret/i);
+  } else if (process.env.EXPECT_DATABASE_READY === "true") {
     expect(response.status()).toBe(200);
     const payload = await response.json();
     expect(payload.products.some((product) => product.model_code === "HUSHFREE-M")).toBeTruthy();

@@ -6,7 +6,7 @@ Dedicated Neon project: hushoffice-ai-visual-studio. Database: hushoffice. Postg
 
 | Environment | Branch | Tables | FORCE-RLS tables | Applied migrations |
 |---|---|---:|---:|---|
-| Sandbox | br-mute-wind-bhpolefe | 42 | 23 | 0001, 0002, 0003; 0004 schema present, ledger entry missing |
+| Sandbox | br-mute-wind-bhpolefe | 42 | 23 | 0001, 0002, 0003, 0004 |
 | Production | br-raspy-meadow-bhvz2l40 | 38 | 20 | 0001, 0002 |
 
 Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC login activation require separate release approval. Sandbox now contains one Hushfree M draft product, one pending source revision, three published dimensions, one draft source-baseline variant, ten internal component groups, eight material families, 35 unverified finish records, one REVIEW_REQUIRED compatibility policy and 11 quarantined/metadata-only asset intake records. No accessories have been invented. Production remains empty and unchanged.
@@ -93,3 +93,10 @@ Production remains at 38 tables and migrations 0001/0002. Do not apply migration
 ### HO-PROD-01 audit correction
 
 The live Sandbox branch contains all three catalogue governance tables, five restricted catalogue functions, 42 public tables and 23 FORCE-RLS tables. The 0004 schema objects, seed records and migration-history row are now reconciled. The recorded checksum matches the GitHub Contents blob SHA and the established 0001/0002/0003 convention. Production remains at 38 tables and migrations 0001/0002.
+
+
+## Environment-specific catalogue expectations (2026-12-13)
+
+Sandbox is the only environment with the Hushfree M draft catalogue seed. Production intentionally has no product rows. A successful Production readiness check therefore does not imply a non-empty catalogue. The read API returns HTTP 200 with `products: []` when Production is connected and empty. The UI must present an explicit empty state and must not substitute sample product data.
+
+HO-TEST-02 is application/test/documentation-only. No SQL migration or Production database write is included.

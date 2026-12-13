@@ -39,7 +39,7 @@ These are operational release gates, not unfinished implementation tasks in PR #
 
 ## Next implementation chapter
 
-### HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix (ACTIVE)
+### HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix (IMPLEMENTATION MERGED, RELEASE GATES OPEN)
 
 Scope:
 - Establish the manufacturer product catalogue and product revision lifecycle.
@@ -66,9 +66,10 @@ Out of scope:
 
 ## Subsequent sequence
 
-1. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
-2. HO-3D-01: protected geometry scene assembly, visualization and QA.
-3. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+1. HO-TEST-02: environment-aware catalogue and release-state reconciliation.
+2. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
+3. HO-3D-01: protected geometry scene assembly, visualization and QA.
+4. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
 
 ## Repository and release controls
 
@@ -102,3 +103,15 @@ The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md,
 - Migration source delimiter, branch-aware database test boundaries and standalone Preview status have been corrected in the same HO-PROD-01 PR.
 - GitHub `main` remains unprotected with no active rulesets. Neon Production branch protection is unavailable on the current plan. Formal human review remains pending.
 - HO-AI-01 must not start until PR #13 is reviewed, branch governance is addressed and HO-PROD-01 is explicitly closed.
+
+
+## HO-TEST-02 current increment (2026-12-13)
+
+- Correct the Production E2E expectation: a healthy Production database may legitimately return an empty product catalogue. Sandbox must retain the Hushfree M draft assertion.
+- The catalogue UI must never substitute static Hushfree M facts when no database product record exists. It must distinguish database unavailable from connected-but-empty.
+- Reconcile documentation to Sandbox 42 public tables / 23 FORCE-RLS tables / migrations 0001-0004 and Production 38 / 20 / migrations 0001-0002.
+- No Neon Production schema/data changes, no OIDC activation and no renderer changes.
+
+## HO-PROD-01 closure interpretation
+
+Implementation is merged. Sandbox catalogue governance is present and the draft seed is retained. Manufacturer compatibility, product revision, CAD geometry, asset rights and authenticated administrator UAT remain evidence/release gates. These are not treated as blockers to contract-first HO-AI-01 work, but they continue to block manufacturer-certified recommendations, geometry claims and publication.

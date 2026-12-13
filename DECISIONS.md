@@ -60,3 +60,14 @@ Status: Accepted for HO-SEC-02 implementation. Use Authorization Code + PKCE S25
 - Add Sandbox-only catalogue import governance and asset intake. Direct runtime table access is denied; narrow SECURITY DEFINER functions require platform_admin.
 - Keep asset bytes out of the public Git repository. Metadata-only intake remains quarantined; approval requires private storage and rights evidence.
 - Do not change Production, activate OIDC or modify the existing renderer in this chapter.
+
+
+## ADR-HO-TEST-02: Environment-aware catalogue truth (2026-12-13)
+
+**Status:** Accepted.
+
+- Database readiness and catalogue population are independent states.
+- Sandbox retains the Hushfree M draft seed; Production remains empty until a separately approved publication/migration decision.
+- The API returns a successful empty collection when the Production catalogue is connected and has no product rows.
+- UI must never substitute hardcoded product identity, dimensions, revision or source facts when the database has no product record.
+- AI may proceed with schema-constrained contracts and deterministic fail-closed behavior, but manufacturer-certified output remains gated on verified product data, compatibility and asset rights.

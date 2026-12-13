@@ -158,3 +158,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Recorded the 0004 migration fingerprint in Neon Sandbox only after confirming the live schema, seed counts, RLS and function grants.
 - Shared baseline invariants now pass on Sandbox and Production. All Sandbox-only catalogue assertions pass.
 - Production remains unchanged.
+
+
+## 2026-12-13 / HO-TEST-02
+
+- Corrected environment-aware catalogue E2E expectations: Sandbox contains the Hushfree M draft, while Production is connected but intentionally empty.
+- Removed misleading fallback product presentation when the catalogue has no product record.
+- Added a standalone HTML Preview showing the distinct Sandbox and Production states.
+- Reconciled roadmap, TODO, database, testing, README, known issues and architecture decision records.
+- No database migrations, Production writes, OIDC activation or renderer changes.

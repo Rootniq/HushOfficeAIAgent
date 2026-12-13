@@ -52,7 +52,7 @@ Branch protection/rulesets are not confirmed as server-enforced. CODEOWNERS, PR 
 - Rights to supplied images, CAD and pCon exports are unverified. All intake rights statuses remain UNKNOWN.
 - Original HUSH FREE M.dwg bytes are not present in the current attachment runtime. The asset record is metadata-only.
 - No manufacturer-approved configuration matrix, accessory compatibility matrix or component part IDs have been supplied.
-- The Hushfree M product and revision remain draft/pending. Finish records remain unverified. The compatibility engine deliberately returns REVIEW_REQUIRED.
+- The Hushfree M product and revision remain draft/pending in Sandbox only. Production catalogue is intentionally empty. Finish records remain unverified. The compatibility policy deliberately returns REVIEW_REQUIRED.
 - The catalogue UI uses a schematic CSS representation, not the existing renderer or certified product geometry.
 - Production remains at migrations 0001/0002. Sandbox is at migration 0004.
 
@@ -63,3 +63,8 @@ Branch protection/rulesets are not confirmed as server-enforced. CODEOWNERS, PR 
 - Resolved 2026-12-13: split shared baseline invariants from Sandbox-only catalogue assertions. Both scripts now pass on their intended branches.
 - CI validates SQL dollar-quote balance. Database invariants remain explicit read-only branch checks, not part of GitHub Actions.
 - Remaining release gates: GitHub `main` branch protection, Neon Production branch protection capability, formal human review of PR #13.
+
+
+## HO-TEST-02 validation correction
+
+GitHub Actions run #69 exposed an incorrect Production E2E assertion: the test required a HUSHFREE-M row whenever the database was connected. The Production database correctly returned HTTP 200 with an empty `products` array. The implementation fix makes this environment-aware and changes the catalogue UI to an explicit empty state. This is a test/UI contract correction, not a Production database defect. Re-run the complete CI and read-only Production smoke suite before merge.
