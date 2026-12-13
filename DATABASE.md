@@ -59,4 +59,14 @@ The Next.js readiness endpoint uses @neondatabase/serverless on the server for a
 
 ## HO-SEC-02 migration 0003
 
-Migration `0003_oidc_runtime_security_functions.sql` adds the internal `auth_rate_limits` table and narrowly scoped functions for identity resolution, session creation/rotation/context/touch/revocation and rate-limit consumption. The table is not directly accessible to runtime roles. Functions are SECURITY DEFINER, owned by `hushoffice_owner`, use a fixed `search_path` and have PUBLIC execution revoked; the branch-local runtime role present in the current Neon branch receives explicit EXECUTE grants. The schema becomes 39 tables while the 20 existing FORCE-RLS tables remain unchanged. Apply to Sandbox first; do not apply to Production before the HO-SEC-02 release gate. Production remains at 38 tables until a separately approved migration.
+Migration `0003_oidc_runtime_security_functions.sql` adds the internal `auth_rate_limits` table and narrowly scoped functions for identity resolution, session creation/rotation/context/touch/revocation and rate-limit consumption. The table is not directly accessible to runtime roles. Functions are SECURITY DEFINER, owned by `hushoffice_owner`, use a fixed `search_path` and have PUBLIC execution revoked; the branch-local runtime role present in the current Neon branch receives explicit EXECUTE grants. The schema becomes 39 tables while the 20 existing FORCE-RLS tables remain unchanged. Migration 0003 was applied to Sandbox on 2026-12-13 with repository blob SHA-256 `eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471`. Production remains at 38 tables and migration 0003 has not been applied there. Apply to Production only after a separately approved release.
+
+
+### HO-SEC-02 Sandbox application record
+
+- Branch: `br-mute-wind-bhpolefe` (Sandbox).
+- Migration: `0003_oidc_runtime_security_functions`.
+- Repository blob SHA-256: `eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471`.
+- Result: 39 tables, 20 FORCE-RLS tables, migration history 0001/0002/0003, runtime role grants PASS.
+- Synthetic identity/session/tenant isolation tests PASS; all temporary tenant, user, session and rate-limit fixtures removed.
+- Production branch remains unchanged at 38 tables and migrations 0001/0002.

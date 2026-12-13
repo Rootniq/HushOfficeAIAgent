@@ -40,5 +40,5 @@ Retain previous READY deployments for rollback. For database changes, prefer add
 - Choose `OIDC_CLIENT_AUTH_METHOD` according to provider support: `client_secret_basic` or `client_secret_post`.
 - Pre-provision `app_users` with `auth_provider = 'oidc:' + normalized issuer` and exact provider `sub`; create active tenant membership and role assignment. Do not auto-provision from unverified email.
 - Keep `hushoffice_owner` for migrations and controlled identity provisioning. The branch-local runtime role receives EXECUTE on the narrow auth functions and cannot read the rate-limit table.
-- Apply migration 0003 to Sandbox, run schema invariants and tenant-isolation tests, then complete Preview UAT. Production migration and provider activation require a separate release decision.
+- Migration 0003 is applied to Sandbox. Schema invariants, synthetic identity/session tests and tenant-isolation tests have passed; temporary fixtures were removed. Complete Preview UAT before merge. Production migration and provider activation require a separate release decision.
 - Login returns 503 while OIDC configuration is incomplete. This is expected fail-closed behavior.

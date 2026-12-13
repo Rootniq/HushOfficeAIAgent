@@ -42,7 +42,7 @@
 | Production branch | br-raspy-meadow-bhvz2l40 |
 | Sandbox branch | br-mute-wind-bhpolefe |
 
-Before HO-SEC-02 migration 0003, both branches have 38 tables, 20 RLS-enabled and FORCE-RLS tables, migrations 0001/0002 and six baseline RBAC roles. HO-SEC-02 applies migration 0003 to Sandbox first; Production remains unchanged. No tenant, customer, lead, session or product records are seeded.
+Before HO-SEC-02 migration 0003, both branches have 38 tables, 20 RLS-enabled and FORCE-RLS tables, migrations 0001/0002 and six baseline RBAC roles. HO-SEC-02 migration 0003 is applied to Sandbox (39 tables); Production remains unchanged at 38 tables and migrations 0001/0002. No tenant, customer, lead, session or product records are seeded.
 
 ## Runtime variables
 

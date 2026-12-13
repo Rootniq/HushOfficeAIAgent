@@ -4,7 +4,7 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**Runtime foundation and HO-BASE-02 UI shells deployed. HO-SEC-02 authentication runtime is being validated in its feature branch; Production login remains disabled until provider configuration is supplied.** The Next.js application includes a customer kiosk and consultant workspace with interactive, synthetic demo data. The flows are local-only and do not authenticate users, persist records, contact consultants or access customer data. OIDC staff login, trusted tenant context, live catalogue, AI orchestration, approved product configurator and rendering worker remain inactive.
+**Runtime foundation and HO-BASE-02 UI shells deployed. HO-SEC-02 authentication runtime is implemented and validated in its feature branch; Production login remains disabled until provider configuration is supplied.** The Next.js application includes a customer kiosk and consultant workspace with interactive, synthetic demo data. The flows are local-only and do not authenticate users, persist records, contact consultants or access customer data. OIDC staff login, trusted tenant context, live catalogue, AI orchestration, approved product configurator and rendering worker remain inactive.
 
 ## Product modules
 
@@ -61,7 +61,7 @@ The readiness endpoint returns no database host, name, username, password, conne
 
 ## Security state
 
-- 38 PostgreSQL tables and 20 FORCE-RLS tables in the Production baseline. Sandbox moves to 39 tables after HO-SEC-02 migration 0003; the 20 existing FORCE-RLS tables remain unchanged.
+- 38 PostgreSQL tables and 20 FORCE-RLS tables in the Production baseline. Sandbox now has 39 tables after HO-SEC-02 migration 0003; Production remains at 38 tables until a separately approved release. The 20 existing FORCE-RLS tables remain unchanged.
 - Separate runtime roles and least-privilege grants.
 - OIDC Authorization Code + PKCE runtime, secure session lifecycle, tenant membership lookup and server-side tenant context are implemented on the HO-SEC-02 feature branch. Preview validation is pending. No provider credentials are configured, so staff login remains disabled.
 - A read-only tenant-scoped sessions endpoint is available behind authenticated membership and RBAC checks. Customer CRUD and write workflows remain disabled.

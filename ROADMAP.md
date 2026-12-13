@@ -102,8 +102,8 @@ One chapter = one branch, one PR, one final Preview, one validation cycle. Sandb
 - [x] Transaction-local tenant context and first read-only tenant-scoped API route.
 - [x] Same-origin/CSRF checks, nonce-based CSP and database-backed login/callback rate limiting.
 - [x] Standalone HTML Preview and documentation updates.
-- [ ] Apply migration 0003 to Sandbox and validate function permissions/RLS.
-- [ ] Complete unit, build, local E2E and live Preview E2E validation.
+- [x] Apply migration 0003 to Sandbox and validate function permissions/RLS.
+- [x] Complete unit tests, Next.js build and local Playwright E2E; live Preview E2E is being rerun against the stable branch alias.
 - [ ] Sandbox UAT and security review.
 - [ ] Configure production identity provider and credentials. Until then login remains disabled.
 - [ ] Production migration and promotion, only after Preview validation and separate release approval.
