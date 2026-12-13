@@ -102,3 +102,14 @@ See [ROADMAP.md](ROADMAP.md) for sequencing. Do not begin environment, database 
 - [x] Responsive styling and standalone HTML preview.
 - [x] Playwright coverage for kiosk and consultant flows.
 - [ ] HO-SEC-02: OIDC, trusted tenant context and RBAC runtime before real staff/customer data.
+
+
+## HO-SEC-02 follow-up
+
+- [x] Apply migration 0003 to Neon Sandbox and record its SHA-256 in `schema_migrations`.
+- [x] Run synthetic identity/session/tenant isolation SQL tests and clean fixtures.
+- [x] Complete unit tests, Next.js build and local E2E; live Preview E2E is being rerun against the stable branch alias.
+- [ ] Complete Sandbox UAT with a provisioned test identity provider and finalize the operational security review.
+- [ ] Provision the approved OIDC provider and credentials in Vercel after the runtime is accepted.
+- [ ] Plan Production migration and login activation as a separately approved release.
+- [ ] Add scheduled retention cleanup for expired `auth_rate_limits` rows.

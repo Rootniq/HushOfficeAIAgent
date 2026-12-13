@@ -9,14 +9,14 @@
 
 Both endpoints are dynamic and return Cache-Control: no-store. They do not expose connection strings, database host/name, role name, passwords or raw SQL errors.
 
-## Planned authentication endpoints
+## Authentication endpoints
 
 | Method | Path | State | Purpose |
 |---|---|---|---|
-| GET | /api/v1/auth/login | Proposed | Start OIDC Authorization Code + PKCE |
-| GET | /api/v1/auth/callback | Proposed | Validate state, nonce, issuer, audience and signature |
-| GET | /api/v1/auth/session | Proposed | Return safe current-user and tenant-membership projection |
-| POST | /api/v1/auth/logout | Proposed | Revoke session and clear cookie |
+| GET | /api/v1/auth/login | Implemented, fail-closed | Start OIDC Authorization Code + PKCE |
+| GET | /api/v1/auth/callback | Implemented, fail-closed | Validate state, nonce, issuer, audience and signature |
+| GET | /api/v1/auth/session | Implemented | Return safe current-user and tenant-membership projection |
+| POST | /api/v1/auth/logout | Implemented | Revoke session and clear cookie |
 | GET | /api/v1/tenants | Proposed | List active memberships for authenticated user |
 | POST | /api/v1/tenants/{tenantId}/invitations | Proposed | Create invitation after tenant-admin authorization |
 | POST | /api/v1/invitations/accept | Proposed | Accept one-time invitation after identity/email verification |
@@ -38,7 +38,21 @@ Product catalogue, configuration schema, design proposals, validation, scene cre
 | Method | Path | State | Purpose |
 |---|---|---|---|
 | GET | /kiosk | Implemented, demo-only | Client-side requirements capture and local handoff preview |
-| GET | /workspace | Implemented, demo-only | Consultant UI with synthetic sessions and ephemeral notes |
+| GET | /workspace | Conditional | Demo when OIDC is absent; authenticated gate when full OIDC configuration is enabled |
 | GET | /ho-base-02-preview.html | Implemented | Standalone UI/UX preview |
 
-These are page routes, not data APIs. They do not read or write Neon, accept customer records, authenticate staff or transmit form data. No new backend endpoint was introduced in HO-BASE-02.
+These are page routes, not data APIs. The kiosk remains demo-only. The workspace queue remains synthetic even after OIDC login; real tenant session metadata is exposed only through the read-only authenticated API route.
+
+
+## HO-SEC-02 authentication runtime
+
+| Method | Path | State | Purpose |
+|---|---|---|---|
+| GET | `/api/v1/auth/login` | Implemented, fail-closed | Starts OIDC Authorization Code + PKCE when provider configuration is complete; otherwise returns 503. |
+| GET | `/api/v1/auth/callback` | Implemented, fail-closed | Validates state, nonce, issuer, audience, JWKS signature and identity mapping; creates an opaque session. |
+| GET | `/api/v1/auth/session` | Implemented | Returns a safe user, membership and active-tenant projection. |
+| POST | `/api/v1/auth/logout` | Implemented | Requires same-origin and CSRF token, revokes the session and clears cookies. |
+| POST | `/api/v1/tenants/active` | Implemented | Verifies active membership, rotates the session and selects tenant context. |
+| GET | `/api/v1/tenants/{tenantId}/sessions` | Implemented, read-only | Demonstrates transaction-local tenant context and RLS-protected session listing. |
+
+The login and callback endpoints remain disabled until `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_REDIRECT_URI` and a strong `AUTH_SESSION_SECRET` are configured. `OIDC_CLIENT_AUTH_METHOD` supports `client_secret_basic` and `client_secret_post`. The tenant sessions endpoint returns only non-sensitive session metadata and requires an authenticated active membership plus an allowed role.

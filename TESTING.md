@@ -27,7 +27,7 @@ One chapter = one branch, one PR, one final Vercel Preview and one validation cy
 
 ## Current limitations
 
-OIDC callback, session lifecycle, tenant transaction wrapper, customer CRUD, kiosk, configurator, AI and rendering are not implemented. Their tests are not claimed as PASS.
+OIDC callback, secure session lifecycle and tenant transaction wrapper are implemented in the HO-SEC-02 feature branch; provider configuration and Sandbox/Preview validation are pending. Customer CRUD, persistent kiosk workflow, live configurator, AI and rendering remain unimplemented. Their tests are not claimed as PASS.
 
 
 ## HO-TEST-01 execution results (2026-12-12)
@@ -69,3 +69,24 @@ Manual checks:
 ## CI source hydration manifest
 
 The GitHub Actions workflow retrieves application source through the Contents API before build/test. Every new route, component and public preview added to an increment must be included in both the workflow retrieval manifest and `APP_REQUIRED_FILES` in `scripts/validate_preview.py`. HO-BASE-02 adds the kiosk/workspace routes, shared component and standalone HTML preview to both lists.
+
+
+## HO-SEC-02 validation additions
+
+- Node unit tests cover PKCE generation, encrypted state integrity/expiry, strong OIDC configuration, RS256 signature/JWKS validation, issuer/audience/nonce checks, mock-provider discovery/token exchange for Basic and Post client authentication, and rejection of unsigned tokens.
+- Playwright verifies CSP nonce headers and fail-closed behavior while OIDC variables are absent: login returns 503, session returns 401, logout and tenant switch reject missing CSRF.
+- Schema invariants are branch-aware: Production remains at 38 tables with migrations 0001/0002; Sandbox has 39 tables with migrations 0001/0002/0003; Production remains at 38 tables with migrations 0001/0002. Both retain 20 FORCE-RLS tables, no user/session/invitation fixtures and least-privilege checks. Sandbox additionally verifies SECURITY DEFINER function grants and rate-limit table isolation.
+- Sandbox-specific SQL tests must exercise active identity lookup, session creation/rotation/revocation, membership selection and transaction-local tenant isolation using temporary synthetic fixtures that are removed in the same transaction.
+- No Production schema changes or login activation are part of Preview validation. The local E2E suite passed on the HO-SEC-02 head; the live Preview suite must use the stable Vercel branch alias to ensure it tests the latest commit.
+
+
+## HO-SEC-02 final validation record
+
+- GitHub Actions run #49: SUCCESS on commit `73943ed2c85fb51d02e06be0026340ea895206525a5359dd943273d07023388d`.
+- Node.js unit tests: 9/9 PASS, including OIDC discovery, PKCE, state envelope, RS256 signature/JWKS, issuer/audience/authorized-party/nonce checks, Basic/Post client authentication and fail-closed configuration.
+- Next.js 16.4 production build: PASS.
+- Local Playwright Chromium E2E: 9/9 PASS.
+- Live Vercel Sandbox Preview E2E: 9/9 PASS against the stable branch alias after the kiosk CSP nonce rendering fix.
+- GitHub governance/required-file validation: PASS.
+- Neon Sandbox migration 0003, schema invariants and synthetic tenant isolation/session lifecycle tests: PASS; all temporary fixtures removed.
+- Production schema invariants: PASS, 38 tables and migrations 0001/0002; no migration or runtime changes made.

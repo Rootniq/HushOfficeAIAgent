@@ -31,3 +31,14 @@ Retain previous READY deployments for rollback. For database changes, prefer add
 - `/ho-base-02-preview.html` is a standalone UI review artifact.
 - Do not use these routes for real customer sessions or consultant operations.
 - Do not remove the demo warning or connect the local form state to a database before HO-SEC-02 security review and a separate approved persistence increment.
+
+
+## HO-SEC-02 identity operations
+
+- Configure OIDC values only in Vercel sensitive environment variables. Callback URI must exactly match `OIDC_REDIRECT_URI`.
+- `AUTH_SESSION_SECRET` must be a cryptographically random value of at least 32 bytes and must differ between Preview and Production.
+- Choose `OIDC_CLIENT_AUTH_METHOD` according to provider support: `client_secret_basic` or `client_secret_post`.
+- Pre-provision `app_users` with `auth_provider = 'oidc:' + normalized issuer` and exact provider `sub`; create active tenant membership and role assignment. Do not auto-provision from unverified email.
+- Keep `hushoffice_owner` for migrations and controlled identity provisioning. The branch-local runtime role receives EXECUTE on the narrow auth functions and cannot read the rate-limit table.
+- Migration 0003 is applied to Sandbox. Schema invariants, synthetic identity/session tests and tenant-isolation tests have passed; temporary fixtures were removed. Complete Preview UAT before merge. Production migration and provider activation require a separate release decision.
+- Login returns 503 while OIDC configuration is incomplete. This is expected fail-closed behavior.

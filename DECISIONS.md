@@ -29,7 +29,7 @@ Earlier HO-ENV-01 drafts described an empty database schema and static-only Verc
 
 ## ADR-HO-REPO-01-01: Keep repository private
 
-Status: Accepted. Do not make the enterprise product repository public to obtain free branch rules. Prefer GitHub Pro for server-enforced governance.
+Status: Superseded on 2026-12-13 by the repository owner. The owner explicitly changed the repository to Public to simplify collaboration. Treat all Git history as public disclosure and keep original manufacturer assets, customer data and secrets outside the repository.
 
 ## ADR-HO-REPO-01-02: Compensating release controls
 
@@ -37,3 +37,12 @@ Status: Accepted. Until branch protection is available, enforce chapter naming, 
 
 ### ADR-HO-BASE-02: Demo-first workspace and kiosk shell
 Accepted for HO-BASE-02. Deliver the customer and consultant presentation workflows using synthetic fixtures and ephemeral browser state. Do not enable real customer data, staff authorization, persistence or outbound handoff until OIDC, trusted tenant context, RBAC and retention controls are implemented and separately validated.
+
+
+## ADR-HO-REPO-01-03: Public repository and asset boundary
+
+Status: Accepted, 2026-12-13. `Rootniq/HushOfficeAIAgent` is Public by explicit owner decision. The repository may contain source code, documentation and approved non-sensitive manifests. Original CAD/3D assets, customer records, credentials and restricted manufacturer materials remain in controlled storage. The rulesets API currently returns an empty list; configure branch governance manually.
+
+## ADR-SEC-02: Provider-agnostic OIDC runtime and trusted tenant context
+
+Status: Accepted for HO-SEC-02 implementation. Use Authorization Code + PKCE S256, strict token validation, opaque session tokens stored as hashes, narrow SECURITY DEFINER functions for pre-auth lookup, active tenant membership verification and transaction-local RLS context. Keep provider configuration absent until credentials are provisioned; no automatic identity/tenant provisioning.

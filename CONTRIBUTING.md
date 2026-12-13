@@ -64,5 +64,10 @@ Do not add product models, textures, photos, fonts or brand assets without sourc
 - PR title must start with HO-. PR body must include Chapter, Scope, Preview URL, Validation and Merge decision.
 - Add the final Vercel Preview URL to the PR body after deployment is READY. CI uses it to run live Sandbox E2E.
 - Squash merge only. Do not use merge commits or rebase merges.
-- CODEOWNERS and PR templates are present. GitHub branch protection/rulesets are not available on the current private-repository plan/API connection; see GOVERNANCE.md. Until upgraded, manual review and merge discipline are mandatory.
+- CODEOWNERS and PR templates are present. Repository visibility is Public. The rulesets endpoint currently returns an empty list and the connected integration cannot read branch protection (403); verify and configure a main ruleset in GitHub Settings. See GOVERNANCE.md.
 - After main merge, CI waits for the Production deployment and runs read-only Production E2E smoke tests.
+
+
+## Public repository handling
+
+Do not commit manufacturer CAD/3D originals, customer records, credentials, private commercial documents or assets whose redistribution rights are not explicitly cleared. Store originals in a controlled asset store; keep only approved manifests, hashes and non-sensitive metadata in Git.

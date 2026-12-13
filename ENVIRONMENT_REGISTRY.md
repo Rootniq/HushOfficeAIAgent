@@ -1,6 +1,6 @@
 # Environment Configuration Registry
 
-**Last verified:** 2026-12-12  
+**Last verified:** 2026-12-13  
 **Status:** provisioned, branch-separated, application runtime deployed. Secret values intentionally omitted.
 
 ## GitHub
@@ -8,7 +8,7 @@
 | Property | Value |
 |---|---|
 | Repository | Rootniq/HushOfficeAIAgent |
-| Visibility | Private |
+| Visibility | Public |
 | Default branch | main |
 | Chapter workflow | One feature branch / one PR / one Preview |
 | Required CI | GitHub Actions validation workflow |
@@ -42,7 +42,7 @@
 | Production branch | br-raspy-meadow-bhvz2l40 |
 | Sandbox branch | br-mute-wind-bhpolefe |
 
-Both branches have 38 tables, 20 RLS-enabled and FORCE-RLS tables, migration versions 0001 and 0002, six baseline RBAC roles and structurally identical schema. No tenant, customer, lead, session or product records are seeded.
+Before HO-SEC-02 migration 0003, both branches have 38 tables, 20 RLS-enabled and FORCE-RLS tables, migrations 0001/0002 and six baseline RBAC roles. HO-SEC-02 migration 0003 is applied to Sandbox (39 tables); Production remains unchanged at 38 tables and migrations 0001/0002. GitHub Actions run #49 validated the stable Vercel Preview alias with 9/9 live E2E tests. No tenant, customer, lead, session or product records are seeded.
 
 ## Runtime variables
 
@@ -60,6 +60,7 @@ The runtime readiness route verifies that APP_ENV maps to the expected branch ro
 | OIDC_ISSUER_URL | plain | not configured |
 | OIDC_CLIENT_ID | plain | not configured |
 | OIDC_CLIENT_SECRET | sensitive | not configured |
+| OIDC_CLIENT_AUTH_METHOD | plain | client_secret_basic (default) |
 | OIDC_REDIRECT_URI | plain | not configured |
 | OIDC_SCOPES | plain | not configured |
 | AUTH_SESSION_SECRET | sensitive | not configured |
@@ -84,7 +85,15 @@ AI provider, speech/voice, object storage, rendering queue, observability and em
 
 ## Repository governance
 
-- Main branch protection and repository rulesets return HTTP 403 under the current GitHub Free private-repository plan.
-- Rulesets require GitHub Pro or a public repository; HushOffice remains private.
+- Repository visibility changed to Public on 2026-12-13.
+- Rulesets API returned an empty list. Branch protection read returned 403 due connected integration permissions; no server-enforced rule is assumed until manually verified.
 - Compensating controls: CODEOWNERS, PR template, governance metadata validator, CI, live Sandbox Preview E2E and read-only Production E2E.
 - Stable Production alias: https://hushoffice-ai-visual-studio.vercel.app.
+
+
+### HO-SEC-02 Preview
+
+- Stable branch alias: `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`.
+- Standalone preview: `/ho-sec-02-preview.html`.
+- Last validated commit: `73943ed2c85fb51d02e06be0026340ea895206525a5359dd943273d07023388d`.
+- GitHub Actions run #49: SUCCESS, live Preview E2E 9/9.

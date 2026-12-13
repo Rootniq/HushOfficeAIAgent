@@ -9,19 +9,22 @@
 - HO-SEC-01: auth session/invitation persistence, tenant-admin invitation RLS and provider-agnostic OIDC/security contract.
 - HO-BASE-01: Next.js 16.4 runtime, React 19.3, Node 22, health endpoints, security headers, Vercel Preview and Production deployments.
 
-## Completed
+
 
 - HO-TEST-01: 3 unit tests, 6 local Playwright E2E tests, 6 live Sandbox Preview E2E tests and database invariants on both branches.
 - HO-REPO-01: PR #7 merged; CI run #39 PASS; main deployment READY; post-merge CI run #40 PASS including read-only Production smoke tests.
 
-## Active
+
 
 - HO-BASE-02: customer kiosk and consultant workspace presentation shells, local demo workflows, responsive UI, standalone preview and documentation.
 
+## Active
+
+- HO-SEC-02: OIDC runtime, secure session lifecycle, trusted tenant context, runtime RBAC and auth security controls. Provider credentials remain unconfigured.
+
 ## Next
 
-- HO-SEC-02: OIDC provider registration, callback, secure session lifecycle, trusted tenant context and RBAC runtime. Requires an approved identity provider and credentials.
-- HO-SEC-02: OIDC provider registration, callback, secure session lifecycle, tenant context and RBAC runtime. Requires provider tenant and credentials.
+- HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets.
 - HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets.
 - HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
 - HO-3D-01: protected geometry scene assembly, visualization and QA.
@@ -31,7 +34,7 @@
 
 One chapter = one branch, one PR, one final Preview, one validation cycle. Sandbox first, then Production only after schema parity and UAT. No production customer data until authenticated tenant context and retention controls are active.# Roadmap
 
-## Completed
+
 
 - HO-GOV-001: project governance and architecture delivery standard.
 - HO-ARCH-01: independent architecture baseline, Hushfree M product profile, configurator workflow and asset register.
@@ -72,7 +75,7 @@ One chapter = one branch, one PR, one final Preview, one validation cycle. Sandb
 - [x] Post-merge CI run #40 PASS, including read-only Production smoke tests.
 - [ ] Server-enforced branch protection remains unavailable on the current GitHub Free private-repository plan. This is a platform limitation, not an open code defect.
 
-## HO-BASE-02
+## HO-BASE-02 closure
 
 - [x] Customer kiosk presentation shell and requirements capture.
 - [x] Summary review and explicit demo consent gate.
@@ -85,8 +88,22 @@ One chapter = one branch, one PR, one final Preview, one validation cycle. Sandb
 
 ## Next sequence
 
-1. HO-SEC-02: OIDC provider registration, callback, secure session lifecycle, trusted tenant context and RBAC runtime. Requires an approved identity provider and credentials.
-2. HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets. Requires manufacturer-approved geometry, current product data and asset rights.
-3. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
-4. HO-3D-01: protected geometry scene assembly, visualization and QA.
-5. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+1. HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets.
+2. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
+3. HO-3D-01: protected geometry scene assembly, visualization and QA.
+4. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+
+## HO-SEC-02 implementation status
+
+- [x] Provider-agnostic OIDC Authorization Code + PKCE adapter with discovery and JWKS verification.
+- [x] State, nonce and PKCE verifier protected in a short-lived authenticated-encrypted cookie.
+- [x] Opaque session cookie, token hash persistence, idle/absolute expiry, logout revocation and tenant-switch rotation.
+- [x] Trusted identity and tenant resolution through restricted SECURITY DEFINER functions.
+- [x] Transaction-local tenant context and first read-only tenant-scoped API route.
+- [x] Same-origin/CSRF checks, nonce-based CSP and database-backed login/callback rate limiting.
+- [x] Standalone HTML Preview and documentation updates.
+- [x] Apply migration 0003 to Sandbox and validate function permissions/RLS.
+- [x] Complete unit tests (9/9), Next.js build, local Playwright E2E (9/9) and live Sandbox Preview E2E (9/9); GitHub Actions run #49 PASS.
+- [ ] Sandbox UAT and security review.
+- [ ] Configure production identity provider and credentials. Until then login remains disabled.
+- [ ] Production migration and promotion, only after Preview validation and separate release approval.

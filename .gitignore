@@ -1,0 +1,31 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Local build and test output
+node_modules/
+.next/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+dist/
+.DS_Store
+
+# Proprietary HushOffice originals: keep in controlled asset storage, not public Git
+/private-assets/
+/manufacturer-originals/
+/assets/manufacturer-originals/
+*.dwg
+*.dxf
+*.step
+*.stp
+*.iges
+*.igs

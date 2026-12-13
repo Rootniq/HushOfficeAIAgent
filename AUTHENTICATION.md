@@ -1,6 +1,6 @@
 # Authentication, Authorization & Tenant Security
 
-**Chapter:** HO-SEC-01 · **Version:** 1.0 · **Status:** security contract approved, runtime integration pending.
+**Chapter:** HO-SEC-02 · **Version:** 1.1 · **Status:** runtime implemented in feature branch; provider configuration and release validation pending.
 
 ## 1. Scope and source alignment
 
@@ -82,7 +82,7 @@ Migration 0002_auth_sessions_invitations adds auth_sessions and tenant_invitatio
 
 ## 9. Environment configuration
 
-OIDC issuer, client ID/secret, callback URI, scopes and session secret are registered in ENVIRONMENT_REGISTRY.md but intentionally not configured. Do not enable login until a provider tenant and credentials are available and callback URLs are fixed.
+OIDC issuer, client ID/secret, callback URI, scopes and session secret are reserved in ENVIRONMENT_REGISTRY.md but intentionally not configured. Login remains disabled until all required values are present. Do not enable login until a provider tenant and credentials are available and callback URLs are fixed.
 
 ## 10. Release gates
 
@@ -90,12 +90,25 @@ OIDC issuer, client ID/secret, callback URI, scopes and session secret are regis
 - [x] Tenant-admin invitation policy tested in Sandbox
 - [x] Provider-agnostic OIDC contract
 - [ ] OIDC provider registered and credentials stored
-- [ ] Runtime callback and secure cookie/session lifecycle implemented
-- [ ] Authenticated tenant context integrated with DB transactions
-- [ ] CSRF/CORS/security headers/rate limiting enforced
+- [x] Runtime callback and secure cookie/session lifecycle implemented in HO-SEC-02 branch
+- [x] Authenticated tenant context integrated with DB transactions in HO-SEC-02 branch
+- [x] CSRF, same-origin checks, CSP nonce and database-backed rate limiting implemented in HO-SEC-02 branch
 - [ ] E2E tests for invalid tokens, role boundaries, tenant isolation, expiry and revocation
 - [ ] Sandbox UAT and security review
 
 ## 11. HO-BASE-01 runtime state
 
 The runtime dashboard reports authentication as DISABLED until OIDC issuer, client ID, client secret and redirect URI are present. No login, callback or logout handler is exposed in this chapter. The demo role selector is not present in the production runtime. The secure callback, cookie/session lifecycle and transaction-local tenant context remain implementation gates.
+
+
+## 12. HO-SEC-02 runtime implementation
+
+The feature branch implements the provider-agnostic OIDC Authorization Code + PKCE flow. Discovery metadata must match the configured issuer; authorization and token endpoints must use HTTPS. The ID token is verified against issuer JWKS with RS256 or ES256 and strict issuer, audience, authorized-party, subject, expiry, issued-at, nonce and optional MFA checks; email is not used as an identity key. `AUTH_REQUIRE_MFA=true` requires an MFA indication in `amr` or `acr`.
+
+The login state cookie is authenticated-encrypted and expires after ten minutes. The browser receives only an opaque 256-bit session token. The database stores its SHA-256 hash. Session policy is 30-minute idle timeout and 8-hour absolute lifetime. Logout revokes the hash. Tenant switching verifies membership, rotates the session and CSRF token, and does not extend the absolute expiry.
+
+Migration 0003 was applied to Sandbox on 2026-12-13 and adds SECURITY DEFINER functions for pre-auth identity/session resolution and rate limiting. These functions are owned by `hushoffice_owner`, use a fixed search_path, revoke PUBLIC execution and grant EXECUTE only to the branch-local runtime role that exists in that Neon branch. `auth_rate_limits` is inaccessible directly to runtime roles. Application data queries set transaction-local `app.user_id` and `app.tenant_id` only after membership verification.
+
+No OIDC provider is configured in the current environments. Sandbox schema migration 0003 is applied; Production remains on migration 0001/0002. Login returns 503 until all required environment values are present. There is no automatic account or tenant provisioning. `app_users` identity mapping uses `auth_provider = 'oidc:' + normalized issuer` and the provider `sub`; user and active tenant membership must be provisioned by an administrator before login can succeed.
+
+`OIDC_CLIENT_AUTH_METHOD` supports `client_secret_basic` and `client_secret_post`. The selected method must match the identity provider's supported client authentication method.

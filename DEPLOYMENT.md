@@ -62,3 +62,24 @@ On pushes to main, GitHub Actions waits for the Vercel Production status to beco
 ## HO-BASE-02 Preview
 
 The standalone UI artifact is served by Next.js from `apps/web/public/ho-base-02-preview.html` at `/ho-base-02-preview.html`. It is self-contained and does not load external scripts, fonts or images. The application routes `/kiosk` and `/workspace` are included in the Vercel Preview build, but remain demo-only.
+
+
+## HO-SEC-02 identity configuration
+
+Vercel environment variable names are reserved but intentionally unset until the identity provider is provisioned:
+
+- `OIDC_ISSUER_URL`
+- `OIDC_CLIENT_ID`
+- `OIDC_CLIENT_SECRET` (sensitive)
+- `OIDC_CLIENT_AUTH_METHOD` (`client_secret_basic` default; `client_secret_post` when required by the provider)
+- `OIDC_REDIRECT_URI` (must exactly match `/api/v1/auth/callback`)
+- `OIDC_SCOPES` (default `openid profile email`)
+- `AUTH_SESSION_SECRET` (sensitive, at least 32 bytes, unique per environment)
+- `AUTH_REQUIRE_MFA` (`true` only when the provider emits a verifiable MFA `amr`/`acr` claim)
+
+Never put these values in GitHub, `.env.example`, HTML Preview, client bundles or logs. Preview uses Sandbox only. Production OIDC remains disabled until provider configuration and release approval. Migration 0003 must be applied and verified on Sandbox before any Production migration.
+
+
+## HO-SEC-02 validated Preview
+
+The stable Vercel branch alias for the HO-SEC-02 feature branch is `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`. The standalone identity runtime preview is available at `/ho-sec-02-preview.html`. GitHub Actions run #49 validated the current branch Preview with 9/9 live Playwright E2E tests. The alias follows the latest deployment for the branch; use the PR body as the authoritative release record.

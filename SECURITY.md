@@ -23,13 +23,12 @@ After provider registration, runtime must verify issuer, audience, signature, no
 
 Browser sessions use an opaque random __Host-ho_session cookie, HttpOnly, Secure, SameSite=Lax and Path=/. Store only token hashes. Rotate and revoke sessions. Invitation tokens are one-time, expiry-bound and hashed at rest.
 
-## Browser protections still pending
+## Browser protections and remaining controls
 
-- Nonce-based Content Security Policy.
-- CSRF token and Origin enforcement for cookie-authenticated writes.
-- Explicit CORS allowlist.
-- Distributed rate limiting for login, invitations, leads, AI and render endpoints.
-- Redacted structured logging and security event monitoring.
+- HO-SEC-02 implements nonce-based Content Security Policy, same-origin/CSRF checks for cookie-authenticated writes and database-backed rate limiting for login/callback.
+- No cross-origin credentialed CORS policy is enabled; same-origin is the default.
+- Distributed rate limiting for invitations, leads, AI and render endpoints remains pending.
+- Redacted structured logging, security event auditing and rate-limit retention cleanup remain pending.
 - MFA enforcement based on configured provider claims.
 
 ## Asset and AI security
@@ -51,3 +50,17 @@ No customer data workflows until OIDC, server session, trusted tenant transactio
 - Form data, consent toggle and consultant notes remain in client memory only. They are not sent to server routes or persisted.
 - The pages display a warning not to enter personal or confidential data.
 - The routes must not be used to process real customer information before HO-SEC-02 implements OIDC, secure sessions, trusted tenant context, RBAC, CSRF and audit controls.
+
+
+## HO-SEC-02 runtime controls
+
+- OIDC Authorization Code + PKCE S256, strict discovery issuer match, HTTPS endpoints, RS256/ES256 allowlist, JWKS signature validation and iss/aud/azp/sub/exp/iat/nbf/nonce checks.
+- Optional MFA policy requires a provider `amr` or `acr` claim indicating MFA when `AUTH_REQUIRE_MFA=true`.
+- Session token is 256-bit opaque random data; only SHA-256 hash is stored. Cookie is `__Host-ho_session`, HttpOnly, Secure, SameSite=Lax and Path=/.
+- Idle timeout is 30 minutes; absolute lifetime is 8 hours. Logout revokes the session. Tenant switch rotates session and CSRF tokens while preserving the original absolute expiry.
+- Pre-auth identity/session lookups are limited to SECURITY DEFINER functions owned by the BYPASSRLS database owner. The functions have a fixed search_path, PUBLIC EXECUTE revoked and explicit runtime-role grants. Runtime roles cannot read `auth_rate_limits` directly.
+- Cookie-authenticated writes require same-origin Origin/Referer and a double-submit CSRF token. No cross-origin credentialed CORS policy is enabled.
+- Next.js Proxy generates a per-request CSP nonce, with `object-src 'none'`, `base-uri 'self'` and `frame-ancestors 'none'`.
+- Login and callback attempts use HMAC-derived IP buckets and an atomic database-backed rate limiter.
+- Login remains disabled until all OIDC variables and a strong session secret are provisioned. No auto-provisioning of identities or memberships is allowed; users must be pre-provisioned and active.
+- The current workspace queue still contains synthetic demo records. The read-only tenant API is a security proof route, not a full production customer workflow.
