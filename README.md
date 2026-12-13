@@ -96,11 +96,11 @@ Repository governance and release controls are documented in GOVERNANCE.md. Bran
 
 ## HO-SEC-02 validation record
 
-- GitHub Actions run #50: SUCCESS on the final PR head; GitHub Actions run #51: SUCCESS after merge.
+- HO-SEC-02 PR #9 merged, documentation closure PR #10 merged. PR validation run #50 passed the full 9/9 live Sandbox Preview suite; post-merge runs #51 and #53 passed read-only Production smoke tests. Vercel Production is READY on main commit 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d.
 - Node.js unit tests: 9/9 PASS.
 - Next.js production build: PASS.
 - Local Playwright Chromium E2E: 9/9 PASS.
 - Live Vercel Sandbox Preview E2E: 9/9 PASS.
 - Neon Sandbox migration 0003 and tenant-isolation checks: PASS; temporary fixtures removed.
 - Stable Preview alias: `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`.
-- PR #9 merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; Vercel Production deployment for this commit is READY in FRA1, and run #51 passed read-only Production smoke tests. Production database remains unchanged at migrations 0001/0002. OIDC login is disabled until provider configuration, Sandbox UAT and security review are complete.
+- PR #9 implementation merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; PR #10 documentation closure merged as 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d. Vercel Production deployment for current main is READY in FRA1. Production database remains unchanged at migrations 0001/0002; OIDC login is disabled until provider configuration, Sandbox UAT and security review are complete.

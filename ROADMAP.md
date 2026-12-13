@@ -21,10 +21,10 @@ HushOffice AI Visual Studio is an independent product. Nexora and YourSauna are 
 
 - PR #9: MERGED.
 - Feature-branch validation: GitHub Actions run #50 SUCCESS, 9/9 unit tests, Next.js build PASS, 9/9 local Playwright E2E and 9/9 live Sandbox Preview E2E.
-- Post-merge validation: GitHub Actions run #51 SUCCESS, unit tests, Next.js build, local browser E2E and read-only Production smoke tests PASS.
-- Vercel Production deployment for merge commit: READY in FRA1.
+- Post-merge validation: GitHub Actions run #51 SUCCESS after HO-SEC-02 implementation merge; documentation closure PR #10 merged after PR run #52 SUCCESS and post-merge run #53 SUCCESS, including read-only Production smoke tests.
+- Vercel Production deployment for current main commit 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d: READY in FRA1.
 - Neon Sandbox: migration 0003 applied, 39 tables, 20 FORCE-RLS tables; synthetic identity/session/tenant isolation tests PASS and fixtures removed.
-- Neon Production: unchanged at 38 tables, migrations 0001/0002 and 20 FORCE-RLS tables.
+- Neon Production: unchanged at 38 tables, migrations 0001/0002 and 20 FORCE-RLS tables. Sandbox and Production catalogue tables currently contain zero rows.
 - OIDC provider credentials are not configured. Login remains disabled and fail-closed.
 - Sandbox UAT with a provisioned test identity provider and final operational security review remain release gates.
 - Production migration 0003 and login activation require a separate release approval.
