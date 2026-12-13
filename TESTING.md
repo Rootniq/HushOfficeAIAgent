@@ -133,3 +133,14 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 - GitHub Actions does not connect to Neon or execute either database query. The live Preview E2E suite verifies the deployed application and its Sandbox runtime connection, not the complete SQL invariant suite.
 - CI now runs `scripts/validate_sql_migrations.py`, a static guard for malformed or unbalanced PostgreSQL dollar-quote delimiters. This is not a substitute for executing migrations against PostgreSQL.
 - Audit initially found the Sandbox catalogue objects without a `0004_catalogue_governance` ledger row. The row is now recorded with the verified GitHub blob SHA. The shared baseline query passes on both branches, and every Sandbox-only catalogue assertion passes. No Production database changes were made.
+
+
+## HO-TEST-02 environment-aware catalogue validation (2026-12-13)
+
+| Environment | Database readiness | Catalogue API expectation | UI expectation |
+|---|---|---|---|
+| Local without DATABASE_URL | Not ready | HTTP 503 `catalogue_unavailable` | Database-unavailable message, no fallback product |
+| Neon Sandbox | Ready | HTTP 200; HUSHFREE-M draft is present | Hushfree M draft and unverified source data |
+| Neon Production | Ready | HTTP 200; `products` is an empty array | Explicit `Katalog jest pusty` state, no Hushfree M heading or source revision |
+
+The Production empty-catalogue case is intentional. Do not use `EXPECT_DATABASE_READY` alone to infer that a product must exist. Test the environment boundary separately from connection readiness. Production E2E remains read-only.

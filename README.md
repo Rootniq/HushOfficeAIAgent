@@ -4,7 +4,7 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**HO-SEC-02 is implemented, merged to main and deployed to Production. OIDC login remains disabled until a provider is provisioned and Sandbox UAT/security review are complete.** The Next.js application includes a customer kiosk and consultant workspace with interactive, synthetic demo data. The flows are local-only and do not create real customer records, contact consultants or access customer data. The authenticated read-only tenant sessions proof route is available; live catalogue workflows, AI orchestration, approved product configurator and rendering worker remain inactive.
+**HO-PROD-01 is merged to main. HO-TEST-02 corrects environment-aware catalogue behavior and Production smoke coverage.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. OIDC login remains disabled until provider credentials, Sandbox UAT and security review are complete. AI orchestration, a production configurator and rendering workers are not yet active.
 
 ## Product modules
 
@@ -116,3 +116,11 @@ The first source-backed product record is **Hushfree M**. The Sandbox catalogue 
 - Product source: https://hushoffice.com/pl/produkty/hushfree-m/
 
 Import and review endpoints are protected by OIDC, platform_admin RBAC, same-origin and CSRF controls. OIDC is not configured, so write operations remain fail-closed. Production database and renderer are unchanged.
+
+
+## HO-TEST-02 environment boundary
+
+- Sandbox: 42 public tables, 23 FORCE-RLS tables, migrations 0001-0004 and one Hushfree M draft record.
+- Production: 38 public tables, 20 FORCE-RLS tables, migrations 0001-0002 and no Hushfree M record.
+- A connected empty Production catalogue is a valid state. `/catalogue` shows an explicit empty state rather than invented fallback product facts.
+- Standalone preview: `/ho-test-02-preview.html`.

@@ -45,7 +45,7 @@
 2. HO-3D-01: protected geometry scene assembly, visualization and QA.
 3. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
 
-Do not start HO-AI-01, HO-3D-01 or HO-RENDER-01 before HO-PROD-01 establishes verified product data, configuration rules and approved assets.
+HO-AI-01 may start after HO-TEST-02 using typed contracts, deterministic fail-closed rules and explicit REVIEW_REQUIRED outcomes. Do not enable manufacturer-certified recommendations, geometry assembly, asset approval or publication until authoritative product data, compatibility rules and rights evidence are verified.
 
 ## HO-PROD-01 remaining release gates
 
@@ -56,3 +56,21 @@ Do not start HO-AI-01, HO-3D-01 or HO-RENDER-01 before HO-PROD-01 establishes ve
 - [ ] Obtain manufacturer-approved Hushfree M option matrix and accessory compatibility rules.
 - [ ] Obtain and validate original DWG/GLB/FBX bytes, units, coordinate system and dimensions in isolated tooling.
 - [ ] Keep Production at migrations 0001/0002 until separate release approval.
+
+
+## HO-TEST-02
+
+- [x] Correct Production E2E so an empty but connected Production catalogue is an expected state.
+- [x] Keep the Sandbox Hushfree M draft assertion environment-specific.
+- [x] Render a clear empty-catalogue state instead of fallback product facts.
+- [x] Add standalone Sandbox vs Production HTML Preview.
+- [x] Reconcile roadmap, database, test, changelog, decision and known-issue records.
+
+## HO-AI-01 authorized implementation direction
+
+- [ ] Implement schema-constrained AI intent extraction and typed proposal contracts.
+- [ ] Implement deterministic RulesEngine over existing product domain tables and versioned rules.
+- [ ] Implement explicit PASS / REVIEW_REQUIRED / REJECTED results with evidence and rule-version traceability.
+- [ ] Implement human approval and audit event boundaries without AI direct writes to catalogue truth or protected geometry.
+- [ ] Keep provider adapters disabled until secrets are configured; include deterministic mock/test adapter.
+- [ ] Do not fabricate manufacturer compatibility, geometry, rights or accessory data.
