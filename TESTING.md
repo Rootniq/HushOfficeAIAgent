@@ -118,3 +118,9 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 - Asset review rules require stored bytes and rights evidence before approval.
 - Sandbox authenticated UAT remains pending because OIDC provider credentials are not configured.
 - Production remains read-only and unchanged.
+
+
+## HO-PROD-01 live Preview test correction
+
+- Product Intelligence E2E verifies the Hushfree M baseline on the overview tab, then explicitly opens the `Materiały i warianty` tab before asserting the `UNVERIFIED` material status.
+- This follows the real user flow and avoids asserting hidden tab content while retaining the source-governance assertion.

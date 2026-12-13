@@ -121,6 +121,8 @@ test("Product Intelligence catalogue page renders the Hushfree M baseline", asyn
   if (process.env.EXPECT_DATABASE_READY === "true") {
     await expect(page.getByRole("heading", { name: "Hushfree M" })).toBeVisible();
     await expect(page.getByText("PUBLIC-SOURCE-2026-12-13")).toBeVisible();
+    await page.getByRole("button", { name: "Materiały i warianty" }).click();
+    await expect(page.getByRole("heading", { name: "Materiały i wykończenia" })).toBeVisible();
     await expect(page.getByText("UNVERIFIED").first()).toBeVisible();
   } else {
     await expect(page.getByText(/Baza katalogowa jest chwilowo niedostępna/)).toBeVisible();

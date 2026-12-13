@@ -131,3 +131,8 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Registered supplied images and pCon screenshots by metadata and SHA-256. No binaries were copied to the public repository or application storage.
 - Added standalone HO-PROD-01 HTML Preview, Playwright coverage and documentation updates.
 - Production schema, Production data, OIDC configuration and existing renderer remain unchanged.
+
+
+### HO-PROD-01 validation correction
+- Corrected the Product Intelligence Playwright scenario to navigate from the default product overview to the material/variant tab before checking UNVERIFIED finish statuses.
+- Updated test evidence documentation. No runtime, database or renderer behavior changed.
