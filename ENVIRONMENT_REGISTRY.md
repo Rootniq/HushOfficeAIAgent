@@ -42,7 +42,7 @@
 | Production branch | br-raspy-meadow-bhvz2l40 |
 | Sandbox branch | br-mute-wind-bhpolefe |
 
-GitHub Actions run #50 validated the stable Vercel Preview alias with 9/9 live E2E tests. Post-merge run #51 passed the Production smoke suite and the Vercel Production deployment for merge commit af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c is READY.
+Neon Sandbox: branch br-mute-wind-bhpolefe, PostgreSQL 18, 39 tables, 20 FORCE-RLS tables, migrations 0001/0002/0003. Neon Production: branch br-raspy-meadow-bhvz2l40, PostgreSQL 18, 38 tables, 20 FORCE-RLS tables, migrations 0001/0002. Read-only counts confirm all product catalogue, revision, component, dimension, material, finish, accessory, compatibility and asset tables are empty in both branches. GitHub Actions run #50 validated the HO-SEC-02 PR Preview with 9/9 live E2E tests; run #51 passed the HO-SEC-02 Production smoke suite.
 
 ## Runtime variables
 
@@ -95,6 +95,6 @@ AI provider, speech/voice, object storage, rendering queue, observability and em
 
 - Stable branch alias: `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`.
 - Standalone preview: `/ho-sec-02-preview.html`.
-- Final PR head: 557ff00f8edf4c844eef8fcefd3b0c650036408a2cc98fc9b2bb0488e8ff03d3.
-- PR #9 merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
+- HO-SEC-02 final PR head: 557ff00f8edf4c844eef8fcefd3b0c650036408a2cc98fc9b2bb0488e8ff03d3.
+- PR #9 merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; documentation closure PR #10 merged as 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d.
 - GitHub Actions run #50: SUCCESS, live Preview E2E 9/9; run #51: SUCCESS, post-merge Production smoke tests PASS.

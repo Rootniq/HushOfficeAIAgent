@@ -112,3 +112,10 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - GitHub Actions run #51 PASS after merge, including read-only Production E2E smoke tests.
 - Vercel Production deployment for the merge commit is READY in FRA1. No runtime errors were reported in the last 24 hours.
 - OIDC provider credentials remain absent; login remains disabled. Production migration 0003 was not applied.
+
+### HO-SEC-02 documentation closure
+
+- PR #10 merged as 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d.
+- Reconciled ROADMAP.md, TODO.md, KNOWN_ISSUES.md and authentication/deployment guides; corrected post-merge state and standalone HO-SEC-02 Preview.
+- PR validation run #52 PASS, including standalone Preview checks, unit tests, Next.js build, local Playwright and live Sandbox Preview E2E.
+- Post-merge run #53 PASS, including read-only Production smoke tests; Production deployment READY in FRA1.

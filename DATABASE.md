@@ -2,34 +2,41 @@
 
 ## Current state
 
-Dedicated Neon project: hushoffice-ai-visual-studio. Database: hushoffice. PostgreSQL 18.7. Two branches: Production and Sandbox. Both branches have the same schema and migration history.
+Dedicated Neon project: hushoffice-ai-visual-studio. Database: hushoffice. PostgreSQL 18. Two isolated branches exist.
 
-- Tables: 38.
-- RLS enabled and FORCE RLS: 20 tables.
-- Migrations applied: 0001_initial_domain_schema, 0002_auth_sessions_invitations.
-- Baseline RBAC roles: 6.
-- Tenant/customer/session/lead/product rows: none seeded.
+| Environment | Branch | Tables | FORCE-RLS tables | Applied migrations |
+|---|---|---:|---:|---|
+| Sandbox | br-mute-wind-bhpolefe | 39 | 20 | 0001, 0002, 0003 |
+| Production | br-raspy-meadow-bhvz2l40 | 38 | 20 | 0001, 0002 |
+
+Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC login activation require separate release approval. Both environments have zero seeded product catalogue rows. Read-only counts confirmed zero rows in products, product_revisions, product_variants, product_components, product_dimensions, materials, finishes, accessories, compatibility_rules, geometry_assets, asset_versions, asset_provenance, material_textures and scene_presets.
 
 ## Migration files
 
 - database/migrations/0001_initial_domain_schema.sql: initial domain model.
 - database/migrations/0002_auth_sessions_invitations.sql: auth_sessions and tenant_invitations.
+- database/migrations/0003_oidc_runtime_security_functions.sql: Sandbox-only auth_rate_limits table and restricted SECURITY DEFINER identity/session/rate-limit functions.
 - database/grants/sandbox.sql and production.sql: branch-specific baseline grants.
 - database/grants/sandbox-auth.sql and production-auth.sql: auth/invitation grants.
 - database/seeds/0001_default_roles.sql: platform_admin, tenant_admin, consultant, sales_consultant, quality_reviewer, viewer.
 - database/tests/schema-invariants.sql: read-only schema assertions.
 
-## Domain groups
+Migration checksums recorded in schema_migrations:
+- 0001_initial_domain_schema: 7acc187d1e54dfd08f150ee0738693546394650ae7ff60f2bb986cf966f1594e.
+- 0002_auth_sessions_invitations: 197e52afd3de6f25a9eed464c2e3155460d40b9467af180bca71d39e43f8e118.
+- Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.
 
-Identity and tenant: tenants, app_users, tenant_memberships, membership_roles, roles, auth_sessions, tenant_invitations.
+## Actual domain tables
+
+Identity and tenant: tenants, app_users, tenant_memberships, membership_roles, roles, auth_sessions, tenant_invitations. Sandbox additionally has auth_rate_limits.
 
 Product catalogue: products, product_revisions, product_variants, product_components, product_dimensions, materials, finishes, accessories, compatibility_rules.
 
-Assets: geometry_assets, asset_versions, asset_provenance, material_textures, scene_presets, asset_rights_evidence.
+Assets: geometry_assets, asset_versions, asset_provenance, material_textures, scene_presets. Rights evidence is represented through asset_versions and asset_provenance fields; there is no separate asset_rights_evidence table in the current schema.
 
 Customer and workflow: sessions, conversation_messages, requirements, consent_records, leads, consultant_notes.
 
-Configuration and AI: configuration_sessions, configuration_options, component_placements, design_proposals, protected_zones.
+Configuration and AI: configurations, component_placements, design_proposals.
 
 Rendering and governance: render_jobs, render_artifacts, qa_reports, approval_events, integration_configs, environment_configs, audit_logs, schema_migrations.
 
@@ -37,7 +44,7 @@ Rendering and governance: render_jobs, render_artifacts, qa_reports, approval_ev
 
 Tenant-owned tables use tenant_id and FORCE RLS. User self-scope uses current_app_user_id(). Tenant scope uses current_tenant_id(). Composite foreign keys prevent cross-tenant parent-child references. Invitation RLS requires an active tenant_admin or platform_admin membership. Auth sessions are self-scoped.
 
-RLS context uses transaction-local app.user_id and app.tenant_id. The merged HO-SEC-02 runtime verifies OIDC identity and active membership before setting either value. The authenticated tenant sessions endpoint is read-only; customer CRUD and write workflows are not enabled.
+HO-SEC-02 implements the trusted transaction wrapper. It verifies the OIDC identity, active membership and role before setting transaction-local app.user_id and app.tenant_id. The authenticated tenant sessions endpoint is read-only. Customer CRUD and persistent kiosk workflows are not enabled.
 
 ## Runtime grants
 
@@ -50,23 +57,23 @@ RLS context uses transaction-local app.user_id and app.tenant_id. The merged HO-
 
 ## Migration operations
 
-Apply to Sandbox first with hushoffice_owner, run database/tests/schema-invariants.sql and tenant isolation tests, compare schema, then apply identical migration/grants to Production. Record version and repository blob fingerprint in schema_migrations. Never run DDL as runtime role.
+Apply schema changes to Sandbox first with hushoffice_owner, run database/tests/schema-invariants.sql and tenant isolation tests, compare schema, then apply the identical migration and grants to Production only after schema parity, UAT and explicit release approval. Record version and repository blob fingerprint in schema_migrations. Never run DDL as runtime role.
+
+Current parity exception: Sandbox is one migration ahead of Production by design (0003). Do not treat this as accidental drift or copy it to Production without approval.
 
 ## Runtime connection
 
-The Next.js readiness endpoint uses @neondatabase/serverless on the server for a read-only role/version check. It does not access tenant rows. Future tenant APIs must use a transactional driver/context wrapper rather than this simple readiness client.
-
+The Next.js readiness endpoint uses @neondatabase/serverless on the server for a read-only role/version check. Authenticated tenant APIs use the HO-SEC-02 transactional context wrapper; the tenant sessions proof endpoint is read-only. Product catalogue and customer write endpoints are not deployed.
 
 ## HO-SEC-02 migration 0003
 
-Migration `0003_oidc_runtime_security_functions.sql` adds the internal `auth_rate_limits` table and narrowly scoped functions for identity resolution, session creation/rotation/context/touch/revocation and rate-limit consumption. The table is not directly accessible to runtime roles. Functions are SECURITY DEFINER, owned by `hushoffice_owner`, use a fixed `search_path` and have PUBLIC execution revoked; the branch-local runtime role present in the current Neon branch receives explicit EXECUTE grants. The schema becomes 39 tables while the 20 existing FORCE-RLS tables remain unchanged. Migration 0003 was applied to Sandbox on 2026-12-13 with repository blob SHA-256 `eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471`. Production remains at 38 tables and migration 0003 has not been applied there. Apply to Production only after a separately approved release.
+Migration 0003 adds auth_rate_limits and restricted functions for identity resolution, session creation/rotation/context/touch/revocation and rate-limit consumption. The table is not directly accessible to runtime roles. Functions are SECURITY DEFINER, owned by hushoffice_owner, use a fixed search_path and have PUBLIC execution revoked; the branch-local runtime role receives explicit EXECUTE grants. The Sandbox schema has 39 tables while Production remains at 38. The 20 existing FORCE-RLS tables are unchanged.
 
+### HO-SEC-02 application record
 
-### HO-SEC-02 Sandbox application record
-
-- Branch: `br-mute-wind-bhpolefe` (Sandbox).
-- Migration: `0003_oidc_runtime_security_functions`.
-- Repository blob SHA-256: `eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471`.
+- Sandbox branch: br-mute-wind-bhpolefe.
+- Migration: 0003_oidc_runtime_security_functions.
+- Repository blob SHA-256: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.
 - Result: 39 tables, 20 FORCE-RLS tables, migration history 0001/0002/0003, runtime role grants PASS.
-- Synthetic identity/session/tenant isolation tests PASS; all temporary tenant, user, session and rate-limit fixtures removed.
+- Synthetic identity/session/tenant isolation tests PASS; all temporary fixtures removed.
 - Production branch remains unchanged at 38 tables and migrations 0001/0002.

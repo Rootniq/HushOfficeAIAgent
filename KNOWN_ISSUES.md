@@ -16,12 +16,12 @@
 
 ## Verified and closed
 
-- HO-SEC-02 PR #9 merged to main as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
+- HO-SEC-02 PR #9 merged to main as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; documentation closure PR #10 merged as 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d.
 - GitHub Actions run #50 passed full PR validation, including 9/9 live Sandbox Preview E2E tests.
-- GitHub Actions run #51 passed post-merge unit/build/local browser checks and read-only Production E2E smoke tests.
+- GitHub Actions run #51 passed post-merge unit/build/local browser checks and read-only Production E2E smoke tests; documentation PR run #52 and post-merge run #53 also passed.
 - Vercel Production deployment for the merge commit is READY in FRA1; no runtime errors were reported in the last 24 hours.
 - Neon Sandbox migration 0003, schema invariants and synthetic identity/session/tenant-isolation tests passed; temporary fixtures were removed.
-- Neon Production remains unchanged at 38 tables, migrations 0001/0002 and 20 FORCE-RLS tables.
+- Neon Production remains unchanged at 38 tables, migrations 0001/0002 and 20 FORCE-RLS tables. Sandbox has 39 tables, migrations 0001/0002/0003 and 20 FORCE-RLS tables. All product catalogue and asset tables are currently empty in both environments.
 - Separate Sandbox and Production branches and branch-specific least-privilege runtime roles are provisioned.
 - The standalone HO-SEC-02 Preview is retained at /ho-sec-02-preview.html.
 
