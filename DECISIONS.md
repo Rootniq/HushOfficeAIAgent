@@ -46,3 +46,17 @@ Status: Accepted, 2026-12-13. `Rootniq/HushOfficeAIAgent` is Public by explicit 
 ## ADR-SEC-02: Provider-agnostic OIDC runtime and trusted tenant context
 
 Status: Accepted for HO-SEC-02 implementation. Use Authorization Code + PKCE S256, strict token validation, opaque session tokens stored as hashes, narrow SECURITY DEFINER functions for pre-auth lookup, active tenant membership verification and transaction-local RLS context. Keep provider configuration absent until credentials are provisioned; no automatic identity/tenant provisioning.
+
+
+## ADR-0005: HO-PROD-01 catalogue governance and asset quarantine (2026-12-13)
+
+**Status:** Accepted for HO-PROD-01.
+
+- Reuse the existing global product domain tables; do not create a parallel catalogue schema.
+- Seed Hushfree M as a draft product with a pending source revision. Do not activate or certify it.
+- Treat source-listed finish codes as unverified until the manufacturer option matrix is confirmed.
+- Treat published product features separately from orderable accessories; do not infer accessory SKUs or compatibility.
+- Protect enclosure, door, glazing, acoustic, technical and mounting interfaces. Internal component codes are not manufacturer part numbers.
+- Add Sandbox-only catalogue import governance and asset intake. Direct runtime table access is denied; narrow SECURITY DEFINER functions require platform_admin.
+- Keep asset bytes out of the public Git repository. Metadata-only intake remains quarantined; approval requires private storage and rights evidence.
+- Do not change Production, activate OIDC or modify the existing renderer in this chapter.

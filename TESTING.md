@@ -108,3 +108,13 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 - Runtime error aggregation: no errors reported in the last 24 hours.
 - No Production database migration or OIDC login activation occurred.
 - Production schema invariants: PASS, 38 tables and migrations 0001/0002; no migration or runtime changes made.
+
+
+## HO-PROD-01 validation coverage
+
+- Unit tests validate required product identity, revision, dimensions, finish references, collection types and SHA-256 metadata.
+- Playwright covers the Product Intelligence page, Hushfree M baseline, safe catalogue API response and admin fail-closed behavior.
+- Database invariants now assert migration 0004, 42 Sandbox tables, 23 FORCE-RLS tables, no direct runtime access to governance tables, restricted function grants and the Hushfree M draft seed.
+- Asset review rules require stored bytes and rights evidence before approval.
+- Sandbox authenticated UAT remains pending because OIDC provider credentials are not configured.
+- Production remains read-only and unchanged.

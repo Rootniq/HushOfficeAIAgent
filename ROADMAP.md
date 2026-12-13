@@ -39,7 +39,7 @@ These are operational release gates, not unfinished implementation tasks in PR #
 
 ## Next implementation chapter
 
-### HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix
+### HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix (ACTIVE)
 
 Scope:
 - Establish the manufacturer product catalogue and product revision lifecycle.
@@ -80,3 +80,16 @@ Out of scope:
 ## Documentation baseline
 
 The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, DEPLOYMENT.md, API.md, DATABASE.md, SECURITY.md, TESTING.md, USER_GUIDE.md, ADMIN_GUIDE.md, CONTRIBUTING.md, LICENSE.md, TODO.md, DECISIONS.md and KNOWN_ISSUES.md. Supporting documents include AUTHENTICATION.md, ENVIRONMENT_REGISTRY.md, ASSET_REGISTER.md and CONFIGURATOR_WORKFLOW.md.
+
+## HO-PROD-01 implementation state (2026-12-13)
+
+- Branch: `ho-prod-01/manufacturer-catalogue`.
+- Sandbox migration 0004 adds catalogue import governance and quarantined asset intake. Production remains at migrations 0001/0002.
+- Hushfree M is seeded as a draft record with pending revision and published source dimensions.
+- Source-listed material and finish families are registered as unverified. No manufacturer compatibility combinations are inferred.
+- Canonical internal component groups protect enclosure, door, glazing, acoustic, technical and mounting interfaces.
+- Controlled import, batch review and asset review APIs are implemented behind platform_admin RBAC and CSRF.
+- OIDC is not configured. Authenticated import and approval UAT remains blocked until the provider and test identity are provisioned.
+- Asset bytes are not uploaded to object storage. Rights remain unknown; approval is blocked until storage and rights evidence exist.
+- Standalone Preview and runtime catalogue UI are included.
+- Production, renderer, OIDC configuration and production migration history remain unchanged.

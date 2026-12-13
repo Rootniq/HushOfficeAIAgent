@@ -64,3 +64,17 @@ No customer data workflows until OIDC, server session, trusted tenant transactio
 - Login and callback attempts use HMAC-derived IP buckets and an atomic database-backed rate limiter.
 - Login remains disabled until all OIDC variables and a strong session secret are provisioned. No auto-provisioning of identities or memberships is allowed; users must be pre-provisioned and active.
 - The current workspace queue still contains synthetic demo records. The read-only tenant API is a security proof route, not a full production customer workflow.
+
+
+## HO-PROD-01 catalogue and asset controls
+
+- Product catalogue tables retain SELECT-only runtime grants.
+- New Sandbox governance tables use FORCE RLS and no direct runtime table grants.
+- SECURITY DEFINER functions have fixed search_path, row_security=off, PUBLIC EXECUTE revoked and explicit EXECUTE grants only to the Sandbox application role.
+- Each write/list function verifies an active user with platform_admin membership.
+- Web write routes additionally require CSRF and same-origin validation.
+- Import payload is capped at 1 MiB and structurally validated before staging.
+- Asset bytes are not stored in Git or public application storage. Asset approval requires availability_status=stored, a storage key, rights evidence and permitted-use declarations.
+- Rights default to unknown. No source asset is approved by ingest or by a batch approval.
+- OIDC is not configured; administrative write routes remain inaccessible until the provider and test identity are provisioned.
+- Production schema and grants are unchanged.

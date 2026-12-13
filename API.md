@@ -56,3 +56,18 @@ These are page routes, not data APIs. The kiosk remains demo-only. The workspace
 | GET | `/api/v1/tenants/{tenantId}/sessions` | Implemented, read-only | Demonstrates transaction-local tenant context and RLS-protected session listing. |
 
 The login and callback endpoints remain disabled until `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_REDIRECT_URI` and a strong `AUTH_SESSION_SECRET` are configured. `OIDC_CLIENT_AUTH_METHOD` supports `client_secret_basic` and `client_secret_post`. The tenant sessions endpoint returns only non-sensitive session metadata and requires an authenticated active membership plus an allowed role.
+
+
+## HO-PROD-01 catalogue endpoints
+
+| Method | Path | State | Purpose |
+|---|---|---|---|
+| GET | `/api/v1/catalogue/products` | Implemented, read-only | List source-backed manufacturer product records |
+| GET | `/api/v1/catalogue/products/{modelCode}` | Implemented, read-only | Return product and its current revision details |
+| GET | `/api/v1/admin/catalogue/imports` | Implemented, admin-only | List import batches |
+| POST | `/api/v1/admin/catalogue/imports` | Implemented, admin-only | Validate and stage a JSON import batch |
+| POST | `/api/v1/admin/catalogue/imports/{batchId}/review` | Implemented, admin-only | Approve into the internal draft catalogue, reject or request changes |
+| GET | `/api/v1/admin/catalogue/assets` | Implemented, admin-only | List quarantined asset intake metadata |
+| POST | `/api/v1/admin/catalogue/assets/{assetId}/review` | Implemented, admin-only | Validate metadata, reject, or approve only after storage and rights evidence |
+
+Write endpoints require an authenticated active `platform_admin` membership, same-origin request and CSRF token. They call restricted Sandbox-only SECURITY DEFINER functions. OIDC remains disabled until provider configuration and Sandbox UAT are complete. Import approval creates or updates an internal draft product and pending revision; it does not certify manufacturer geometry or publish the product. Asset approval requires a stored object, evidence of rights and a non-empty permitted-use list. No binary upload adapter is provisioned in HO-PROD-01.

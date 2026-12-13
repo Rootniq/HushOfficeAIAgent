@@ -12,18 +12,21 @@
 
 ## HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix
 
-- [ ] Reconcile the supplied HushOffice archive against ASSET_REGISTER.md and confirm exact source files are available in the working environment.
+- [x] Inventory all currently mounted image and screenshot attachments; record exact byte sizes, detected MIME types and SHA-256 in Sandbox intake metadata.
+- [ ] Obtain and mount the original HUSH FREE M.dwg bytes; the current record is metadata-only.
 - [ ] Verify product revision, official dimensions, construction drawings and component hierarchy.
 - [ ] Obtain/verify manufacturer-authorized rights for processing, conversion, rendering and distribution of each asset.
 - [ ] Validate CAD/GLB units, origin, scale, coordinate system, geometry integrity and dimensional accuracy in isolated tooling.
 - [ ] Obtain authoritative component IDs, finish/color codes and variant definitions.
 - [ ] Obtain formal accessory/equipment compatibility, clearance and construction rules.
 - [ ] Define deterministic configuration validation outcomes and traceable rule versions.
-- [ ] Register approved geometry, materials and reference renders with provenance, SHA-256, accuracy class and permitted uses.
-- [ ] Build controlled import, quarantine, review and approval workflow.
+- [x] Register supplied reference-image and pCon screenshot metadata with SHA-256, accuracy class, rights unknown and quarantine state.
+- [ ] Register approved geometry/material binaries after private storage and rights evidence are available.
+- [x] Implement Sandbox-only controlled JSON import, batch review and asset metadata review behind platform_admin functions and CSRF.
+- [ ] Complete authenticated Sandbox UAT after OIDC test provider provisioning.
 - [ ] Add catalogue/configuration unit and integration tests.
-- [ ] Add standalone HTML Preview for catalogue, configuration matrix and approval workflow.
-- [ ] Update affected technical and user documentation.
+- [x] Add standalone HTML Preview for catalogue, configuration matrix and approval workflow.
+- [x] Update affected technical and user documentation for the HO-PROD-01 implementation state.
 
 ## Platform and operational backlog
 
@@ -43,3 +46,13 @@
 3. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
 
 Do not start HO-AI-01, HO-3D-01 or HO-RENDER-01 before HO-PROD-01 establishes verified product data, configuration rules and approved assets.
+
+## HO-PROD-01 remaining release gates
+
+- [ ] Provision a non-production OIDC provider and platform_admin test identity.
+- [ ] Complete authenticated Sandbox UAT for import staging, batch approval/rejection and asset review.
+- [ ] Provision private object storage and a server-side upload/scan adapter before accepting asset binaries.
+- [ ] Obtain documented rights and permitted-use evidence for each asset before approval.
+- [ ] Obtain manufacturer-approved Hushfree M option matrix and accessory compatibility rules.
+- [ ] Obtain and validate original DWG/GLB/FBX bytes, units, coordinate system and dimensions in isolated tooling.
+- [ ] Keep Production at migrations 0001/0002 until separate release approval.

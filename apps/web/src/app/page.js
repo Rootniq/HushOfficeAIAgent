@@ -43,7 +43,7 @@ export default function Home() {
           <div className="art-caption"><span className="art-dot" /> PRODUCT MODEL / CONCEPT PREVIEW</div>
         </div>
       </section>
-      <nav className="ho-launchers" aria-label="Workspace previews"><a href="/kiosk"><span>01</span><strong>Uruchom kiosk klienta</strong><small>Customer qualification demo</small></a><a href="/workspace"><span>02</span><strong>Otwórz workspace konsultanta</strong><small>Session queue demo</small></a></nav>
+      <nav className="ho-launchers" aria-label="Workspace previews"><a href="/kiosk"><span>01</span><strong>Uruchom kiosk klienta</strong><small>Customer qualification demo</small></a><a href="/workspace"><span>02</span><strong>Otwórz workspace konsultanta</strong><small>Session queue demo</small></a><a href="/catalogue"><span>03</span><strong>Otwórz Product Intelligence</strong><small>Manufacturer catalogue and governance</small></a></nav>
       <section className="section-heading">
         <div><p className="eyebrow">Platform architecture</p><h2>Product modules</h2></div>
         <p className="muted section-note">Moduły są rozdzielone domenowo. Funkcje produkcyjne będą aktywowane po walidacji danych, bezpieczeństwa i integracji.</p>

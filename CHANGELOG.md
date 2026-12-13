@@ -119,3 +119,15 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Reconciled ROADMAP.md, TODO.md, KNOWN_ISSUES.md and authentication/deployment guides; corrected post-merge state and standalone HO-SEC-02 Preview.
 - PR validation run #52 PASS, including standalone Preview checks, unit tests, Next.js build, local Playwright and live Sandbox Preview E2E.
 - Post-merge run #53 PASS, including read-only Production smoke tests; Production deployment READY in FRA1.
+
+
+## 2026-12-13 / HO-PROD-01
+
+- Added Hushfree M Product Intelligence page and read-only catalogue APIs.
+- Added Sandbox migration 0004 for controlled import batches, audit events and quarantined asset intake.
+- Added platform_admin-only SECURITY DEFINER functions for catalogue import, review and asset intake review.
+- Seeded Hushfree M as a draft record with pending revision, published dimensions, source-listed finish families and internal protected-component groups.
+- Added an explicit REVIEW_REQUIRED compatibility policy. No unverified option combinations are approved.
+- Registered supplied images and pCon screenshots by metadata and SHA-256. No binaries were copied to the public repository or application storage.
+- Added standalone HO-PROD-01 HTML Preview, Playwright coverage and documentation updates.
+- Production schema, Production data, OIDC configuration and existing renderer remain unchanged.

@@ -83,3 +83,10 @@ Never put these values in GitHub, `.env.example`, HTML Preview, client bundles o
 ## HO-SEC-02 validated Preview
 
 The stable Vercel branch alias for the merged HO-SEC-02 branch is https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app. The standalone identity runtime preview is available at /ho-sec-02-preview.html. GitHub Actions run #50 validated the final PR Preview with 9/9 live Playwright E2E tests. PR #9 was merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; post-merge run #51 passed the read-only Production smoke tests and the matching Vercel Production deployment is READY. The branch alias is retained as a historical feature Preview.
+
+
+## HO-PROD-01 Sandbox release
+
+Migration 0004 is applied to Neon Sandbox only. The Sandbox schema has 42 public tables and 23 FORCE-RLS tables. Production remains at migrations 0001/0002, 38 tables and 20 FORCE-RLS tables. Do not apply 0004 to Production as part of this chapter.
+
+Vercel Preview uses the existing Sandbox environment scope. The `/catalogue` route and `/ho-prod-01-preview.html` are deployed through the existing Git-connected project. No new Vercel project or Production environment change is required. OIDC remains disabled until a test provider and credentials are provisioned.

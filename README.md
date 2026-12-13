@@ -104,3 +104,15 @@ Repository governance and release controls are documented in GOVERNANCE.md. Bran
 - Neon Sandbox migration 0003 and tenant-isolation checks: PASS; temporary fixtures removed.
 - Stable Preview alias: `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`.
 - PR #9 implementation merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; PR #10 documentation closure merged as 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d. Vercel Production deployment for current main is READY in FRA1. Production database remains unchanged at migrations 0001/0002; OIDC login is disabled until provider configuration, Sandbox UAT and security review are complete.
+
+
+## HO-PROD-01: Product Intelligence
+
+The first source-backed product record is **Hushfree M**. The Sandbox catalogue contains a draft product, a pending revision, published source dimensions, source-listed finish families, internal protected-component groups, a review-required compatibility policy and quarantined asset metadata. No catalogue record is promoted as a manufacturer-certified configuration.
+
+- Runtime catalogue page: `/catalogue`
+- Read API: `GET /api/v1/catalogue/products` and `GET /api/v1/catalogue/products/{modelCode}`
+- Standalone preview: `/ho-prod-01-preview.html`
+- Product source: https://hushoffice.com/pl/produkty/hushfree-m/
+
+Import and review endpoints are protected by OIDC, platform_admin RBAC, same-origin and CSRF controls. OIDC is not configured, so write operations remain fail-closed. Production database and renderer are unchanged.
