@@ -24,7 +24,7 @@ Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC
 Migration checksums recorded in schema_migrations:
 - 0001_initial_domain_schema: 7acc187d1e54dfd08f150ee0738693546394650ae7ff60f2bb986cf966f1594e.
 - 0002_auth_sessions_invitations: 197e52afd3de6f25a9eed464c2e3155460d40b9467af180bca71d39e43f8e118.
-- Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.\n- HO-PROD-01 0004 checksum is not recorded. Do not insert a migration-history row until the repository fingerprint convention and full schema equivalence are verified.
+- Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.\n- HO-PROD-01 0004_catalogue_governance: 19ce244dcf24579e06e361ea17b67aae451c82539be7cac372d44b8154372153. GitHub Contents blob SHA verified against existing 0001/0002/0003 ledger entries.
 
 ## Actual domain tables
 
@@ -78,7 +78,7 @@ Migration 0003 adds auth_rate_limits and restricted functions for identity resol
 - Synthetic identity/session/tenant isolation tests PASS; all temporary fixtures removed.
 - Production branch remains unchanged at 38 tables and migrations 0001/0002.
 
-## HO-PROD-01 migration 0004 (Sandbox schema present, ledger reconciliation pending)
+## HO-PROD-01 migration 0004 (Sandbox only, schema and ledger reconciled)
 
 Migration file: `database/migrations/0004_catalogue_governance.sql`.
 
@@ -91,4 +91,4 @@ Production remains at 38 tables and migrations 0001/0002. Do not apply migration
 
 ### HO-PROD-01 audit correction
 
-The live Sandbox branch contains all three catalogue governance tables, five restricted catalogue functions, 42 public tables and 23 FORCE-RLS tables. The live `schema_migrations` registry contains only 0001, 0002 and 0003. The 0004 schema objects and seed records are present, but the migration history row and repository checksum have not been reconciled. Treat 0004 as operationally present but not migration-ledger-closed. Production remains at 38 tables and migrations 0001/0002.
+The live Sandbox branch contains all three catalogue governance tables, five restricted catalogue functions, 42 public tables and 23 FORCE-RLS tables. The 0004 schema objects, seed records and migration-history row are now reconciled. The recorded checksum matches the GitHub Contents blob SHA and the established 0001/0002/0003 convention. Production remains at 38 tables and migrations 0001/0002.

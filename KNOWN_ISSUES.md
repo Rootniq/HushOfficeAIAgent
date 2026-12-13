@@ -59,7 +59,7 @@ Branch protection/rulesets are not confirmed as server-enforced. CODEOWNERS, PR 
 
 ## HO-PROD-01 migration and validation reconciliation
 
-- Sandbox contains the HO-PROD-01 catalogue tables, functions and seed records, but `schema_migrations` has no `0004_catalogue_governance` entry. The repository migration file had a malformed PL/pgSQL dollar-quote delimiter, corrected in the active PR.
-- The previous shared schema-invariants query referenced Sandbox-only tables and could not run against Production. The checks are split into a shared baseline query and a Sandbox-only HO-PROD-01 query.
-- CI previously did not execute SQL invariants. A static delimiter guard is being added; database assertions remain explicit read-only branch checks.
-- Do not close HO-PROD-01 or merge PR #13 until migration-ledger reconciliation, branch governance review and final validation are complete.
+- Resolved 2026-12-13: corrected the PL/pgSQL dollar-quote delimiter and reconciled the Sandbox `0004_catalogue_governance` ledger row using the verified GitHub blob SHA.
+- Resolved 2026-12-13: split shared baseline invariants from Sandbox-only catalogue assertions. Both scripts now pass on their intended branches.
+- CI validates SQL dollar-quote balance. Database invariants remain explicit read-only branch checks, not part of GitHub Actions.
+- Remaining release gates: GitHub `main` branch protection, Neon Production branch protection capability, formal human review of PR #13.

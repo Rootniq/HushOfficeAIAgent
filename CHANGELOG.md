@@ -150,3 +150,11 @@ All notable project changes are recorded here. Dates use ISO 8601.
 
 - Updated the standalone Product Intelligence Preview with current CI evidence, Sandbox migration-ledger status, Production boundary and merge governance gates.
 - Preview remains self-contained and does not connect to runtime services or write data.
+
+
+### HO-PROD-01 migration-ledger reconciliation (2026-12-13)
+
+- Verified the repository blob SHA convention against existing 0001, 0002 and 0003 migration records.
+- Recorded the 0004 migration fingerprint in Neon Sandbox only after confirming the live schema, seed counts, RLS and function grants.
+- Shared baseline invariants now pass on Sandbox and Production. All Sandbox-only catalogue assertions pass.
+- Production remains unchanged.

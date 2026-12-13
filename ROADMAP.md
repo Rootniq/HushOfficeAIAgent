@@ -98,7 +98,7 @@ The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md,
 ## HO-PROD-01 audit status (2026-12-13)
 
 - PR #13 remains open and draft. Application build, unit tests, local browser E2E and live Sandbox Preview E2E are passing.
-- Sandbox catalogue objects and seed data are present. The 0004 migration-history entry is missing, so migration closure is not complete.
-- Migration source delimiter and database invariant test boundaries are being corrected in the same HO-PROD-01 PR.
-- GitHub rulesets list is empty. Branch-protection read is unavailable to the connected integration, so server-enforced protection remains unverified.
-- HO-AI-01 must not start until HO-PROD-01 is reconciled, reviewed and explicitly closed.
+- Sandbox catalogue objects, seed data and 0004 migration-history entry are reconciled. Shared invariants pass on both branches and Sandbox-only assertions pass.
+- Migration source delimiter, branch-aware database test boundaries and standalone Preview status have been corrected in the same HO-PROD-01 PR.
+- GitHub `main` remains unprotected with no active rulesets. Neon Production branch protection is unavailable on the current plan. Formal human review remains pending.
+- HO-AI-01 must not start until PR #13 is reviewed, branch governance is addressed and HO-PROD-01 is explicitly closed.

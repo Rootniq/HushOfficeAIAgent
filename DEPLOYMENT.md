@@ -94,4 +94,4 @@ Vercel Preview uses the existing Sandbox environment scope. The `/catalogue` rou
 
 ## HO-PROD-01 migration-ledger release gate
 
-The current Sandbox database contains the HO-PROD-01 catalogue schema and seed data, but its `schema_migrations` registry does not yet contain the 0004 row. Do not mark HO-PROD-01 migration closure complete or promote any database change until the migration source, repository fingerprint and live schema are reconciled. Production remains unchanged at migrations 0001/0002.
+The HO-PROD-01 Sandbox migration is now reconciled: the live schema, seed state and `schema_migrations` entry match the corrected repository migration fingerprint. The migration-ledger gate is closed for Sandbox. Production remains unchanged at migrations 0001/0002; no Production promotion is authorized by this PR.
