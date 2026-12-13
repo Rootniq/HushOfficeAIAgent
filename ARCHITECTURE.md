@@ -83,3 +83,16 @@ Hushfree M is seeded as a draft product with a pending source revision. Source-l
 Asset intake stores metadata and SHA-256 only. No binary is copied to the public repository or application storage. Rights default to unknown. Asset approval requires stored bytes, documented rights evidence and permitted uses. The original DWG is recorded as metadata-only because its bytes were not present in the current attachment runtime.
 
 The existing renderer is unchanged. The product page uses a schematic CSS illustration and explicitly labels it as not-CAD.
+
+
+## HO-AI-01: Intent, proposal, validation and approval
+
+The AI Design Agent is an application-layer capability and remains independent from Nexora and YourSauna. The request flow is: authenticated tenant context -> CSRF and role validation -> rate limit -> current product/revision snapshot -> OpenAI Responses API strict JSON Schema output -> local schema validation -> deterministic Rules Engine -> tenant-scoped persistence -> human review queue -> approval event.
+
+The provider receives only a bounded product context: manufacturer/model identifiers, revision state, dimensions, variants, components, materials, finishes, accessories and active compatibility rules. The raw prompt is not persisted; only a SHA-256 prompt hash and the structured proposal are stored. The provider request sets `store=false`, which is not a substitute for provider retention and data-processing review.
+
+Rules Engine outcomes are PASS, REVIEW_REQUIRED and REJECTED. It requires an active product and approved revision for PASS; evaluates active, versioned predicates; requires product-revision mapping for material/finish options; requires an approved product-scoped accessory; and rejects operations against protected geometry or manufacturer dimensions. Unsupported predicates fail closed to REVIEW_REQUIRED.
+
+Human decisions are stored in the existing approval_events table. Approval is accepted only when the persisted proposal and its validation both have status PASS. Tenant context is set through the existing transaction-scoped auth-store helpers and existing RLS policies. No database migration or renderer integration is introduced.
+
+The deterministic Sandbox simulation is read-only and disabled outside Sandbox. The 3D scene, renderer, CAD ingestion and geometry writes remain separate roadmap capabilities.

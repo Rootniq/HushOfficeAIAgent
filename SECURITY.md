@@ -78,3 +78,16 @@ No customer data workflows until OIDC, server session, trusted tenant transactio
 - Rights default to unknown. No source asset is approved by ingest or by a batch approval.
 - OIDC is not configured; administrative write routes remain inaccessible until the provider and test identity are provisioned.
 - Production schema and grants are unchanged.
+
+
+## HO-AI-01 security controls
+
+- The model receives untrusted user intent and a bounded product context. It has no tools and no direct database or renderer access.
+- Strict JSON Schema and local validation reject unknown fields and unsupported operations.
+- Rules Engine is deterministic and fails closed for missing evidence, unsupported predicates, unmapped options and unapproved revisions.
+- Protected geometry and manufacturer dimensions cannot be changed by proposal operations.
+- Live generation requires authenticated tenant context, allowed role, CSRF validation, bounded payload and per-user rate limiting.
+- Proposal reads and writes use existing tenant-scoped transaction context and RLS. Human approval is recorded in approval_events and is permitted only for a persisted PASS proposal.
+- Raw prompts are not stored; prompt hashes are stored. Provider request sets `store=false`. This does not guarantee zero retention; provider terms, data processing and retention must be reviewed before enabling live use.
+- API keys belong only in Vercel Sensitive Environment Variables. No secrets are included in code or static Preview.
+- The Sandbox simulation is deterministic, read-only and disabled in Production.

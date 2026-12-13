@@ -154,6 +154,49 @@ test("catalogue API returns the expected safe environment state", async ({ reque
   }
 });
 
+test("AI Design Agent exposes provider state and environment-safe proposal simulation", async ({ page }) => {
+  const response = await page.goto("/design-agent");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: "Od intencji do kontrolowanej propozycji." })).toBeVisible();
+  await expect(page.getByText(/PROVIDER NOT CONFIGURED|OPENAI CONFIGURED/)).toBeVisible();
+  const environment = process.env.EXPECTED_ENVIRONMENT || "sandbox";
+  if (environment === "production") {
+    await expect(page.getByText("Brak dostępnej rewizji produktu w tym środowisku.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Uruchom symulację Rules Engine" })).toHaveCount(0);
+  } else if (environment === "sandbox" && process.env.EXPECT_DATABASE_READY === "true") {
+    await expect(page.getByRole("button", { name: "Uruchom symulację Rules Engine" })).toBeEnabled();
+    await page.getByRole("button", { name: "Uruchom symulację Rules Engine" }).click();
+    await expect(page.getByText("REVIEW_REQUIRED").first()).toBeVisible();
+    await expect(page.getByText("DETERMINISTIC DEMO")).toBeVisible();
+    await expect(page.getByText("PROTECTED_GEOMETRY_IMMUTABLE")).toHaveCount(0);
+  }
+});
+test("AI proposal queue, write and approval APIs fail closed without an authenticated tenant", async ({ request }) => {
+  const queue = await request.get("/api/v1/design/proposals");
+  expect(queue.status()).toBe(401);
+  const proposal = await request.post("/api/v1/design/proposals", { data: { prompt: "Prepare a draft", locale: "en" } });
+  expect(proposal.status()).toBe(401);
+  expect(await proposal.json()).toMatchObject({ status: "unauthenticated_or_tenant_required" });
+  const decision = await request.post("/api/v1/design/proposals/00000000-0000-0000-0000-000000000001/decision", { data: { decision: "approved" } });
+  expect(decision.status()).toBe(401);
+  expect(await decision.json()).toMatchObject({ status: "unauthenticated_or_tenant_required" });
+});
+test("design simulation is read-only and restricted to Sandbox", async ({ request }) => {
+  const response = await request.post("/api/v1/design/proposals/simulate", { data: { prompt: "Niebieska tapicerka i monitor", locale: "pl" } });
+  const environment = process.env.EXPECTED_ENVIRONMENT || "sandbox";
+  if (environment === "production") {
+    expect(response.status()).toBe(404);
+    expect(await response.json()).toMatchObject({ status: "demo_disabled" });
+  } else if (process.env.EXPECT_DATABASE_READY === "true") {
+    expect(response.status()).toBe(200);
+    const payload = await response.json();
+    expect(payload).toMatchObject({ mode: "demo", provider: "deterministic-demo", persistence: "none", renderer: "disabled" });
+    expect(payload.validation.status).toBe("REVIEW_REQUIRED");
+    expect(payload.validation.evidence.some((item) => item.code === "PRODUCT_REVISION_NOT_APPROVED")).toBeTruthy();
+  } else {
+    expect([404, 503]).toContain(response.status());
+  }
+});
 test("catalogue administration remains unavailable without an authenticated platform administrator", async ({ request }) => {
   const response = await request.get("/api/v1/admin/catalogue/imports");
   expect(response.status()).toBe(403);

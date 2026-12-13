@@ -98,3 +98,14 @@ AI provider, speech/voice, object storage, rendering queue, observability and em
 - HO-SEC-02 final PR head: 557ff00f8edf4c844eef8fcefd3b0c650036408a2cc98fc9b2bb0488e8ff03d3.
 - PR #9 merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; documentation closure PR #10 merged as 0acae818c23c820a345ef8362822e7a704b260851ab9d6bee418818b3ef99f4d.
 - GitHub Actions run #50: SUCCESS, live Preview E2E 9/9; run #51: SUCCESS, post-merge Production smoke tests PASS.
+
+
+## HO-AI-01 variables
+
+| Variable | Required for live AI | Scope | Handling |
+|---|---:|---|---|
+| AI_PROVIDER | Yes | Vercel Preview/Production, only when activated | Set to `openai`; do not expose client-side |
+| AI_MODEL | Yes | Vercel Preview/Production, only when activated | Approved model identifier |
+| OPENAI_API_KEY | Yes | Vercel Sensitive Environment Variables | Secret; never commit or prefix with NEXT_PUBLIC_ |
+
+The provider remains disabled unless all three variables are present. OIDC, tenant membership and role authorization remain separately required. No AI provider variables are currently configured.

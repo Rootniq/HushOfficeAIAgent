@@ -167,3 +167,14 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added a standalone HTML Preview showing the distinct Sandbox and Production states.
 - Reconciled roadmap, TODO, database, testing, README, known issues and architecture decision records.
 - No database migrations, Production writes, OIDC activation or renderer changes.
+
+
+## HO-AI-01
+
+- Added PL/EN/DE/FR structured design proposal contract and schema validation.
+- Added OpenAI Responses API adapter using strict JSON Schema output, bounded product context and provider storage disabled.
+- Added deterministic Rules Engine with PASS / REVIEW_REQUIRED / REJECTED outcomes, versioned rule evidence, product-specific option mapping and protected-geometry rejection.
+- Added tenant-scoped proposal persistence, review queue, approval decision API and audit-event display using existing tables.
+- Added Sandbox-only read-only simulation and standalone HTML Preview.
+- Added fail-closed provider/OIDC configuration, role checks, CSRF, payload limits and per-user rate limiting.
+- No Neon migration, Production data mutation, renderer change or geometry write.

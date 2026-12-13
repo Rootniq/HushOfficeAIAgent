@@ -95,3 +95,18 @@ Vercel Preview uses the existing Sandbox environment scope. The `/catalogue` rou
 ## HO-PROD-01 migration-ledger release gate
 
 The HO-PROD-01 Sandbox migration is now reconciled: the live schema, seed state and `schema_migrations` entry match the corrected repository migration fingerprint. The migration-ledger gate is closed for Sandbox. Production remains unchanged at migrations 0001/0002; no Production promotion is authorized by this PR.
+
+
+## HO-AI-01 environment configuration
+
+Optional live provider variables for the Next.js runtime:
+
+- `AI_PROVIDER=openai`
+- `AI_MODEL=<approved model identifier>`
+- `OPENAI_API_KEY=<secret>`
+
+Store the API key only as a Vercel Sensitive Environment Variable. Never expose it through `NEXT_PUBLIC_*`, repository files or Preview HTML. The provider is considered configured only when all three values are present. OIDC variables and tenant provisioning remain separately required for authenticated proposal generation and approval. Do not configure or activate these credentials as part of this code increment.
+
+Sandbox simulation requires `APP_ENV=sandbox` and an available Sandbox catalogue revision. The simulation endpoint returns 404 outside Sandbox and never persists a proposal. Production remains fail-closed when no product revision exists.
+
+No database migration or Production database change is required for HO-AI-01. The implementation uses existing configurations, design_proposals and approval_events tables.

@@ -71,3 +71,13 @@ The login and callback endpoints remain disabled until `OIDC_ISSUER_URL`, `OIDC_
 | POST | `/api/v1/admin/catalogue/assets/{assetId}/review` | Implemented, admin-only | Validate metadata, reject, or approve only after storage and rights evidence |
 
 Write endpoints require an authenticated active `platform_admin` membership, same-origin request and CSRF token. They call restricted Sandbox-only SECURITY DEFINER functions. OIDC remains disabled until provider configuration and Sandbox UAT are complete. Import approval creates or updates an internal draft product and pending revision; it does not certify manufacturer geometry or publish the product. Asset approval requires a stored object, evidence of rights and a non-empty permitted-use list. No binary upload adapter is provisioned in HO-PROD-01.
+
+
+## HO-AI-01 design proposal APIs
+
+- `POST /api/v1/design/proposals`: authenticated tenant proposal generation. Requires CSRF, tenant context and one of tenant_admin, platform_admin, consultant or sales_consultant. Requires configured OpenAI provider and product revision. Rate limit: 15 requests per user per hour. Returns a structured proposal and Rules Engine validation.
+- `GET /api/v1/design/proposals`: authenticated review queue, limited to tenant_admin, platform_admin, consultant or quality_reviewer. Returns up to 50 tenant-scoped proposals and latest approval decision metadata.
+- `POST /api/v1/design/proposals/{proposalId}/decision`: CSRF-protected human decision. Requires tenant_admin, platform_admin, consultant or quality_reviewer. Decisions: approved, rejected, changes_requested. Approval returns conflict unless stored validation and proposal status are both PASS/validated.
+- `POST /api/v1/design/proposals/simulate`: deterministic, read-only Sandbox-only demonstration. Returns 404 outside Sandbox and never persists data.
+
+The provider uses the OpenAI Responses API with strict JSON Schema structured output. Errors are normalized; provider secrets, raw SQL errors and raw prompts are not returned. Live generation and approval require OIDC and tenant provisioning. See the official Responses API documentation for provider request semantics.

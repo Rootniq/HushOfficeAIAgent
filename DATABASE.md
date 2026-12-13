@@ -100,3 +100,12 @@ The live Sandbox branch contains all three catalogue governance tables, five res
 Sandbox is the only environment with the Hushfree M draft catalogue seed. Production intentionally has no product rows. A successful Production readiness check therefore does not imply a non-empty catalogue. The read API returns HTTP 200 with `products: []` when Production is connected and empty. The UI must present an explicit empty state and must not substitute sample product data.
 
 HO-TEST-02 is application/test/documentation-only. No SQL migration or Production database write is included.
+
+
+## HO-AI-01 persistence
+
+No migration is added. Proposal persistence reuses existing `configurations`, `design_proposals` and `approval_events` tables. All writes and reads run through the existing tenant transaction context and RLS policies.
+
+The raw user prompt is not stored. A SHA-256 prompt hash, provider/model metadata, structured proposal, validation status, rule versions, evidence and assumptions are stored. Approval decisions and reviewer reasons are appended to approval_events. The review queue reads the latest decision through a tenant-scoped lateral query.
+
+Global material and finish rows are not sufficient proof of compatibility. A product-revision mapping or active versioned `option_allowed` rule is required before PASS. Accessories must be approved and scoped to the exact product revision. No Sandbox or Production data is seeded or modified by this code increment.

@@ -4,15 +4,15 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**HO-PROD-01 is merged to main. HO-TEST-02 corrects environment-aware catalogue behavior and Production smoke coverage.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. OIDC login remains disabled until provider credentials, Sandbox UAT and security review are complete. AI orchestration, a production configurator and rendering workers are not yet active.
+**HO-PROD-01 and HO-TEST-02 are merged and validated. HO-AI-01 implementation is included in this increment.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. The AI Design Agent now has a structured proposal adapter, deterministic Rules Engine, tenant-scoped persistence and human approval queue. OpenAI and OIDC credentials remain deferred configuration. The interactive 3D configurator and rendering workers remain outside HO-AI-01.
 
 ## Product modules
 
-- Sales & Product Studio: kiosk, requirements capture, deterministic Rules Engine, product recommendations and consultant handoff.
+- Sales & Product Studio: kiosk, requirements capture and consultant handoff.
 - Enterprise 3D Copilot: product selection, material/finish/accessory configuration, scene composition and visualization.
-- AI Design Agent: typed proposals only; no direct write access to approved product truth or protected geometry.
+- AI Design Agent: PL/EN/DE/FR intent capture, schema-constrained proposals, OpenAI Responses adapter, deterministic validation and human review queue. No direct writes to catalogue truth or protected geometry.
 - Product Intelligence: versioned product catalogue, variants, compatibility rules, assets and provenance.
-- Quality & Approval: PASS / REVIEW / FAIL, QA evidence and human approval.
+- Quality & Approval: PASS / REVIEW_REQUIRED / REJECTED, rule-version evidence and tenant-scoped human approval.
 - Rendering Workers: isolated asynchronous rendering, not provisioned yet.
 
 ## Technology
@@ -61,7 +61,7 @@ The readiness endpoint returns no database host, name, username, password, conne
 
 ## Security state
 
-- 38 PostgreSQL tables and 20 FORCE-RLS tables in the Production baseline. Sandbox now has 39 tables after HO-SEC-02 migration 0003; Production remains at 38 tables until a separately approved release. The 20 existing FORCE-RLS tables remain unchanged.
+- 38 PostgreSQL tables and 20 FORCE-RLS tables in the Production baseline. Sandbox has 42 tables and 23 FORCE-RLS tables after migrations 0001-0004; Production remains at 38 tables and 20 FORCE-RLS tables with migrations 0001/0002.
 - Separate runtime roles and least-privilege grants.
 - OIDC Authorization Code + PKCE runtime, secure session lifecycle, tenant membership lookup and server-side tenant context are merged to main. PR validation passed, post-merge Production smoke tests passed, and the Production deployment is READY. No provider credentials are configured, so staff login remains disabled.
 - A read-only tenant-scoped sessions endpoint is available behind authenticated membership and RBAC checks. Customer CRUD and write workflows remain disabled.
@@ -73,9 +73,9 @@ See ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, DEPLOYMENT.md, API.md, DATABASE.m
 
 ## Validation status
 
-HO-TEST-01 is complete: static/documentation checks PASS, 3 unit tests PASS, Next.js build PASS, 6 local Chromium E2E tests PASS, 6 live Vercel Sandbox Preview E2E tests PASS and read-only database invariants PASS on both Neon branches.
+HO-TEST-01 is complete. HO-TEST-02 is merged and post-merge validated by GitHub Actions run #73, including Production smoke E2E. HO-AI-01 unit, API and browser tests are included in this increment; live provider UAT remains deferred until OIDC and OpenAI credentials are provisioned.
 
-Repository governance and release controls are documented in GOVERNANCE.md. Branch protection/rulesets are unavailable on the current GitHub Free private-repository plan; compensating controls are enforced through CODEOWNERS, PR metadata validation and live environment E2E checks.
+Repository governance and release controls are documented in GOVERNANCE.md. Server-enforced main branch protection is not configured. Owner-authorized PR merges, CODEOWNERS, PR metadata validation, CI and live environment E2E are compensating controls, not equivalent to branch protection.
 
 ## HO-BASE-02: Staff Workspace & Kiosk
 
@@ -124,3 +124,23 @@ Import and review endpoints are protected by OIDC, platform_admin RBAC, same-ori
 - Production: 38 public tables, 20 FORCE-RLS tables, migrations 0001-0002 and no Hushfree M record.
 - A connected empty Production catalogue is a valid state. `/catalogue` shows an explicit empty state rather than invented fallback product facts.
 - Standalone preview: `/ho-test-02-preview.html`.
+
+
+## HO-AI-01: AI Design Agent and governed approval
+
+- Runtime UI: `/design-agent`.
+- API: `POST /api/v1/design/proposals`, `GET /api/v1/design/proposals`, `POST /api/v1/design/proposals/{proposalId}/decision`.
+- Sandbox-only deterministic simulation: `POST /api/v1/design/proposals/simulate`.
+- Proposal contract is strict JSON Schema, localized PL/EN/DE/FR and rejects unknown fields.
+- Rules Engine evaluates product/revision status, active versioned compatibility rules, product-scoped option mapping and protected geometry.
+- Outcomes: PASS, REVIEW_REQUIRED or REJECTED. Human approval is permitted only for a persisted PASS proposal.
+- Tenant-scoped writes use existing configurations, design_proposals and approval_events tables. No migration is introduced.
+- The provider adapter uses OpenAI Responses API structured output with `store=false`; this does not replace provider-side retention and data-processing review.
+- Live provider and OIDC credentials are intentionally not configured in this increment. Missing configuration fails closed.
+- The 3D renderer, geometry mutation and manufacturer-certified recommendations are not part of HO-AI-01.
+- Standalone preview: `/ho-ai-01-preview.html` and `preview/ho-ai-01-preview.html`.
+
+
+## HO-TEST-02 closure
+
+PR #15 is merged. Post-merge GitHub Actions run #73 passed, including Production smoke E2E. Vercel Preview and Production are READY. Production catalogue API returns HTTP 200 with an empty products array and the UI displays an explicit empty state. Neon Production remains unchanged at 38 tables, 20 FORCE-RLS tables and migrations 0001/0002.

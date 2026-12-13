@@ -71,3 +71,12 @@ Status: Accepted for HO-SEC-02 implementation. Use Authorization Code + PKCE S25
 - The API returns a successful empty collection when the Production catalogue is connected and has no product rows.
 - UI must never substitute hardcoded product identity, dimensions, revision or source facts when the database has no product record.
 - AI may proceed with schema-constrained contracts and deterministic fail-closed behavior, but manufacturer-certified output remains gated on verified product data, compatibility and asset rights.
+
+
+## ADR-HO-AI-01: Schema-constrained proposal and deterministic approval boundary
+
+Status: Accepted for implementation.
+
+Decision: Use a provider adapter for OpenAI Responses API strict JSON Schema output, but keep the model outside the trusted decision boundary. Validate all outputs locally and evaluate them through a deterministic Rules Engine against the current product revision, active compatibility rules and product-scoped option evidence. Persist proposals and decisions through existing tenant-scoped tables and RLS. Only a persisted PASS proposal may be approved by an authorized human.
+
+Consequences: Provider and OIDC secrets can be configured later without changing the contract. Missing or unsupported evidence returns REVIEW_REQUIRED; protected geometry/dimension changes are rejected. No migration, renderer integration, manufacturer certification or direct AI write access is introduced.

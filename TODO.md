@@ -66,11 +66,23 @@ HO-AI-01 may start after HO-TEST-02 using typed contracts, deterministic fail-cl
 - [x] Add standalone Sandbox vs Production HTML Preview.
 - [x] Reconcile roadmap, database, test, changelog, decision and known-issue records.
 
-## HO-AI-01 authorized implementation direction
+## HO-AI-01 implementation status
 
-- [ ] Implement schema-constrained AI intent extraction and typed proposal contracts.
-- [ ] Implement deterministic RulesEngine over existing product domain tables and versioned rules.
-- [ ] Implement explicit PASS / REVIEW_REQUIRED / REJECTED results with evidence and rule-version traceability.
-- [ ] Implement human approval and audit event boundaries without AI direct writes to catalogue truth or protected geometry.
-- [ ] Keep provider adapters disabled until secrets are configured; include deterministic mock/test adapter.
-- [ ] Do not fabricate manufacturer compatibility, geometry, rights or accessory data.
+- [x] Implement schema-constrained PL/EN/DE/FR proposal contract and validation.
+- [x] Implement OpenAI Responses adapter with strict structured output and disabled provider storage.
+- [x] Implement deterministic Rules Engine with PASS / REVIEW_REQUIRED / REJECTED and versioned evidence.
+- [x] Require product-revision mappings for global materials/finishes and product-scoped approved accessories.
+- [x] Reject protected geometry and manufacturer-dimension modifications.
+- [x] Implement tenant-scoped proposal persistence, review queue and approval audit events using existing tables.
+- [x] Implement CSRF, role checks, rate limits and fail-closed behavior.
+- [x] Add Sandbox-only read-only simulation, E2E/unit tests and standalone HTML Preview.
+- [x] Update technical and user documentation.
+
+### Deferred activation tasks
+
+- [ ] Configure OpenAI provider/model and secret in Vercel Sensitive Environment Variables after security review.
+- [ ] Provision OIDC test provider, test tenant and reviewer identities.
+- [ ] Complete authenticated Sandbox UAT for proposal generation, review and approval.
+- [ ] Obtain authoritative manufacturer option matrix, revision approval and accessory compatibility evidence.
+- [ ] Obtain CAD geometry, asset rights and private storage evidence before any geometry/rendering chapter.
+- [ ] Keep renderer and protected-geometry operations disabled until HO-3D-01 / HO-RENDER-01.
