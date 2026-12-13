@@ -24,7 +24,8 @@ Migration 0003 is intentionally Sandbox-only. Production migration 0003 and OIDC
 Migration checksums recorded in schema_migrations:
 - 0001_initial_domain_schema: 7acc187d1e54dfd08f150ee0738693546394650ae7ff60f2bb986cf966f1594e.
 - 0002_auth_sessions_invitations: 197e52afd3de6f25a9eed464c2e3155460d40b9467af180bca71d39e43f8e118.
-- Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.\n- HO-PROD-01 0004_catalogue_governance: 19ce244dcf24579e06e361ea17b67aae451c82539be7cac372d44b8154372153. GitHub Contents blob SHA verified against existing 0001/0002/0003 ledger entries.
+- Sandbox-only 0003_oidc_runtime_security_functions: eac0ceb5af35cc242299e9bbd935a050e74e087058a196f58c5e945fc0ebc471.
+- HO-PROD-01 0004_catalogue_governance: 19ce244dcf24579e06e361ea17b67aae451c82539be7cac372d44b8154372153. GitHub Contents blob SHA verified against existing 0001/0002/0003 ledger entries.
 
 ## Actual domain tables
 
