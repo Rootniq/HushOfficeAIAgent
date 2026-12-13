@@ -29,13 +29,13 @@ HushOffice AI Visual Studio is an independent product. It has no runtime, reposi
 
 ## Persistence
 
-Production remains at 38 tables after migrations 0001/0002. Sandbox receives migration 0003 in HO-SEC-02 and moves to 39 tables; the 20 existing FORCE-RLS tables remain unchanged. The schema covers identity, tenants, RBAC, products, revisions, assets/provenance, sessions, leads, consent, configurations, AI proposals, render jobs, QA, approvals, integrations and audit.
+Neon Sandbox has migration 0003 and 39 tables; Neon Production remains at migrations 0001/0002 and 38 tables pending separate release approval. Both environments retain 20 FORCE-RLS tables.
 
 Runtime roles are branch-specific. Catalogue is SELECT-only, tenant operational tables are read/write, audit is append-only, and migration/integration/environment tables are denied. Default privileges for future tables/sequences are revoked.
 
 ## Tenant security
 
-Tenant rows use transaction-local app.tenant_id. User self-scope uses app.user_id. Composite foreign keys prevent cross-tenant parent-child references. The trusted API must authenticate identity and verify active membership before setting either value. This transaction wrapper is not yet implemented; no tenant-facing routes may be enabled before HO-SEC runtime integration.
+HO-SEC-02 implements the trusted transaction wrapper. It authenticates the OIDC identity, verifies active membership and role, then sets transaction-local context. Provider credentials and Sandbox UAT remain release gates; the current tenant sessions endpoint is read-only.
 
 ## Product truth and AI
 
@@ -49,7 +49,7 @@ CAD and 3D files are untrusted input. Quarantine, isolated parsing, provenance, 
 
 ## Current implementation boundary
 
-The dashboard, health endpoints, database schema, RLS, grants and security contracts exist. The HO-SEC-02 branch implements OIDC callback, secure staff sessions and trusted tenant transaction context; provider configuration and release validation remain pending. The kiosk is demo-only; product catalogue import, live 3D configurator, AI provider and rendering worker remain unimplemented.
+The dashboard, health endpoints, database schema, RLS, grants and security controls exist. HO-SEC-02 is merged to main and deployed. Provider configuration, Sandbox UAT and operational security review remain pending. The kiosk is demo-only; product catalogue import, live 3D configurator, AI provider and rendering worker remain unimplemented.
 
 ## HO-BASE-02 presentation implementation
 
@@ -57,7 +57,7 @@ The dashboard, health endpoints, database schema, RLS, grants and security contr
 - `/workspace`: consultant inbox, session filtering, synthetic session details and ephemeral notes.
 - Both routes use a shared presentation component and isolated demo fixtures. They do not call APIs or access Neon.
 - No role selector is treated as authorization. Both pages explicitly disclose the demo boundary.
-- Production staff access remains blocked until OIDC, secure session lifecycle, trusted tenant context and RBAC runtime are delivered in HO-SEC-02.
+- Production staff login remains disabled until the OIDC provider is configured and Sandbox UAT plus operational security review are complete. The runtime implementation is already merged.
 - The standalone UI preview is served from `/ho-base-02-preview.html` and contains no external runtime dependencies.
 
 

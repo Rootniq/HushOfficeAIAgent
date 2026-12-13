@@ -37,7 +37,7 @@ Rendering and governance: render_jobs, render_artifacts, qa_reports, approval_ev
 
 Tenant-owned tables use tenant_id and FORCE RLS. User self-scope uses current_app_user_id(). Tenant scope uses current_tenant_id(). Composite foreign keys prevent cross-tenant parent-child references. Invitation RLS requires an active tenant_admin or platform_admin membership. Auth sessions are self-scoped.
 
-RLS context uses transaction-local app.user_id and app.tenant_id. The application must verify OIDC identity and active membership before setting either value. This trusted transaction wrapper is not yet implemented; no tenant-facing data endpoints are enabled.
+RLS context uses transaction-local app.user_id and app.tenant_id. The merged HO-SEC-02 runtime verifies OIDC identity and active membership before setting either value. The authenticated tenant sessions endpoint is read-only; customer CRUD and write workflows are not enabled.
 
 ## Runtime grants
 

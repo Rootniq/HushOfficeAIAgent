@@ -32,7 +32,7 @@ Kiosk entry does not require account creation and must not collect personal data
 
 ## Staff access
 
-Production staff login is disabled until OIDC provider registration and runtime session integration are complete. The prototype Consultant/Admin selector is demonstrational and does not authorize production operations.
+Production staff login is disabled because no OIDC provider credentials are configured and Sandbox UAT/security review remain open. The runtime session integration is implemented and deployed. The prototype Consultant/Admin selector is demonstrational and does not authorize production operations.
 
 ## HO-BASE-02 demonstrators
 

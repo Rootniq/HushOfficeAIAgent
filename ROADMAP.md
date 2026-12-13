@@ -1,109 +1,82 @@
 # Roadmap
 
-## Completed
+## Product direction
+
+HushOffice AI Visual Studio is an independent product. Nexora and YourSauna are not runtime dependencies. Reuse is limited to separately approved patterns and components.
+
+## Completed implementation chapters
 
 - HO-GOV-001: project governance and architecture delivery standard.
 - HO-ARCH-01: independent architecture baseline, Hushfree M product profile, configurator workflow and asset register.
-- HO-ENV-01: dedicated Neon project, Production/Sandbox branches, branch-specific roles, Vercel project and environment variable scopes.
-- HO-DB-01: 38-table PostgreSQL schema, migrations 0001/0002, 20 FORCE-RLS tables, tenant composite FKs, environment grants and RBAC seeds.
-- HO-SEC-01: auth session/invitation persistence, tenant-admin invitation RLS and provider-agnostic OIDC/security contract.
-- HO-BASE-01: Next.js 16.4 runtime, React 19.3, Node 22, health endpoints, security headers, Vercel Preview and Production deployments.
+- HO-ENV-01: dedicated Neon project, Production/Sandbox branches, branch-specific roles, Vercel project and environment scopes.
+- HO-DB-01: PostgreSQL domain schema, migrations 0001/0002, 20 FORCE-RLS tables, tenant composite FKs, environment grants and RBAC seeds.
+- HO-SEC-01: authentication/session and invitation schema, tenant-admin invitation RLS and provider-agnostic OIDC security contract.
+- HO-BASE-01: Next.js 16.4 runtime, React 19.3, Node 22, health endpoints, security headers and Vercel environments.
+- HO-TEST-01: unit/build/browser validation, live Sandbox Preview checks and database invariants.
+- HO-REPO-01: PR #7 merged; CI run #40 passed after merge, including read-only Production smoke tests.
+- HO-BASE-02: customer kiosk and consultant workspace demo shells, responsive UI, standalone preview and documentation.
+- HO-SEC-02: OIDC runtime, secure sessions, trusted tenant context, runtime RBAC and auth security controls implemented and merged by PR #9 as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
 
+## HO-SEC-02 release record
 
+- PR #9: MERGED.
+- Feature-branch validation: GitHub Actions run #50 SUCCESS, 9/9 unit tests, Next.js build PASS, 9/9 local Playwright E2E and 9/9 live Sandbox Preview E2E.
+- Post-merge validation: GitHub Actions run #51 SUCCESS, unit tests, Next.js build, local browser E2E and read-only Production smoke tests PASS.
+- Vercel Production deployment for merge commit: READY in FRA1.
+- Neon Sandbox: migration 0003 applied, 39 tables, 20 FORCE-RLS tables; synthetic identity/session/tenant isolation tests PASS and fixtures removed.
+- Neon Production: unchanged at 38 tables, migrations 0001/0002 and 20 FORCE-RLS tables.
+- OIDC provider credentials are not configured. Login remains disabled and fail-closed.
+- Sandbox UAT with a provisioned test identity provider and final operational security review remain release gates.
+- Production migration 0003 and login activation require a separate release approval.
 
-- HO-TEST-01: 3 unit tests, 6 local Playwright E2E tests, 6 live Sandbox Preview E2E tests and database invariants on both branches.
-- HO-REPO-01: PR #7 merged; CI run #39 PASS; main deployment READY; post-merge CI run #40 PASS including read-only Production smoke tests.
+## Active operational release gates
 
+1. HO-SEC-02-R: provision a test OIDC provider, complete Sandbox UAT and record operational security review.
+2. Keep Production login disabled until the provider, identity provisioning, environment secrets, migration approval and UAT gates are satisfied.
+3. Maintain Production schema at migrations 0001/0002 until separate approval for migration 0003.
 
+These are operational release gates, not unfinished implementation tasks in PR #9.
 
-- HO-BASE-02: customer kiosk and consultant workspace presentation shells, local demo workflows, responsive UI, standalone preview and documentation.
+## Next implementation chapter
 
-## Active
+### HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix
 
-- HO-SEC-02: OIDC runtime, secure session lifecycle, trusted tenant context, runtime RBAC and auth security controls. Provider credentials remain unconfigured.
+Scope:
+- Establish the manufacturer product catalogue and product revision lifecycle.
+- Populate the Hushfree M product profile from verified manufacturer sources.
+- Define configuration dimensions, component identifiers, finishes, accessories and options.
+- Implement deterministic compatibility rules and validation outcomes.
+- Register approved geometry, material and reference assets with provenance, hashes, units, coordinate system, accuracy class and usage rights.
+- Add controlled import, review and approval workflow for manufacturer data.
+- Provide a standalone HTML Preview of the catalogue and configuration workflow.
+- Update technical and user documentation.
 
-## Next
+Entry conditions:
+- Inspect supplied HushOffice files and the existing ASSET_REGISTER.md inventory.
+- Separate source-provided facts from assumptions and unverified values.
+- Confirm which supplied files are available in the working environment.
+- Quarantine source CAD and unapproved assets; do not commit originals to this public repository.
+- Do not claim manufacturer-accurate geometry until the geometry and rights are validated.
 
-- HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets.
-- HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets.
-- HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
-- HO-3D-01: protected geometry scene assembly, visualization and QA.
-- HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+Out of scope:
+- Rebuilding the existing renderer.
+- Activating OIDC or changing Production authentication.
+- Generative changes to protected product geometry.
+- Production database migration without a separately approved release.
 
-## Release rule
+## Subsequent sequence
 
-One chapter = one branch, one PR, one final Preview, one validation cycle. Sandbox first, then Production only after schema parity and UAT. No production customer data until authenticated tenant context and retention controls are active.# Roadmap
+1. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
+2. HO-3D-01: protected geometry scene assembly, visualization and QA.
+3. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
 
+## Repository and release controls
 
+- One chapter = one feature branch, one PR, one final Preview and one validation cycle.
+- Sandbox first. Production only after schema parity, UAT and explicit release approval.
+- Branch protection is not currently confirmed as server-enforced. CODEOWNERS, PR metadata validation, CI and manual merge governance are compensating controls, not equivalent to branch protection.
+- Preserve historical feature branches unless their deletion is explicitly approved.
 
-- HO-GOV-001: project governance and architecture delivery standard.
-- HO-ARCH-01: independent architecture baseline, Hushfree M product profile, configurator workflow and asset register.
-- HO-ENV-01: dedicated Neon project, Production/Sandbox branches, branch-specific roles, Vercel project and environment variable scopes.
-- HO-DB-01: 38-table PostgreSQL schema, migrations 0001/0002, 20 FORCE-RLS tables, tenant composite FKs, environment grants and RBAC seeds.
-- HO-SEC-01: auth session/invitation persistence, tenant-admin invitation RLS and provider-agnostic OIDC/security contract.
-- HO-BASE-01: Next.js 16.4 runtime, React 19.3, Node 22, health endpoints, security headers, Vercel Preview and Production deployments.
-- HO-TEST-01: 3 unit tests, 6 local Playwright E2E tests, 6 live Vercel Sandbox Preview E2E tests, read-only schema invariants on both branches and documentation reconciliation.
+## Documentation baseline
 
-## Next
-
-- HO-REPO-01: repository governance, branch rules, required checks and release protections. Current GitHub plan/API limitations must be recorded and mitigated with manual governance.
-- HO-BASE-02: implement authenticated staff workspace and kiosk shell, preserving distinct Sales & Product Studio and Enterprise 3D Copilot flows.
-- HO-SEC-02: OIDC provider registration, callback, secure session lifecycle, tenant context and RBAC runtime. Requires provider tenant and credentials.
-- HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets.
-- HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
-- HO-3D-01: protected geometry scene assembly, visualization and QA.
-- HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
-
-## Release rule
-
-One chapter = one branch, one PR, one final Preview, one validation cycle. Sandbox first, then Production only after schema parity and UAT. No production customer data until authenticated tenant context and retention controls are active.
-
-## HO-REPO-01: repository governance (active)
-
-- [x] Add CODEOWNERS, PR template and issue templates.
-- [x] Add PR metadata validator for HO- title, ho- branch, required sections and Preview URL.
-- [x] Generalize CI to test live Sandbox Preview on PRs and read-only Production after main deployment.
-- [x] Document current GitHub merge settings and plan/API limitations.
-- [ ] Enable server-enforced branch protection and required checks after GitHub Pro upgrade.
-- [ ] Retire the superseded ho-env-01/environment-baseline branch in GitHub UI.
-
-## HO-REPO-01 closure
-
-- [x] PR #7 merged by squash as `2d1cb4371155b04afd0bcb9792354781a0844b7a`.
-- [x] CI run #39 PASS on final PR commit.
-- [x] Main deployment READY on merge commit.
-- [x] Post-merge CI run #40 PASS, including read-only Production smoke tests.
-- [ ] Server-enforced branch protection remains unavailable on the current GitHub Free private-repository plan. This is a platform limitation, not an open code defect.
-
-## HO-BASE-02 closure
-
-- [x] Customer kiosk presentation shell and requirements capture.
-- [x] Summary review and explicit demo consent gate.
-- [x] Local-only handoff preview, no server transmission.
-- [x] Consultant workspace with synthetic session queue and filters.
-- [x] Session detail and ephemeral note interaction.
-- [x] Responsive styling and standalone HTML preview.
-- [x] Playwright coverage for both workflows.
-- [ ] Real staff/customer workflows remain gated on HO-SEC-02.
-
-## Next sequence
-
-1. HO-PROD-01: manufacturer catalogue, product revision, Hushfree M configuration matrix and approved 3D assets.
-2. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
-3. HO-3D-01: protected geometry scene assembly, visualization and QA.
-4. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
-
-## HO-SEC-02 implementation status
-
-- [x] Provider-agnostic OIDC Authorization Code + PKCE adapter with discovery and JWKS verification.
-- [x] State, nonce and PKCE verifier protected in a short-lived authenticated-encrypted cookie.
-- [x] Opaque session cookie, token hash persistence, idle/absolute expiry, logout revocation and tenant-switch rotation.
-- [x] Trusted identity and tenant resolution through restricted SECURITY DEFINER functions.
-- [x] Transaction-local tenant context and first read-only tenant-scoped API route.
-- [x] Same-origin/CSRF checks, nonce-based CSP and database-backed login/callback rate limiting.
-- [x] Standalone HTML Preview and documentation updates.
-- [x] Apply migration 0003 to Sandbox and validate function permissions/RLS.
-- [x] Complete unit tests (9/9), Next.js build, local Playwright E2E (9/9) and live Sandbox Preview E2E (9/9); GitHub Actions run #49 PASS.
-- [ ] Sandbox UAT and security review.
-- [ ] Configure production identity provider and credentials. Until then login remains disabled.
-- [ ] Production migration and promotion, only after Preview validation and separate release approval.
+The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, DEPLOYMENT.md, API.md, DATABASE.md, SECURITY.md, TESTING.md, USER_GUIDE.md, ADMIN_GUIDE.md, CONTRIBUTING.md, LICENSE.md, TODO.md, DECISIONS.md and KNOWN_ISSUES.md. Supporting documents include AUTHENTICATION.md, ENVIRONMENT_REGISTRY.md, ASSET_REGISTER.md and CONFIGURATOR_WORKFLOW.md.

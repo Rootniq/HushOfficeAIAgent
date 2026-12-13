@@ -21,7 +21,7 @@
 
 DATABASE_URL is sensitive and stored only in Vercel. Do not commit .env files, expose values with NEXT_PUBLIC_ or use Production credentials locally.
 
-OIDC variables are registered but not configured. Do not enable staff login until the provider is provisioned and runtime callback/session handling is implemented.
+OIDC runtime callback/session handling is implemented and merged. Variables remain intentionally unset. Do not enable staff login until a provider is provisioned, Sandbox UAT and operational security review pass, and a separate release approval is recorded.
 
 ## Local run
 
@@ -82,4 +82,4 @@ Never put these values in GitHub, `.env.example`, HTML Preview, client bundles o
 
 ## HO-SEC-02 validated Preview
 
-The stable Vercel branch alias for the HO-SEC-02 feature branch is `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`. The standalone identity runtime preview is available at `/ho-sec-02-preview.html`. GitHub Actions run #49 validated the current branch Preview with 9/9 live Playwright E2E tests. The alias follows the latest deployment for the branch; use the PR body as the authoritative release record.
+The stable Vercel branch alias for the merged HO-SEC-02 branch is https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app. The standalone identity runtime preview is available at /ho-sec-02-preview.html. GitHub Actions run #50 validated the final PR Preview with 9/9 live Playwright E2E tests. PR #9 was merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; post-merge run #51 passed the read-only Production smoke tests and the matching Vercel Production deployment is READY. The branch alias is retained as a historical feature Preview.
