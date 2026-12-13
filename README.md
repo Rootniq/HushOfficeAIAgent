@@ -4,12 +4,12 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**HO-PROD-01 and HO-TEST-02 are merged and validated. HO-AI-01 implementation is included in this increment.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. The AI Design Agent now has a structured proposal adapter, deterministic Rules Engine, tenant-scoped persistence and human approval queue. OpenAI and OIDC credentials remain deferred configuration. The interactive 3D configurator and rendering workers remain outside HO-AI-01.
+**HO-PROD-01 and HO-TEST-02 are merged and validated. HO-AI-01 is in PR #16 and undergoing CI/Preview validation.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. The AI Design Agent now has a structured proposal adapter, deterministic Rules Engine, tenant-scoped persistence and human approval queue. OpenAI and OIDC credentials remain deferred configuration. The interactive 3D configurator and rendering workers remain outside HO-AI-01.
 
 ## Product modules
 
 - Sales & Product Studio: kiosk, requirements capture and consultant handoff.
-- Enterprise 3D Copilot: product selection, material/finish/accessory configuration, scene composition and visualization.
+- Enterprise 3D Copilot: planned protected-geometry scene assembly, scene composition and visualization. The interactive 3D workflow is not active in HO-AI-01.
 - AI Design Agent: PL/EN/DE/FR intent capture, schema-constrained proposals, OpenAI Responses adapter, deterministic validation and human review queue. No direct writes to catalogue truth or protected geometry.
 - Product Intelligence: versioned product catalogue, variants, compatibility rules, assets and provenance.
 - Quality & Approval: PASS / REVIEW_REQUIRED / REJECTED, rule-version evidence and tenant-scoped human approval.
@@ -30,7 +30,7 @@ Independent enterprise product for customer qualification, product configuration
 - database/grants: environment-specific runtime permissions.
 - database/seeds: static RBAC role definitions.
 - database/tests: read-only schema invariant checks.
-- preview: self-contained HTML architecture, environment, database, security, runtime and test previews.
+- preview: self-contained HTML architecture, environment, database, security, runtime, test and module previews, including HO-AI-01.
 - scripts: repository/preview validation.
 - docs at repository root: architecture, API, database, security, deployment, testing and operating guides.
 

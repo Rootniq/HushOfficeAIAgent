@@ -16,6 +16,8 @@ HushOffice AI Visual Studio is an independent product. Nexora and YourSauna are 
 - HO-REPO-01: PR #7 merged; CI run #40 passed after merge, including read-only Production smoke tests.
 - HO-BASE-02: customer kiosk and consultant workspace demo shells, responsive UI, standalone preview and documentation.
 - HO-SEC-02: OIDC runtime, secure sessions, trusted tenant context, runtime RBAC and auth security controls implemented and merged by PR #9 as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
+- HO-PROD-01: PR #13 merged; Sandbox catalogue governance and Hushfree M draft seed, with Production unchanged.
+- HO-TEST-02: PR #15 merged; environment-aware empty Production catalogue and post-merge E2E closure.
 
 ## HO-SEC-02 release record
 

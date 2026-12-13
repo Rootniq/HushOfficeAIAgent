@@ -1,6 +1,6 @@
 # Hushfree M Configurator Workflow
 
-Status: target UX/system workflow, not implemented.
+Status: HO-AI-01 implements intent capture, structured proposal, deterministic validation and human approval. The full 3D scene, renderer and publication workflow remain planned.
 Primary user: customer/workplace designer with consultant review.
 
 1. Select Hushoffice → Hushfree → Hushfree M.

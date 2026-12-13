@@ -41,11 +41,11 @@
 
 ## Later chapters
 
-1. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
-2. HO-3D-01: protected geometry scene assembly, visualization and QA.
-3. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+1. HO-3D-01: protected geometry scene assembly, visualization and QA.
+2. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+3. HO-OPS-01: OIDC activation, authenticated Sandbox UAT, backup/restore and operational controls.
 
-HO-AI-01 may start after HO-TEST-02 using typed contracts, deterministic fail-closed rules and explicit REVIEW_REQUIRED outcomes. Do not enable manufacturer-certified recommendations, geometry assembly, asset approval or publication until authoritative product data, compatibility rules and rights evidence are verified.
+HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendations, geometry assembly, asset approval and publication remain gated on authoritative product data, compatibility rules and rights evidence.
 
 ## HO-PROD-01 remaining release gates
 
