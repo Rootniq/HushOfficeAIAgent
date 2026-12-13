@@ -25,6 +25,38 @@
   "rules": [],
   "assets": []
 }</textarea><button class="btn primary" id="stage">Zademonstruj walidację</button><p id="stageResult" class="notice" role="status">Brak operacji. To samodzielny demonstrator, nie zapisuje danych.</p></article></div></section>
+<section class="card" aria-labelledby="release-gates">
+<p class="eyebrow">Engineering audit · 2026-12-13</p>
+<h2 id="release-gates">HO-PROD-01 · Release gates</h2>
+<div class="grid">
+  <article class="card">
+    <p class="eyebrow">Technical validation</p>
+    <h3><span class="pill">PASS</span> CI and Preview</h3>
+    <p>GitHub Actions #64 passed. Unit tests, production build, SQL delimiter checks and standalone Preview checks passed.</p>
+    <p class="muted">Playwright: 12/12 local and 12/12 live Sandbox Preview.</p>
+  </article>
+  <article class="card">
+    <p class="eyebrow">Neon Sandbox</p>
+    <h3><span class="pill warn">BLOCKED</span> Migration ledger</h3>
+    <p>Catalogue tables and seed records exist. The schema_migrations registry still has no 0004_catalogue_governance row.</p>
+    <p class="muted">Do not mark migration closure complete until the repository fingerprint and live schema are reconciled.</p>
+  </article>
+  <article class="card">
+    <p class="eyebrow">Production boundary</p>
+    <h3><span class="pill">UNCHANGED</span> Production</h3>
+    <p>38 public tables, migrations 0001/0002, no Hushfree M catalogue records and no HO-PROD-01 schema objects.</p>
+    <p class="muted">No Production migration, deployment, OIDC activation or renderer change.</p>
+  </article>
+  <article class="card">
+    <p class="eyebrow">Governance</p>
+    <h3><span class="pill warn">NO-GO</span> Merge gate</h3>
+    <p>GitHub main branch protection is disabled and no rulesets are active. Neon Production branch protection is unavailable on the current plan.</p>
+    <p class="muted">PR #13 remains draft pending migration reconciliation and formal human review.</p>
+  </article>
+</div>
+<p class="notice">UX Pilot Design Review did not run because the connected account has insufficient credits. This HTML Preview and the Playwright suite provide technical UI verification, not a substitute for human design approval.</p>
+<p><a href="https://github.com/Rootniq/HushOfficeAIAgent/pull/13" target="_blank" rel="noopener">Open PR #13</a> · <a href="https://hushoffice-ai-visual-studio-h2r3zxfc4-rootniqs-projects.vercel.app" target="_blank" rel="noopener">Open current Vercel Preview</a></p>
+</section>
 <footer class="footer"><span>HushOffice AI · HO-PROD-01 · Standalone HTML Preview</span><span>Sandbox catalogue baseline · Production unchanged · Renderer unchanged</span></footer>
 </main><script>
 document.querySelectorAll(".tabs button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));button.classList.add("active");document.getElementById(button.dataset.tab).classList.add("active")}));
