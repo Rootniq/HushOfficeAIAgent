@@ -130,6 +130,15 @@ jobs:
           EXPECTED_ENVIRONMENT: sandbox
           NEXT_TELEMETRY_DISABLED: 1
 
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ho-sec-02-playwright-failures
+          path: apps/web/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Wait for Vercel Preview deployment
         id: preview
         if: github.event_name == 'pull_request'
