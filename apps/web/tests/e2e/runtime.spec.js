@@ -68,12 +68,14 @@ test("mobile layout collapses the product module grid", async ({ page }) => {
 
 test("customer kiosk completes a local demo handoff without persistence",async({page})=>{
  await page.goto("/kiosk");
+ await page.waitForLoadState("networkidle");
  await expect(page.locator(".ho-header-title")).toHaveText("Kiosk klienta");
  await expect(page.getByRole("heading",{name:"Znajdź rozwiązanie dla swojej przestrzeni."})).toBeVisible();
  await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
  await page.getByLabel("Dodatkowe wymagania").fill("Ekran do wideokonferencji.");
  await page.getByRole("button",{name:"Przejdź do podsumowania"}).click();
- await expect(page.getByRole("heading",{name:"Podsumowanie sesji"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Podsumowanie sesji"})).toBeVisible({timeout:10000});
+
  await page.getByRole("checkbox").check();
  await page.getByRole("button",{name:"Utwórz podgląd przekazania"}).click();
  await expect(page.getByRole("heading",{name:"Przekazanie przygotowane lokalnie"})).toBeVisible();

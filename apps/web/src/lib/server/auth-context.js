@@ -8,7 +8,9 @@ export async function resolveAuthContext(sessionToken, tenantId = null) {
   const rows = await getAuthSessionContexts(tokenHash, tenantId);
   if (!rows.length) return { authenticated: false, memberships: [] };
   await touchAuthSession(tokenHash);
-  const memberships = rows.map((row) => ({ tenantId: row.tenant_id, tenantName: row.tenant_name, membershipId: row.membership_id, roles: row.role_codes || [] }));
+  const memberships = rows.map((row) => ({ tenantId: row.tenant_id, tenantName: row.tenant_name, membershipId: row.membership_id, roles: row.role_codes || [] }))
+    .filter((membership) => membership.roles.length > 0);
+  if (!memberships.length) return { authenticated: false, memberships: [] };
   const selected = tenantId ? memberships[0] : memberships.length === 1 ? memberships[0] : null;
   return {
     authenticated: true, userId: rows[0].user_id, email: rows[0].email, displayName: rows[0].display_name,

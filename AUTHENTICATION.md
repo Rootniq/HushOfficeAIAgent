@@ -103,7 +103,7 @@ The runtime dashboard reports authentication as DISABLED until OIDC issuer, clie
 
 ## 12. HO-SEC-02 runtime implementation
 
-The feature branch implements the provider-agnostic OIDC Authorization Code + PKCE flow. Discovery metadata must match the configured issuer; authorization and token endpoints must use HTTPS. The ID token is verified against issuer JWKS with RS256 or ES256 and strict issuer, audience, authorized-party, subject, expiry, issued-at, nonce and optional verified-email checks. `AUTH_REQUIRE_MFA=true` requires an MFA indication in `amr` or `acr`.
+The feature branch implements the provider-agnostic OIDC Authorization Code + PKCE flow. Discovery metadata must match the configured issuer; authorization and token endpoints must use HTTPS. The ID token is verified against issuer JWKS with RS256 or ES256 and strict issuer, audience, authorized-party, subject, expiry, issued-at, nonce and optional MFA checks; email is not used as an identity key. `AUTH_REQUIRE_MFA=true` requires an MFA indication in `amr` or `acr`.
 
 The login state cookie is authenticated-encrypted and expires after ten minutes. The browser receives only an opaque 256-bit session token. The database stores its SHA-256 hash. Session policy is 30-minute idle timeout and 8-hour absolute lifetime. Logout revokes the hash. Tenant switching verifies membership, rotates the session and CSRF token, and does not extend the absolute expiry.
 

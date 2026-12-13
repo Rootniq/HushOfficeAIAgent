@@ -30,7 +30,7 @@ export async function GET(request) {
     const claims = await verifyIdToken(tokens.id_token, { config, metadata, nonce: state.nonce });
     const provider = "oidc:" + config.issuer;
     const identities = await resolveIdentity(provider, claims.sub);
-    if (!identities.length) return failure(403, "identity_not_provisioned");
+    if (!identities.length || identities.every((identity) => !(identity.role_codes || []).length)) return failure(403, "identity_not_provisioned");
     const user = identities[0];
     const rawSession = createRandomToken(32);
     const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString();

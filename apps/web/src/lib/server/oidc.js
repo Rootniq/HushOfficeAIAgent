@@ -16,14 +16,15 @@ export function getOidcConfig(env = process.env) {
   try {
     const issuer = normalizeIssuer(env.OIDC_ISSUER_URL);
     const redirect = new URL(env.OIDC_REDIRECT_URI);
-    if (redirect.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(redirect.hostname)) return null;
-    if (redirect.username || redirect.password || redirect.hash) return null;
+    if ((redirect.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(redirect.hostname)) ||
+        redirect.username || redirect.password || redirect.search || redirect.hash) return null;
     const clientAuthMethod = env.OIDC_CLIENT_AUTH_METHOD || "client_secret_basic";
     if (!["client_secret_basic", "client_secret_post"].includes(clientAuthMethod)) return null;
+    const scopes = (env.OIDC_SCOPES || "openid profile email").split(/\s+/).filter(Boolean);
+    if (!scopes.includes("openid")) return null;
     return {
       issuer, clientId: env.OIDC_CLIENT_ID, clientSecret: env.OIDC_CLIENT_SECRET,
-      clientAuthMethod, redirectUri: redirect.toString(),
-      scopes: (env.OIDC_SCOPES || "openid profile email").split(/\s+/).filter(Boolean),
+      clientAuthMethod, redirectUri: redirect.toString(), scopes,
       sessionSecret: env.AUTH_SESSION_SECRET, requireMfa: env.AUTH_REQUIRE_MFA === "true"
     };
   } catch { return null; }
@@ -66,11 +67,11 @@ export async function discoverOidc(config, fetchImpl = fetch) {
   const discoveryUrl = config.issuer.replace(/\/$/, "") + "/.well-known/openid-configuration";
   const metadata = await fetchJson(discoveryUrl, fetchImpl);
   if (metadata.issuer !== config.issuer) throw new Error("OIDC issuer mismatch");
+  if (!metadata.authorization_endpoint || !metadata.token_endpoint || !metadata.jwks_uri) throw new Error("OIDC discovery document is incomplete");
   for (const endpoint of [metadata.authorization_endpoint, metadata.token_endpoint, metadata.jwks_uri]) {
     const url = new URL(endpoint);
     if (url.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(url.hostname)) throw new Error("OIDC endpoints must use HTTPS");
   }
-  if (!metadata.authorization_endpoint || !metadata.token_endpoint || !metadata.jwks_uri) throw new Error("OIDC discovery document is incomplete");
   if (Array.isArray(metadata.response_types_supported) && !metadata.response_types_supported.includes("code")) throw new Error("OIDC provider does not support authorization code flow");
   if (Array.isArray(metadata.code_challenge_methods_supported) && !metadata.code_challenge_methods_supported.includes("S256")) throw new Error("OIDC provider does not support PKCE S256");
   if (Array.isArray(metadata.token_endpoint_auth_methods_supported) && !metadata.token_endpoint_auth_methods_supported.includes(config.clientAuthMethod)) {
@@ -111,7 +112,20 @@ export async function verifyIdToken(token, { config, metadata, nonce, fetchImpl 
   if (parts.length !== 3) throw new Error("Malformed ID token");
   const header = decodeJson(parts[0]);
   const claims = decodeJson(parts[1]);
-  if (!ALLOWED_ALGORITHMS.has(header.alg) || !header.kid) throw new Error("Unsupported ID token algorithm");
+  if (!ALLOWED_ALGORITHMS.has(header.alg) || !header.kid || (Array.isArray(header.crit) && header.crit.length)) {
+    throw new Error("Unsupported ID token algorithm or critical header");
+  }
+  const nowSeconds = Math.floor(now / 1000);
+  if (claims.iss !== config.issuer) throw new Error("ID token issuer mismatch");
+  const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  if (!audiences.includes(config.clientId)) throw new Error("ID token audience mismatch");
+  if (claims.azp && claims.azp !== config.clientId) throw new Error("ID token authorized party mismatch");
+  if (audiences.length > 1 && !claims.azp) throw new Error("ID token authorized party is required for multiple audiences");
+  if (!claims.sub || typeof claims.sub !== "string") throw new Error("ID token subject missing");
+  if (!Number.isFinite(claims.exp) || claims.exp < nowSeconds - CLOCK_SKEW_SECONDS) throw new Error("ID token expired");
+  if (!Number.isFinite(claims.iat) || claims.iat > nowSeconds + CLOCK_SKEW_SECONDS || claims.iat < nowSeconds - 86400) throw new Error("Invalid ID token issued-at claim");
+  if (claims.nbf && claims.nbf > nowSeconds + CLOCK_SKEW_SECONDS) throw new Error("ID token is not active");
+  if (claims.nonce !== nonce) throw new Error("ID token nonce mismatch");
   const jwks = await fetchJson(metadata.jwks_uri, fetchImpl);
   const jwk = (jwks.keys || []).find((key) => key.kid === header.kid && (!key.use || key.use === "sig") && (!key.alg || key.alg === header.alg));
   if (!jwk) throw new Error("Signing key not found");
@@ -122,17 +136,6 @@ export async function verifyIdToken(token, { config, metadata, nonce, fetchImpl 
     ? cryptoVerify("RSA-SHA256", signingInput, publicKey, signature)
     : cryptoVerify("sha256", signingInput, { key: publicKey, dsaEncoding: "ieee-p1363" }, signature);
   if (!validSignature) throw new Error("Invalid ID token signature");
-  const nowSeconds = Math.floor(now / 1000);
-  if (claims.iss !== config.issuer) throw new Error("ID token issuer mismatch");
-  const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
-  if (!audiences.includes(config.clientId)) throw new Error("ID token audience mismatch");
-  if (audiences.length > 1 && claims.azp !== config.clientId) throw new Error("ID token authorized party mismatch");
-  if (!claims.sub || typeof claims.sub !== "string") throw new Error("ID token subject missing");
-  if (!Number.isFinite(claims.exp) || claims.exp < nowSeconds - CLOCK_SKEW_SECONDS) throw new Error("ID token expired");
-  if (!Number.isFinite(claims.iat) || claims.iat > nowSeconds + CLOCK_SKEW_SECONDS || claims.iat < nowSeconds - 86400) throw new Error("Invalid ID token issued-at claim");
-  if (claims.nbf && claims.nbf > nowSeconds + CLOCK_SKEW_SECONDS) throw new Error("ID token is not active");
-  if (claims.nonce !== nonce) throw new Error("ID token nonce mismatch");
-  if (claims.email && claims.email_verified !== true && claims.email_verified !== "true") throw new Error("Provider email is not verified");
   if (config.requireMfa) {
     const methods = Array.isArray(claims.amr) ? claims.amr.map((item) => String(item).toLowerCase()) : [];
     if (!methods.includes("mfa") && !String(claims.acr || "").toLowerCase().includes("mfa")) throw new Error("Provider MFA claim is required");

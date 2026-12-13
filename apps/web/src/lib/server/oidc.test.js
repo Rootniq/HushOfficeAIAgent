@@ -25,7 +25,7 @@ test("seals and validates short-lived OIDC state", () => {
   assert.equal(safeEqual("same", "same"), true);
   assert.equal(safeEqual("same", "other"), false);
 });
-test("OIDC configuration fails closed without a strong session secret", () => {
+test("OIDC configuration fails closed without a strong session secret or openid scope", () => {
   assert.equal(getOidcConfig({ OIDC_ISSUER_URL: "https://id.example", OIDC_CLIENT_ID: "id", OIDC_CLIENT_SECRET: "secret", OIDC_REDIRECT_URI: "https://app.example/callback" }), null);
   const config = getOidcConfig({
     OIDC_ISSUER_URL: "https://id.example", OIDC_CLIENT_ID: "client", OIDC_CLIENT_SECRET: "secret",
@@ -36,6 +36,10 @@ test("OIDC configuration fails closed without a strong session secret", () => {
     OIDC_ISSUER_URL: "https://id.example", OIDC_CLIENT_ID: "client", OIDC_CLIENT_SECRET: "secret",
     OIDC_CLIENT_AUTH_METHOD: "client_secret_post", OIDC_REDIRECT_URI: "https://app.example/api/v1/auth/callback", AUTH_SESSION_SECRET: secret
   }));
+  assert.equal(getOidcConfig({
+    OIDC_ISSUER_URL: "https://id.example", OIDC_CLIENT_ID: "client", OIDC_CLIENT_SECRET: "secret",
+    OIDC_SCOPES: "profile email", OIDC_REDIRECT_URI: "https://app.example/api/v1/auth/callback", AUTH_SESSION_SECRET: secret
+  }), null);
   assert.equal(getOidcConfig({
     OIDC_ISSUER_URL: "https://id.example", OIDC_CLIENT_ID: "client", OIDC_CLIENT_SECRET: "secret",
     OIDC_CLIENT_AUTH_METHOD: "unknown", OIDC_REDIRECT_URI: "https://app.example/api/v1/auth/callback", AUTH_SESSION_SECRET: secret
@@ -68,30 +72,31 @@ test("mock provider discovery and token exchange support basic and post client a
   assert.equal(postRequest.headers.Authorization, undefined);
   assert.equal(new URLSearchParams(postRequest.body).get("client_secret"), "client-secret");
 });
-test("verifies RS256 issuer, audience, expiry and nonce", async () => {
+test("verifies RS256 token without requiring email_verified and rejects wrong authorized party", async () => {
   const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
   const jwk = publicKey.export({ format: "jwk" });
   jwk.kid = "test-key"; jwk.use = "sig"; jwk.alg = "RS256";
   const config = { issuer: "https://issuer.example", clientId: "client-1" };
   const now = Math.floor(Date.now() / 1000);
-  const token = tokenFor(privateKey, { alg: "RS256", kid: "test-key", typ: "JWT" }, {
-    iss: config.issuer, aud: config.clientId, sub: "subject-1", exp: now + 300, iat: now,
-    nonce: "nonce-1", email: "person@example.com", email_verified: true
-  });
+  const claims = { iss: config.issuer, aud: config.clientId, sub: "subject-1", exp: now + 300, iat: now, nonce: "nonce-1", email: "person@example.com" };
+  const token = tokenFor(privateKey, { alg: "RS256", kid: "test-key", typ: "JWT" }, claims);
   const fetchImpl = async () => new Response(JSON.stringify({ keys: [jwk] }), { status: 200 });
-  const claims = await verifyIdToken(token, { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "nonce-1", fetchImpl });
-  assert.equal(claims.sub, "subject-1");
+  const verified = await verifyIdToken(token, { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "nonce-1", fetchImpl });
+  assert.equal(verified.sub, "subject-1");
+  const wrongAzp = tokenFor(privateKey, { alg: "RS256", kid: "test-key" }, { ...claims, azp: "another-client" });
+  await assert.rejects(() => verifyIdToken(wrongAzp, { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "nonce-1", fetchImpl }), /authorized party mismatch/);
   await assert.rejects(() => verifyIdToken(token, { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "wrong", fetchImpl }), /nonce mismatch/);
 });
-test("rejects wrong audience and unsigned tokens", async () => {
+test("rejects wrong audience, missing authorized party for multiple audiences and unsigned tokens", async () => {
   const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
   const jwk = publicKey.export({ format: "jwk" }); jwk.kid = "test-key";
   const config = { issuer: "https://issuer.example", clientId: "client-1" };
   const now = Math.floor(Date.now() / 1000);
-  const token = tokenFor(privateKey, { alg: "RS256", kid: "test-key" }, {
-    iss: config.issuer, aud: "wrong-client", sub: "subject-1", exp: now + 300, iat: now, nonce: "nonce"
-  });
+  const base = { iss: config.issuer, sub: "subject-1", exp: now + 300, iat: now, nonce: "nonce" };
+  const wrongAudience = tokenFor(privateKey, { alg: "RS256", kid: "test-key" }, { ...base, aud: "wrong-client" });
+  const multiAudience = tokenFor(privateKey, { alg: "RS256", kid: "test-key" }, { ...base, aud: ["client-1", "other"] });
   const fetchImpl = async () => new Response(JSON.stringify({ keys: [jwk] }), { status: 200 });
-  await assert.rejects(() => verifyIdToken(token, { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "nonce", fetchImpl }), /audience mismatch/);
+  await assert.rejects(() => verifyIdToken(wrongAudience, { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "nonce", fetchImpl }), /audience mismatch/);
+  await assert.rejects(() => verifyIdToken(multiAudience, { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "nonce", fetchImpl }), /authorized party is required/);
   await assert.rejects(() => verifyIdToken("e30.eyJzdWIiOiJ4In0.c2ln", { config, metadata: { jwks_uri: "https://issuer.example/jwks" }, nonce: "nonce", fetchImpl }), /Unsupported ID token algorithm/);
 });
