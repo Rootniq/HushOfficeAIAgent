@@ -65,3 +65,9 @@ The repository is Public by owner decision. Never commit original manufacturer C
 - Sandbox UAT and security review must be recorded.
 - Provider credentials are intentionally absent; login remains disabled until configured.
 - No Production migration or login activation is included in this branch.
+
+
+## Resolved during HO-SEC-02
+
+- The interactive `/kiosk` route was statically rendered, so Next.js could not inject the per-request CSP nonce into its client scripts. The route now uses dynamic rendering. Strict CSP remains enabled without `unsafe-inline`; local and live E2E suites pass 9/9.
+- GitHub Actions originally consumed a stale Preview URL from the pull-request event payload. The PR now uses the stable Vercel branch alias, and run #49 passed live Preview E2E against the latest branch deployment.

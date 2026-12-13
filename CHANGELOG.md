@@ -101,3 +101,10 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added CSRF/same-origin checks, nonce-based CSP and database-backed login/callback rate limiting.
 - Added auth unit/E2E coverage and standalone HO-SEC-02 HTML Preview.
 - OIDC credentials remain unconfigured; login is disabled until environment configuration is complete.
+
+
+### HO-SEC-02 validation closure
+
+- GitHub Actions run #49 PASS: 9 unit tests, Next.js build, 9 local Playwright E2E tests and 9 live Sandbox Preview E2E tests.
+- Corrected CSP nonce behavior by making the interactive kiosk route dynamically rendered; strict CSP remains enabled without `unsafe-inline`.
+- Neon Sandbox migration 0003 and synthetic tenant/session isolation tests PASS. Production remains unchanged.

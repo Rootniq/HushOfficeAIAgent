@@ -78,3 +78,8 @@ Vercel environment variable names are reserved but intentionally unset until the
 - `AUTH_REQUIRE_MFA` (`true` only when the provider emits a verifiable MFA `amr`/`acr` claim)
 
 Never put these values in GitHub, `.env.example`, HTML Preview, client bundles or logs. Preview uses Sandbox only. Production OIDC remains disabled until provider configuration and release approval. Migration 0003 must be applied and verified on Sandbox before any Production migration.
+
+
+## HO-SEC-02 validated Preview
+
+The stable Vercel branch alias for the HO-SEC-02 feature branch is `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`. The standalone identity runtime preview is available at `/ho-sec-02-preview.html`. GitHub Actions run #49 validated the current branch Preview with 9/9 live Playwright E2E tests. The alias follows the latest deployment for the branch; use the PR body as the authoritative release record.

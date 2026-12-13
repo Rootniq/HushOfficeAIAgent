@@ -92,3 +92,15 @@ Repository governance and release controls are documented in GOVERNANCE.md. Bran
 - Active identity and tenant membership are resolved through narrowly scoped SECURITY DEFINER functions. Application queries use transaction-local `app.user_id` and `app.tenant_id`.
 - Login remains fail-closed until issuer, client credentials, callback URI and a 32-byte `AUTH_SESSION_SECRET` are configured in Vercel. No real user or tenant fixtures are seeded.
 - Standalone preview: `/ho-sec-02-preview.html`.
+
+
+## HO-SEC-02 validation record
+
+- GitHub Actions run #49: SUCCESS.
+- Node.js unit tests: 9/9 PASS.
+- Next.js production build: PASS.
+- Local Playwright Chromium E2E: 9/9 PASS.
+- Live Vercel Sandbox Preview E2E: 9/9 PASS.
+- Neon Sandbox migration 0003 and tenant-isolation checks: PASS; temporary fixtures removed.
+- Stable Preview alias: `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`.
+- Production remains unchanged; OIDC login is disabled until provider configuration is supplied.
