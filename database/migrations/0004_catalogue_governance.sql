@@ -241,7 +241,7 @@ $$;
 CREATE OR REPLACE FUNCTION public.catalogue_review_asset_intake(p_actor uuid, p_asset_id uuid, p_decision text, p_rights_status text DEFAULT NULL, p_evidence text DEFAULT NULL, p_permitted_uses jsonb DEFAULT '[]'::jsonb, p_note text DEFAULT NULL)
 RETURNS TABLE(asset_id uuid, review_status text, rights_status text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp SET row_security = off
-AS $
+AS $$
 DECLARE v_asset asset_intake_records%ROWTYPE;
 BEGIN
   IF NOT EXISTS (
@@ -271,7 +271,7 @@ BEGIN
   END IF;
   RETURN QUERY SELECT a.id,a.review_status,a.rights_status FROM asset_intake_records a WHERE a.id=p_asset_id;
 END;
-$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.catalogue_list_asset_intake(p_actor uuid)
 RETURNS TABLE(id uuid,original_filename text,asset_type text,mime_type text,byte_size bigint,sha256 char(64),width_px integer,height_px integer,accuracy_class text,rights_status text,availability_status text,review_status text,storage_key text,rights_evidence text,permitted_uses jsonb,review_note text,source_reference text,notes text,created_at timestamptz)

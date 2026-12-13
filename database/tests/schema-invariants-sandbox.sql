@@ -35,10 +35,6 @@ SELECT
    AND has_function_privilege('hushoffice_sandbox_app','catalogue_list_import_batches(uuid)','EXECUTE')
    AND has_function_privilege('hushoffice_sandbox_app','catalogue_list_asset_intake(uuid)','EXECUTE')
    AND has_function_privilege('hushoffice_sandbox_app','catalogue_review_asset_intake(uuid,uuid,text,text,text,jsonb,text)','EXECUTE') AS approved_function_grants_pass,
- NOT has_function_privilege('hushoffice_prod_app','catalogue_create_import_batch(uuid,text,jsonb)','EXECUTE')
-   AND NOT has_function_privilege('hushoffice_prod_app','catalogue_review_import_batch(uuid,uuid,text,text)','EXECUTE')
-   AND NOT has_function_privilege('hushoffice_prod_app','catalogue_list_import_batches(uuid)','EXECUTE')
-   AND NOT has_function_privilege('hushoffice_prod_app','catalogue_list_asset_intake(uuid)','EXECUTE')
-   AND NOT has_function_privilege('hushoffice_prod_app','catalogue_review_asset_intake(uuid,uuid,text,text,text,jsonb,text)','EXECUTE') AS production_role_isolated_pass,
+ NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='hushoffice_prod_app') AS production_role_absent_on_sandbox,
  NOT EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename IN('catalogue_import_batches','catalogue_import_events','asset_intake_records')) AS no_direct_policies_pass
 FROM stats;
