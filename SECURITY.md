@@ -19,7 +19,7 @@
 
 Staff identity boundary is provider-agnostic OIDC Authorization Code + PKCE S256. Microsoft Entra ID is a candidate based on the brief's Microsoft 365 context, not a configured provider. The MVP demo role selector is not production authentication.
 
-After provider registration, runtime must verify issuer, audience, signature, nonce, state, expiry and subject; map to app_users; verify active tenant membership and role; then set transaction-local app.user_id and app.tenant_id. All authorization is server-side, deny-by-default. platform_admin does not bypass tenant RLS.
+After provider registration, the implemented runtime verifies discovery issuer, token signature, audience, nonce, state, expiry and subject; maps the verified issuer/subject to app_users; verifies active tenant membership and role; then sets transaction-local app.user_id and app.tenant_id. All authorization is server-side, deny-by-default. platform_admin does not bypass tenant RLS.
 
 Browser sessions use an opaque random __Host-ho_session cookie, HttpOnly, Secure, SameSite=Lax and Path=/. Store only token hashes. Rotate and revoke sessions. Invitation tokens are one-time, expiry-bound and hashed at rest.
 
@@ -49,7 +49,7 @@ No customer data workflows until OIDC, server session, trusted tenant transactio
 - Session fixtures are synthetic and embedded in the presentation component.
 - Form data, consent toggle and consultant notes remain in client memory only. They are not sent to server routes or persisted.
 - The pages display a warning not to enter personal or confidential data.
-- The routes must not be used to process real customer information before HO-SEC-02 implements OIDC, secure sessions, trusted tenant context, RBAC, CSRF and audit controls.
+- The routes must not be used to process real customer information until an OIDC provider is configured, Sandbox UAT and operational security review pass, and a separately approved persistent customer-workflow increment is delivered.
 
 
 ## HO-SEC-02 runtime controls

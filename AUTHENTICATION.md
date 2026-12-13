@@ -1,6 +1,6 @@
 # Authentication, Authorization & Tenant Security
 
-**Chapter:** HO-SEC-02 · **Version:** 1.1 · **Status:** runtime implemented in feature branch; provider configuration and release validation pending.
+**Chapter:** HO-SEC-02 · **Version:** 1.2 · **Status:** runtime merged to main and deployed; provider configuration, Sandbox UAT and operational security review remain pending.
 
 ## 1. Scope and source alignment
 
@@ -90,20 +90,20 @@ OIDC issuer, client ID/secret, callback URI, scopes and session secret are reser
 - [x] Tenant-admin invitation policy tested in Sandbox
 - [x] Provider-agnostic OIDC contract
 - [ ] OIDC provider registered and credentials stored
-- [x] Runtime callback and secure cookie/session lifecycle implemented in HO-SEC-02 branch
-- [x] Authenticated tenant context integrated with DB transactions in HO-SEC-02 branch
-- [x] CSRF, same-origin checks, CSP nonce and database-backed rate limiting implemented in HO-SEC-02 branch
-- [ ] E2E tests for invalid tokens, role boundaries, tenant isolation, expiry and revocation
+- [x] Runtime callback and secure cookie/session lifecycle implemented and merged in HO-SEC-02
+- [x] Authenticated tenant context integrated with DB transactions and merged in HO-SEC-02
+- [x] CSRF, same-origin checks, CSP nonce and database-backed rate limiting implemented and merged in HO-SEC-02
+- [x] Unit/E2E validation for token verification, fail-closed behavior, session lifecycle and tenant isolation (PR run #50 and Sandbox SQL evidence)
 - [ ] Sandbox UAT and security review
 
 ## 11. HO-BASE-01 runtime state
 
-The runtime dashboard reports authentication as DISABLED until OIDC issuer, client ID, client secret and redirect URI are present. No login, callback or logout handler is exposed in this chapter. The demo role selector is not present in the production runtime. The secure callback, cookie/session lifecycle and transaction-local tenant context remain implementation gates.
+The runtime dashboard reports authentication as DISABLED until OIDC issuer, client ID, client secret and redirect URI are present. Login, callback and logout handlers are implemented, but they fail closed without provider configuration. The demo role selector is not production authorization. The secure callback, cookie/session lifecycle and transaction-local tenant context are no longer implementation gates.
 
 
 ## 12. HO-SEC-02 runtime implementation
 
-The feature branch implements the provider-agnostic OIDC Authorization Code + PKCE flow. Discovery metadata must match the configured issuer; authorization and token endpoints must use HTTPS. The ID token is verified against issuer JWKS with RS256 or ES256 and strict issuer, audience, authorized-party, subject, expiry, issued-at, nonce and optional MFA checks; email is not used as an identity key. `AUTH_REQUIRE_MFA=true` requires an MFA indication in `amr` or `acr`.
+The merged HO-SEC-02 runtime implements the provider-agnostic OIDC Authorization Code + PKCE flow.
 
 The login state cookie is authenticated-encrypted and expires after ten minutes. The browser receives only an opaque 256-bit session token. The database stores its SHA-256 hash. Session policy is 30-minute idle timeout and 8-hour absolute lifetime. Logout revokes the hash. Tenant switching verifies membership, rotates the session and CSRF token, and does not extend the absolute expiry.
 

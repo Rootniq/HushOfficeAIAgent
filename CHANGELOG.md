@@ -92,7 +92,7 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added Playwright coverage for both workflows.
 
 
-## Unreleased / HO-SEC-02
+## 2026-12-13 / HO-SEC-02
 
 - Added provider-agnostic OIDC Authorization Code + PKCE runtime with discovery, JWKS verification and strict ID-token claim validation.
 - Added encrypted state/nonce/PKCE cookie, secure opaque sessions, token-hash persistence, logout revocation and session rotation on tenant switch.
@@ -105,6 +105,10 @@ All notable project changes are recorded here. Dates use ISO 8601.
 
 ### HO-SEC-02 validation closure
 
-- GitHub Actions run #49 PASS: 9 unit tests, Next.js build, 9 local Playwright E2E tests and 9 live Sandbox Preview E2E tests.
+- GitHub Actions run #50 PASS on the final PR head: 9 unit tests, Next.js build, 9 local Playwright E2E tests and 9 live Sandbox Preview E2E tests.
 - Corrected CSP nonce behavior by making the interactive kiosk route dynamically rendered; strict CSP remains enabled without `unsafe-inline`.
 - Neon Sandbox migration 0003 and synthetic tenant/session isolation tests PASS. Production remains unchanged.
+- PR #9 merged by squash as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
+- GitHub Actions run #51 PASS after merge, including read-only Production E2E smoke tests.
+- Vercel Production deployment for the merge commit is READY in FRA1. No runtime errors were reported in the last 24 hours.
+- OIDC provider credentials remain absent; login remains disabled. Production migration 0003 was not applied.

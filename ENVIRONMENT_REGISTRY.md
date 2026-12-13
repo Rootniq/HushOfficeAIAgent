@@ -42,7 +42,7 @@
 | Production branch | br-raspy-meadow-bhvz2l40 |
 | Sandbox branch | br-mute-wind-bhpolefe |
 
-Before HO-SEC-02 migration 0003, both branches have 38 tables, 20 RLS-enabled and FORCE-RLS tables, migrations 0001/0002 and six baseline RBAC roles. HO-SEC-02 migration 0003 is applied to Sandbox (39 tables); Production remains unchanged at 38 tables and migrations 0001/0002. GitHub Actions run #49 validated the stable Vercel Preview alias with 9/9 live E2E tests. No tenant, customer, lead, session or product records are seeded.
+GitHub Actions run #50 validated the stable Vercel Preview alias with 9/9 live E2E tests. Post-merge run #51 passed the Production smoke suite and the Vercel Production deployment for merge commit af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c is READY.
 
 ## Runtime variables
 
@@ -95,5 +95,6 @@ AI provider, speech/voice, object storage, rendering queue, observability and em
 
 - Stable branch alias: `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`.
 - Standalone preview: `/ho-sec-02-preview.html`.
-- Last validated commit: `73943ed2c85fb51d02e06be0026340ea895206525a5359dd943273d07023388d`.
-- GitHub Actions run #49: SUCCESS, live Preview E2E 9/9.
+- Final PR head: 557ff00f8edf4c844eef8fcefd3b0c650036408a2cc98fc9b2bb0488e8ff03d3.
+- PR #9 merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
+- GitHub Actions run #50: SUCCESS, live Preview E2E 9/9; run #51: SUCCESS, post-merge Production smoke tests PASS.

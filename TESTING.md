@@ -27,7 +27,7 @@ One chapter = one branch, one PR, one final Vercel Preview and one validation cy
 
 ## Current limitations
 
-OIDC callback, secure session lifecycle and tenant transaction wrapper are implemented in the HO-SEC-02 feature branch; provider configuration and Sandbox/Preview validation are pending. Customer CRUD, persistent kiosk workflow, live configurator, AI and rendering remain unimplemented. Their tests are not claimed as PASS.
+OIDC callback, secure session lifecycle and tenant transaction wrapper are merged to main. PR run #50 passed the full 9/9 live Sandbox Preview E2E suite. Post-merge run #51 passed unit tests, Next.js build, local browser E2E and read-only Production smoke tests. Provider configuration, Sandbox UAT with a provisioned identity provider and final operational security review remain pending. Customer CRUD, persistent kiosk workflow, live configurator, AI and rendering remain unimplemented. Their tests are not claimed as PASS.
 
 
 ## HO-TEST-01 execution results (2026-12-12)
@@ -82,11 +82,22 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 
 ## HO-SEC-02 final validation record
 
-- GitHub Actions run #49: SUCCESS on commit `73943ed2c85fb51d02e06be0026340ea895206525a5359dd943273d07023388d`.
+- GitHub Actions run #50: SUCCESS on final PR head 557ff00f8edf4c844eef8fcefd3b0c650036408a2cc98fc9b2bb0488e8ff03d3.
 - Node.js unit tests: 9/9 PASS, including OIDC discovery, PKCE, state envelope, RS256 signature/JWKS, issuer/audience/authorized-party/nonce checks, Basic/Post client authentication and fail-closed configuration.
 - Next.js 16.4 production build: PASS.
 - Local Playwright Chromium E2E: 9/9 PASS.
 - Live Vercel Sandbox Preview E2E: 9/9 PASS against the stable branch alias after the kiosk CSP nonce rendering fix.
 - GitHub governance/required-file validation: PASS.
 - Neon Sandbox migration 0003, schema invariants and synthetic tenant isolation/session lifecycle tests: PASS; all temporary fixtures removed.
+
+## HO-SEC-02 post-merge validation (2026-12-13)
+
+- PR #9 merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
+- GitHub Actions run #51: SUCCESS.
+- Unit tests, Next.js production build and local Playwright browser E2E: PASS.
+- Vercel Production deployment for the merge commit: READY in FRA1.
+- Read-only Production E2E smoke tests: PASS.
+- PR-specific live Sandbox Preview E2E was executed on run #50 (9/9); it is intentionally skipped on the post-merge push workflow.
+- Runtime error aggregation: no errors reported in the last 24 hours.
+- No Production database migration or OIDC login activation occurred.
 - Production schema invariants: PASS, 38 tables and migrations 0001/0002; no migration or runtime changes made.

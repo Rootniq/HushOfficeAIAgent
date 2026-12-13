@@ -4,7 +4,7 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**Runtime foundation and HO-BASE-02 UI shells deployed. HO-SEC-02 authentication runtime is implemented and validated in its feature branch; Production login remains disabled until provider configuration is supplied.** The Next.js application includes a customer kiosk and consultant workspace with interactive, synthetic demo data. The flows are local-only and do not authenticate users, persist records, contact consultants or access customer data. OIDC staff login, trusted tenant context, live catalogue, AI orchestration, approved product configurator and rendering worker remain inactive.
+**HO-SEC-02 is implemented, merged to main and deployed to Production. OIDC login remains disabled until a provider is provisioned and Sandbox UAT/security review are complete.** The Next.js application includes a customer kiosk and consultant workspace with interactive, synthetic demo data. The flows are local-only and do not create real customer records, contact consultants or access customer data. The authenticated read-only tenant sessions proof route is available; live catalogue workflows, AI orchestration, approved product configurator and rendering worker remain inactive.
 
 ## Product modules
 
@@ -63,7 +63,7 @@ The readiness endpoint returns no database host, name, username, password, conne
 
 - 38 PostgreSQL tables and 20 FORCE-RLS tables in the Production baseline. Sandbox now has 39 tables after HO-SEC-02 migration 0003; Production remains at 38 tables until a separately approved release. The 20 existing FORCE-RLS tables remain unchanged.
 - Separate runtime roles and least-privilege grants.
-- OIDC Authorization Code + PKCE runtime, secure session lifecycle, tenant membership lookup and server-side tenant context are implemented on the HO-SEC-02 feature branch. Preview validation is pending. No provider credentials are configured, so staff login remains disabled.
+- OIDC Authorization Code + PKCE runtime, secure session lifecycle, tenant membership lookup and server-side tenant context are merged to main. PR validation passed, post-merge Production smoke tests passed, and the Production deployment is READY. No provider credentials are configured, so staff login remains disabled.
 - A read-only tenant-scoped sessions endpoint is available behind authenticated membership and RBAC checks. Customer CRUD and write workflows remain disabled.
 - The customer kiosk and consultant workspace are demo-only. They use synthetic data and local browser state; do not enter personal or confidential information.
 
@@ -82,10 +82,10 @@ Repository governance and release controls are documented in GOVERNANCE.md. Bran
 - Customer kiosk: `/kiosk`, requirements capture, review and local-only handoff preview.
 - Consultant workspace: `/workspace`, synthetic session queue, filters, session details and ephemeral notes.
 - Standalone preview: `/ho-base-02-preview.html`.
-- No OIDC, customer persistence, production data access or live consultant delivery is enabled.
+- OIDC login activation, customer persistence and live consultant delivery are not enabled. The OIDC runtime is present but fails closed without provider configuration.
 
 
-## HO-SEC-02: OIDC Runtime & Trusted Tenant Context
+## HO-SEC-02: OIDC Runtime & Trusted Tenant Context (merged)
 
 - OIDC Authorization Code + PKCE, discovery, JWKS signature verification (RS256/ES256), issuer/audience/nonce/time checks and optional MFA claim enforcement.
 - Opaque `__Host-ho_session` cookie, SHA-256 token hash persistence, 30-minute idle timeout, 8-hour absolute lifetime, logout revocation and session rotation on tenant switch.
@@ -96,11 +96,11 @@ Repository governance and release controls are documented in GOVERNANCE.md. Bran
 
 ## HO-SEC-02 validation record
 
-- GitHub Actions run #49: SUCCESS.
+- GitHub Actions run #50: SUCCESS on the final PR head; GitHub Actions run #51: SUCCESS after merge.
 - Node.js unit tests: 9/9 PASS.
 - Next.js production build: PASS.
 - Local Playwright Chromium E2E: 9/9 PASS.
 - Live Vercel Sandbox Preview E2E: 9/9 PASS.
 - Neon Sandbox migration 0003 and tenant-isolation checks: PASS; temporary fixtures removed.
 - Stable Preview alias: `https://hushoffice-ai-visual-studio-git-ho-sec-5df3b6-rootniqs-projects.vercel.app`.
-- Production remains unchanged; OIDC login is disabled until provider configuration is supplied.
+- PR #9 merged as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c; Vercel Production deployment for this commit is READY in FRA1, and run #51 passed read-only Production smoke tests. Production database remains unchanged at migrations 0001/0002. OIDC login is disabled until provider configuration, Sandbox UAT and security review are complete.

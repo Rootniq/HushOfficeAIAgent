@@ -30,7 +30,7 @@ Retain previous READY deployments for rollback. For database changes, prefer add
 - `/kiosk` and `/workspace` are public demo surfaces using synthetic fixtures only.
 - `/ho-base-02-preview.html` is a standalone UI review artifact.
 - Do not use these routes for real customer sessions or consultant operations.
-- Do not remove the demo warning or connect the local form state to a database before HO-SEC-02 security review and a separate approved persistence increment.
+- Do not remove the demo warning or connect local form state to a database until provider configuration, Sandbox UAT, operational security review and a separate approved persistence increment are complete.
 
 
 ## HO-SEC-02 identity operations
@@ -40,5 +40,5 @@ Retain previous READY deployments for rollback. For database changes, prefer add
 - Choose `OIDC_CLIENT_AUTH_METHOD` according to provider support: `client_secret_basic` or `client_secret_post`.
 - Pre-provision `app_users` with `auth_provider = 'oidc:' + normalized issuer` and exact provider `sub`; create active tenant membership and role assignment. Do not auto-provision from unverified email.
 - Keep `hushoffice_owner` for migrations and controlled identity provisioning. The branch-local runtime role receives EXECUTE on the narrow auth functions and cannot read the rate-limit table.
-- Migration 0003 is applied to Sandbox. Schema invariants, synthetic identity/session tests and tenant-isolation tests have passed; temporary fixtures were removed. Complete Preview UAT before merge. Production migration and provider activation require a separate release decision.
+- Migration 0003 is applied to Sandbox. Schema invariants, synthetic identity/session tests and tenant-isolation tests passed; temporary fixtures were removed. PR #9 is merged, run #51 passed post-merge Production smoke tests, and the matching Vercel Production deployment is READY. Complete Sandbox UAT with a provisioned provider and operational security review before login activation. Production migration 0003 and provider activation require separate release approval.
 - Login returns 503 while OIDC configuration is incomplete. This is expected fail-closed behavior.
