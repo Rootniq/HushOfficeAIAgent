@@ -16,6 +16,8 @@ HushOffice AI Visual Studio is an independent product. Nexora and YourSauna are 
 - HO-REPO-01: PR #7 merged; CI run #40 passed after merge, including read-only Production smoke tests.
 - HO-BASE-02: customer kiosk and consultant workspace demo shells, responsive UI, standalone preview and documentation.
 - HO-SEC-02: OIDC runtime, secure sessions, trusted tenant context, runtime RBAC and auth security controls implemented and merged by PR #9 as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
+- HO-PROD-01: PR #13 merged; Sandbox catalogue governance and Hushfree M draft seed, with Production unchanged.
+- HO-TEST-02: PR #15 merged; environment-aware empty Production catalogue and post-merge E2E closure.
 
 ## HO-SEC-02 release record
 
@@ -37,9 +39,9 @@ HushOffice AI Visual Studio is an independent product. Nexora and YourSauna are 
 
 These are operational release gates, not unfinished implementation tasks in PR #9.
 
-## Next implementation chapter
+## HO-PROD-01 implementation record
 
-### HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix (IMPLEMENTATION MERGED, RELEASE GATES OPEN)
+### HO-PROD-01: Manufacturer Catalogue & Hushfree M Configuration Matrix (MERGED, RELEASE GATES OPEN)
 
 Scope:
 - Establish the manufacturer product catalogue and product revision lifecycle.
@@ -66,10 +68,9 @@ Out of scope:
 
 ## Subsequent sequence
 
-1. HO-TEST-02: environment-aware catalogue and release-state reconciliation.
-2. HO-AI-01: schema-constrained AI Design Agent and deterministic RulesEngine integration.
-3. HO-3D-01: protected geometry scene assembly, visualization and QA.
-4. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+1. HO-3D-01: protected geometry scene assembly, visualization and QA.
+2. HO-RENDER-01: isolated rendering worker, queue, artifacts and approval pipeline.
+3. HO-OPS-01: OIDC activation, authenticated Sandbox UAT, backup/restore and operational controls.
 
 ## Repository and release controls
 
@@ -98,19 +99,22 @@ The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md,
 
 ## HO-PROD-01 audit status (2026-12-13)
 
-- PR #13 remains open and draft. Application build, unit tests, local browser E2E and live Sandbox Preview E2E are passing.
-- Sandbox catalogue objects, seed data and 0004 migration-history entry are reconciled. Shared invariants pass on both branches and Sandbox-only assertions pass.
-- Migration source delimiter, branch-aware database test boundaries and standalone Preview status have been corrected in the same HO-PROD-01 PR.
-- GitHub `main` remains unprotected with no active rulesets. Neon Production branch protection is unavailable on the current plan. Formal human review remains pending.
-- HO-AI-01 must not start until PR #13 is reviewed, branch governance is addressed and HO-PROD-01 is explicitly closed.
+- PR #13 merged into main as commit bc4a730230d6b5f32491bf21c0c221f06def8f400c2940262f2d981c1049622c.
+- Owner-authorized waiver of formal GitHub review and missing server-enforced branch protection was recorded. This is a compensating control, not a branch-protection equivalent.
+- Sandbox contains the Hushfree M draft and migration 0004. Production remains at migrations 0001/0002 with no HUSHFREE-M record.
 
+## HO-TEST-02 closure (2026-12-13)
 
-## HO-TEST-02 current increment (2026-12-13)
+- PR #15 merged into main as commit a92d9cbb6dc535a13f18a6783771f8db53fba5207268493ec88aa06d41410cd9.
+- Post-merge GitHub Actions run #73 SUCCESS, including Production smoke E2E. Vercel Preview and Production deployments are READY.
+- Production catalogue API returns HTTP 200 with an empty products array. The catalogue UI renders a connected-but-empty state.
+- Neon counts remain Sandbox 42 tables / 23 FORCE-RLS / migrations 0001-0004; Production 38 / 20 / migrations 0001-0002. No Production migration or data write occurred.
 
-- Correct the Production E2E expectation: a healthy Production database may legitimately return an empty product catalogue. Sandbox must retain the Hushfree M draft assertion.
-- The catalogue UI must never substitute static Hushfree M facts when no database product record exists. It must distinguish database unavailable from connected-but-empty.
-- Reconcile documentation to Sandbox 42 public tables / 23 FORCE-RLS tables / migrations 0001-0004 and Production 38 / 20 / migrations 0001-0002.
-- No Neon Production schema/data changes, no OIDC activation and no renderer changes.
+## HO-AI-01 implementation status (2026-12-13)
+
+- Current increment implements typed intent proposals, OpenAI Responses adapter, deterministic Rules Engine, tenant-scoped proposal persistence, human approval queue, API contracts, tests and standalone Preview.
+- Live provider activation, OIDC credentials and authenticated UAT remain deferred configuration tasks. Missing configuration fails closed.
+- Manufacturer compatibility, product revision approval, CAD geometry, asset rights and renderer remain external evidence/release gates. The implementation must not claim manufacturer-certified output or modify protected geometry.
 
 ## HO-PROD-01 closure interpretation
 

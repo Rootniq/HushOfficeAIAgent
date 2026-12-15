@@ -144,3 +144,15 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 | Neon Production | Ready | HTTP 200; `products` is an empty array | Explicit `Katalog jest pusty` state, no Hushfree M heading or source revision |
 
 The Production empty-catalogue case is intentional. Do not use `EXPECT_DATABASE_READY` alone to infer that a product must exist. Test the environment boundary separately from connection readiness. Production E2E remains read-only.
+
+
+## HO-AI-01 validation matrix
+
+- Schema unit tests: valid proposal, missing/extra fields, unsupported locale and operation.
+- Demo unit tests: multilingual intent extraction, locale fallback and no fabricated catalogue codes.
+- Provider unit tests: configuration gating, refusal/empty response handling, strict JSON Schema request, mock Responses API and output validation.
+- Rules Engine unit tests: product/revision state, active rule versions, block/review predicates, explicit product mapping, accessory scoping, unsupported predicates and protected geometry.
+- E2E: design-agent page, Sandbox-only deterministic simulation, Production no-product state, simulation 404 in Production, unauthenticated queue/write/decision APIs fail closed.
+- Existing build, Node tests, Playwright and SQL invariants remain required.
+
+Live OpenAI generation and authenticated approval UAT are deferred until provider secrets, OIDC and a test tenant identity are configured. These are activation gates, not implementation blockers. No live provider call is made by CI.

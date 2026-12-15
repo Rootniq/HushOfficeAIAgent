@@ -1,6 +1,6 @@
 # Hushfree M Configurator Workflow
 
-Status: target UX/system workflow, not implemented.
+Status: HO-AI-01 implements intent capture, structured proposal, deterministic validation and human approval. The full 3D scene, renderer and publication workflow remain planned.
 Primary user: customer/workplace designer with consultant review.
 
 1. Select Hushoffice → Hushfree → Hushfree M.
@@ -33,3 +33,17 @@ The import API stages JSON as a pending review batch. A platform administrator c
 Asset intake records metadata and SHA-256 only. A metadata validation decision is separate from rights approval. Rights approval requires stored binary bytes, a storage key, evidence and permitted-use declarations. The current chapter does not provision object storage or ingest source CAD binaries.
 
 The standalone preview is `preview/ho-prod-01-preview.html` and is also served at `/ho-prod-01-preview.html`. It is an independent demonstrator and does not write to the database.
+
+
+## HO-AI-01 current implementation boundary
+
+Implemented in this increment:
+- Natural-language intent capture in PL/EN/DE/FR.
+- Strict schema-constrained proposal structure with requested options, component operations, assumptions, open questions and render-intent text.
+- OpenAI Responses adapter, disabled until provider configuration exists.
+- Deterministic Rules Engine with versioned evidence and PASS / REVIEW_REQUIRED / REJECTED.
+- Product/revision approval checks, product-specific mapping requirements and protected-geometry rejection.
+- Tenant-scoped persistence, reviewer queue and approval-event audit trail using existing tables.
+- Sandbox-only deterministic read-only simulation and standalone Preview.
+
+Not implemented in HO-AI-01: interactive 3D viewport, scene mutation, CAD ingestion, rendering worker, manufacturer-certified geometry, asset approval or publication. These remain HO-3D-01 / HO-RENDER-01 scope. Live provider and OIDC configuration are deferred activation tasks.

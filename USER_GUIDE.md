@@ -59,3 +59,14 @@ Open `/catalogue` to view the manufacturer catalogue. The Hushfree M record is a
 The component view distinguishes internal canonical groups from manufacturer part identifiers. Protected geometry includes the enclosure, door construction, glazing layout, acoustic and technical systems, and mounting interfaces. The catalogue does not authorize edits to protected geometry.
 
 The asset intake view records file metadata and SHA-256. Quarantined metadata is not the same as an uploaded or approved asset. The original DWG is metadata-only in this release. The standalone preview is available at `/ho-prod-01-preview.html`.
+
+
+## AI Design Agent (HO-AI-01)
+
+Open `/design-agent`. Describe the desired configuration in Polish, English, German or French. The application returns a structured proposal with requested options, assumptions, open questions and validation evidence.
+
+In Sandbox, the deterministic simulation can be used without calling an AI provider and without saving data. It is an illustrative test path, not an AI result.
+
+Live AI generation becomes available after OpenAI provider variables and OIDC tenant access are configured. A proposal is not an approved configuration. PASS, REVIEW_REQUIRED and REJECTED are distinct outcomes. Unverified options remain in review. Only an authenticated reviewer can record a decision, and approval is disabled unless Rules Engine returned PASS.
+
+The 3D renderer is not connected in this chapter. The Agent does not create certified geometry or modify manufacturer dimensions.

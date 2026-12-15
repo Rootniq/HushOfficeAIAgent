@@ -62,9 +62,18 @@ Branch protection/rulesets are not confirmed as server-enforced. CODEOWNERS, PR 
 - Resolved 2026-12-13: corrected the PL/pgSQL dollar-quote delimiter and reconciled the Sandbox `0004_catalogue_governance` ledger row using the verified GitHub blob SHA.
 - Resolved 2026-12-13: split shared baseline invariants from Sandbox-only catalogue assertions. Both scripts now pass on their intended branches.
 - CI validates SQL dollar-quote balance. Database invariants remain explicit read-only branch checks, not part of GitHub Actions.
-- Remaining release gates: GitHub `main` branch protection, Neon Production branch protection capability, formal human review of PR #13.
+- Resolved: PR #13 and PR #15 are merged; owner-authorized review waiver was recorded. Remaining governance risk: GitHub `main` is not protected by a server-enforced branch rule. Compensating controls are not equivalent to branch protection.
 
 
-## HO-TEST-02 validation correction
+## HO-TEST-02 validation correction (closed)
 
-GitHub Actions run #69 exposed an incorrect Production E2E assertion: the test required a HUSHFREE-M row whenever the database was connected. The Production database correctly returned HTTP 200 with an empty `products` array. The implementation fix makes this environment-aware and changes the catalogue UI to an explicit empty state. This is a test/UI contract correction, not a Production database defect. Re-run the complete CI and read-only Production smoke suite before merge.
+PR #15 corrected the environment-aware Production E2E assertion and the catalogue empty state. Post-merge GitHub Actions run #73 passed, including Production smoke E2E. Production returns HTTP 200 with an empty products array by design. No Production migration or data write occurred.
+
+
+## HO-AI-01 activation gates (not code blockers)
+
+- OpenAI provider credentials and model selection are not configured. Live generation stays disabled until Vercel Sensitive Environment Variables are provisioned and reviewed.
+- OIDC issuer/client credentials, callback and test tenant identities are not configured. Live proposal generation and human approval remain fail-closed until Sandbox UAT.
+- Current Hushfree M product and revision are draft/pending. The active compatibility rule requires review; no manufacturer-certified proposal can pass.
+- Global material/finish rows lack product-revision mapping. Approved status alone does not permit PASS.
+- Manufacturer accessory matrix, CAD geometry, asset rights and private asset storage remain unverified. No renderer or geometry write path is enabled.

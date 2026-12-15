@@ -4,11 +4,11 @@ import { getRuntimeEnvironment, isOidcConfigured } from "../lib/runtime-config.j
 export const dynamic = "force-dynamic";
 
 const modules = [
-  { code: "01", name: "Sales & Product Studio", detail: "Kiosk, kwalifikacja wymagań, Rules Engine i handoff.", state: "Foundation" },
-  { code: "02", name: "Enterprise 3D Copilot", detail: "Konfiguracja produktu, scena 3D i wizualizacja.", state: "Foundation" },
+  { code: "01", name: "Sales & Product Studio", detail: "Kiosk, kwalifikacja wymagań i handoff konsultanta.", state: "Foundation" },
+  { code: "02", name: "Enterprise 3D Copilot", detail: "Docelowa konfiguracja produktu, scena 3D i wizualizacja.", state: "Roadmap" },
   { code: "03", name: "Product Intelligence", detail: "Katalog, warianty, kompatybilność i dane producenta.", state: "Schema ready" },
-  { code: "04", name: "AI Design Agent", detail: "Ustrukturyzowane propozycje, bez samodzielnej zmiany geometrii.", state: "Provider pending" },
-  { code: "05", name: "Quality & Approval", detail: "PASS / REVIEW / FAIL oraz akceptacja człowieka.", state: "Contract ready" },
+  { code: "04", name: "AI Design Agent", detail: "Schematyczne propozycje, deterministyczny Rules Engine i kolejka akceptacji.", state: "Implemented / provider pending" },
+  { code: "05", name: "Quality & Approval", detail: "PASS / REVIEW_REQUIRED / REJECTED oraz tenant-scoped human approval.", state: "Implemented / OIDC pending" },
   { code: "06", name: "Rendering Workers", detail: "Izolowane zadania renderowania i wersjonowane artefakty.", state: "Not provisioned" }
 ];
 
@@ -43,7 +43,7 @@ export default function Home() {
           <div className="art-caption"><span className="art-dot" /> PRODUCT MODEL / CONCEPT PREVIEW</div>
         </div>
       </section>
-      <nav className="ho-launchers" aria-label="Workspace previews"><a href="/kiosk"><span>01</span><strong>Uruchom kiosk klienta</strong><small>Customer qualification demo</small></a><a href="/workspace"><span>02</span><strong>Otwórz workspace konsultanta</strong><small>Session queue demo</small></a><a href="/catalogue"><span>03</span><strong>Otwórz Product Intelligence</strong><small>Manufacturer catalogue and governance</small></a></nav>
+      <nav className="ho-launchers" aria-label="Workspace previews"><a href="/kiosk"><span>01</span><strong>Uruchom kiosk klienta</strong><small>Customer qualification demo</small></a><a href="/workspace"><span>02</span><strong>Otwórz workspace konsultanta</strong><small>Session queue demo</small></a><a href="/catalogue"><span>03</span><strong>Otwórz Product Intelligence</strong><small>Manufacturer catalogue and governance</small></a><a href="/design-agent"><span>04</span><strong>Otwórz AI Design Agent</strong><small>Intent, Rules Engine and human approval</small></a></nav>
       <section className="section-heading">
         <div><p className="eyebrow">Platform architecture</p><h2>Product modules</h2></div>
         <p className="muted section-note">Moduły są rozdzielone domenowo. Funkcje produkcyjne będą aktywowane po walidacji danych, bezpieczeństwa i integracji.</p>

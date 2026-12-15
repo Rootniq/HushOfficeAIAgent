@@ -51,3 +51,12 @@ Catalogue administration requires an authenticated `platform_admin` membership. 
 A JSON import must contain product identity, revision identity and optional arrays for dimensions, variants, components, materials, finishes, accessories, rules and asset metadata. The import is staged as `pending_review`. Approval writes the data into the internal draft catalogue and leaves the product revision pending. This action does not certify manufacturer availability or publish the product.
 
 Asset intake defaults to quarantined with unknown rights. Metadata validation does not imply geometry validation. Approval is blocked until the bytes are stored in a private storage adapter and rights evidence plus permitted uses are recorded. Do not upload source CAD or licensed imagery to the public GitHub repository.
+
+
+## HO-AI-01 administration
+
+Provider activation is optional and deferred. Configure `AI_PROVIDER=openai`, `AI_MODEL` and `OPENAI_API_KEY` only in Vercel Sensitive Environment Variables after security and data-processing review. Do not store keys in GitHub or client-visible variables.
+
+OIDC and a provisioned tenant identity are required for live proposal generation and review. Generation roles: tenant_admin, platform_admin, consultant, sales_consultant. Review and decision roles: tenant_admin, platform_admin, consultant, quality_reviewer.
+
+The rate limit is 15 live proposal requests per user per hour. The deterministic simulation is Sandbox-only and read-only. Do not promote draft catalogue records or treat global material/finish rows as product compatibility. Product-revision mappings and approved manufacturer evidence are required before PASS.
