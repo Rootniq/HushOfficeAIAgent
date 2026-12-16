@@ -86,3 +86,17 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [ ] Obtain authoritative manufacturer option matrix, revision approval and accessory compatibility evidence.
 - [ ] Obtain CAD geometry, asset rights and private storage evidence before any geometry/rendering chapter.
 - [ ] Keep renderer and protected-geometry operations disabled until HO-3D-01 / HO-RENDER-01.
+
+## HO-3D-01
+
+- [x] Add responsive /studio workspace shell and navigation.
+- [x] Add procedural illustrative scene with orbit controls.
+- [x] Add local-only visual material presets and protected-geometry guardrails.
+- [x] Add GSAP and Motion animation layers with reduced-motion CSS fallback.
+- [x] Reuse Sandbox deterministic simulation endpoint and existing human approval route.
+- [x] Add optional browser speech input with same-origin microphone policy.
+- [x] Add standalone HTML Preview and validation coverage.
+- [x] Update affected documentation.
+- [ ] Complete CI, final Vercel Preview browser validation and visual review.
+- [ ] Obtain manufacturer CAD, geometry validation and asset-rights evidence before any certified geometry or publication.
+- [ ] Plan isolated renderer worker only in HO-RENDER-01.

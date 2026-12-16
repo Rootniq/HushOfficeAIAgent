@@ -178,3 +178,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added Sandbox-only read-only simulation and standalone HTML Preview.
 - Added fail-closed provider/OIDC configuration, role checks, CSRF, payload limits and per-user rate limiting.
 - No Neon migration, Production data mutation, renderer change or geometry write.
+
+## HO-3D-01
+
+- Added the interactive /studio workspace with responsive navigation, viewport, scene inspector and design review panel.
+- Added a procedural illustrative Three.js scene through React Three Fiber and Drei.
+- Added GSAP entrance choreography and Motion for React transitions.
+- Added local visual finish presets, speech-to-text enhancement and read-only Sandbox design simulation integration.
+- Added explicit protected-geometry guardrails, unit tests and standalone HTML Preview.
+- No database migration, Production write, renderer worker or CAD asset upload.

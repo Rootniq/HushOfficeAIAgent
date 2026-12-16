@@ -110,3 +110,11 @@ Store the API key only as a Vercel Sensitive Environment Variable. Never expose 
 Sandbox simulation requires `APP_ENV=sandbox` and an available Sandbox catalogue revision. The simulation endpoint returns 404 outside Sandbox and never persists a proposal. Production remains fail-closed when no product revision exists.
 
 No database migration or Production database change is required for HO-AI-01. The implementation uses existing configurations, design_proposals and approval_events tables.
+
+## HO-3D-01 Preview
+
+The Studio is available at /studio in the Sandbox Preview. The self-contained HTML review artifact is /ho-3d-01-preview.html. It has no external runtime dependencies and uses illustrative CSS geometry for environments where WebGL is unavailable.
+
+The new scene dependencies are pinned in apps/web/package.json. React Three Fiber 9 is paired with React 19.3. The WebGL scene is dynamically imported on the client. Vercel Preview remains connected to the existing Sandbox environment; Production deployment and environment variables are not changed by this chapter.
+
+The Studio's speech recognition requires explicit user activation and browser microphone permission. The application Permissions-Policy permits microphone access only to the same origin. Text input remains available when speech recognition is unsupported or permission is denied.

@@ -77,3 +77,12 @@ PR #15 corrected the environment-aware Production E2E assertion and the catalogu
 - Current Hushfree M product and revision are draft/pending. The active compatibility rule requires review; no manufacturer-certified proposal can pass.
 - Global material/finish rows lack product-revision mapping. Approved status alone does not permit PASS.
 - Manufacturer accessory matrix, CAD geometry, asset rights and private asset storage remain unverified. No renderer or geometry write path is enabled.
+
+## HO-3D-01 limitations
+
+- The /studio 3D scene is procedural illustrative geometry, not manufacturer CAD or a dimensionally validated model.
+- Local finish swatches are visual-only and do not imply catalogue availability, manufacturer compatibility or orderability.
+- Persistent configuration, export, production rendering and geometry editing are not enabled.
+- Live AI generation and authenticated approval remain subject to the existing OpenAI/OIDC configuration and Sandbox UAT gates.
+- Browser speech recognition depends on browser support and explicit microphone permission. Text entry is the supported fallback.
+- The detailed runtime observability window remains constrained by the Vercel Hobby retention policy.

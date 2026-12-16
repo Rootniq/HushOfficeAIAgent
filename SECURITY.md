@@ -91,3 +91,12 @@ No customer data workflows until OIDC, server session, trusted tenant transactio
 - Raw prompts are not stored; prompt hashes are stored. Provider request sets `store=false`. This does not guarantee zero retention; provider terms, data processing and retention must be reviewed before enabling live use.
 - API keys belong only in Vercel Sensitive Environment Variables. No secrets are included in code or static Preview.
 - The Sandbox simulation is deterministic, read-only and disabled in Production.
+
+## HO-3D-01 presentation controls
+
+- No API keys, database credentials or privileged tokens are shipped to the browser.
+- The Studio uses the existing Sandbox-only deterministic simulation endpoint; it does not bypass authentication or invoke proposal approval.
+- Local finish controls are visual presets only. Protected structural and manufacturer-defined geometry is immutable.
+- No CAD, GLB or other source asset is uploaded or copied into the public repository.
+- Browser speech recognition is started only by an explicit user action. Permissions-Policy allows microphone access only from the same origin; unsupported or denied microphone access leaves text input available.
+- User audio/transcripts are not persisted by the Studio. The resulting text is submitted only if the user explicitly selects design validation.

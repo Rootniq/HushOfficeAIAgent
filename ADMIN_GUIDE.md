@@ -60,3 +60,9 @@ Provider activation is optional and deferred. Configure `AI_PROVIDER=openai`, `A
 OIDC and a provisioned tenant identity are required for live proposal generation and review. Generation roles: tenant_admin, platform_admin, consultant, sales_consultant. Review and decision roles: tenant_admin, platform_admin, consultant, quality_reviewer.
 
 The rate limit is 15 live proposal requests per user per hour. The deterministic simulation is Sandbox-only and read-only. Do not promote draft catalogue records or treat global material/finish rows as product compatibility. Product-revision mappings and approved manufacturer evidence are required before PASS.
+
+## HO-3D-01 Studio operations
+
+The Studio route is a demo presentation layer. It does not require new environment variables, database grants, migrations, storage buckets or renderer services. Keep the existing Sandbox/Production environment separation. The Studio uses the existing Sandbox simulation endpoint and must not be used to approve or publish a product configuration.
+
+The WebGL scene is illustrative. Do not remove its non-CAD disclaimer or expose manufacturer certification claims until authoritative geometry, revision, compatibility and rights evidence has been approved. The same-origin microphone permission is limited to browser speech input and does not enable camera access.

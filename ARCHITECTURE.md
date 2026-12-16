@@ -96,3 +96,11 @@ Rules Engine outcomes are PASS, REVIEW_REQUIRED and REJECTED. It requires an act
 Human decisions are stored in the existing approval_events table. Approval is accepted only when the persisted proposal and its validation both have status PASS. Tenant context is set through the existing transaction-scoped auth-store helpers and existing RLS policies. No database migration or renderer integration is introduced.
 
 The deterministic Sandbox simulation is read-only and disabled outside Sandbox. The 3D scene, renderer, CAD ingestion and geometry writes remain separate roadmap capabilities.
+
+## HO-3D-01: Studio presentation and scene boundary
+
+The /studio route is a client-side presentation workspace layered over the existing application. It composes a scoped GSAP entrance timeline, Motion for React transitions, and a dynamically imported React Three Fiber scene. Three.js scene code is loaded only on the client to avoid server-side WebGL execution. Drei provides OrbitControls and ContactShadows.
+
+The scene is procedural, local and illustrative. It is not sourced from the manufacturer CAD registry and cannot write geometry. The UI uses an allowlist of local visual operations; structural, door, glazing, acoustic, technical, ventilation, mounting and dimension changes fail closed. No renderer worker, asset upload, product persistence or new database schema is introduced.
+
+The AI review action calls the existing Sandbox-only /api/v1/design/proposals/simulate endpoint. The response is displayed as evidence only. Human decisions continue through the existing authenticated /design-agent queue. Studio does not approve proposals.

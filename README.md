@@ -144,3 +144,11 @@ Import and review endpoints are protected by OIDC, platform_admin RBAC, same-ori
 ## HO-TEST-02 closure
 
 PR #15 is merged. Post-merge GitHub Actions run #73 passed, including Production smoke E2E. Vercel Preview and Production are READY. Production catalogue API returns HTTP 200 with an empty products array and the UI displays an explicit empty state. Neon Production remains unchanged at 38 tables, 20 FORCE-RLS tables and migrations 0001/0002.
+
+## HO-3D-01: 3D Studio Experience
+
+HO-3D-01 adds the interactive /studio workspace. The UI uses Motion for React for state-driven interface transitions, GSAP for scoped entrance choreography, and Three.js through React Three Fiber with Drei controls for the browser scene. The standalone preview is available at /ho-3d-01-preview.html.
+
+The scene is explicitly illustrative and is not manufacturer CAD. Material swatches are local visual presets only. No configuration persistence, catalogue writes, renderer jobs or production mutations are enabled. Design review calls the existing Sandbox-only deterministic simulation endpoint; human approval remains in the existing AI Design Agent workflow at /design-agent.
+
+The microphone feature uses browser speech recognition only after an explicit user action. The browser may request microphone permission. No audio is uploaded by the Studio UI.
