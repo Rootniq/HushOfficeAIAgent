@@ -45,7 +45,7 @@ test("security headers and noindex policy are present", async ({ request }) => {
   expect(headers["x-frame-options"]).toBe("DENY");
   expect(headers["strict-transport-security"]).toContain("max-age=31536000");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
-  expect(headers["permissions-policy"]).toContain("microphone=()");
+  expect(headers["permissions-policy"]).toContain("microphone=(self)");
   expect(headers["content-security-policy"]).toContain("script-src 'self' 'nonce-");
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   const html = await response.text();
@@ -208,7 +208,7 @@ test("HO-3D-01 Studio workspace renders a protected illustrative scene", async (
  await expect(page.getByRole("heading",{name:"Design your workspace."})).toBeVisible();
  await expect(page.getByText("ILLUSTRATIVE GEOMETRY · NOT MANUFACTURER CAD")).toBeVisible();
  await expect(page.getByText("Protected geometry layer")).toBeVisible();
- await expect(page.getByRole("link",{name:/AI Design Agent/})).toHaveAttribute("href","/design-agent");
+ await expect(page.getByRole("link",{name:"AI Design Agent",exact:true})).toHaveAttribute("href","/design-agent");
  await expect(page.getByRole("button",{name:"Save draft"})).toBeDisabled();
 });
 test("HO-3D-01 visual finish controls update only local scene state",async({page})=>{
