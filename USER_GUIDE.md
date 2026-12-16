@@ -70,3 +70,11 @@ In Sandbox, the deterministic simulation can be used without calling an AI provi
 Live AI generation becomes available after OpenAI provider variables and OIDC tenant access are configured. A proposal is not an approved configuration. PASS, REVIEW_REQUIRED and REJECTED are distinct outcomes. Unverified options remain in review. Only an authenticated reviewer can record a decision, and approval is disabled unless Rules Engine returned PASS.
 
 The 3D renderer is not connected in this chapter. The Agent does not create certified geometry or modify manufacturer dimensions.
+
+## 3D Studio (HO-3D-01)
+
+Open /studio to inspect the illustrative Hushfree M concept scene. Drag to orbit and scroll to zoom. Use Exterior and Interior view modes, then choose a local visual finish in the Materials inspector. Lighting and Info tabs explain the presentation state and asset provenance.
+
+The scene is not manufacturer CAD. Finish presets are not orderable catalogue options. Structural geometry and dimensions cannot be changed. Use the Design Intelligence prompt to request a deterministic Sandbox review; the result is evidence for review, not an approved configuration. Continue to /design-agent for the established AI proposal and human approval workflow.
+
+Microphone dictation is optional and requires a click plus browser permission. Text entry remains available at all times. Studio changes are not saved.

@@ -119,3 +119,15 @@ The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md,
 ## HO-PROD-01 closure interpretation
 
 Implementation is merged. Sandbox catalogue governance is present and the draft seed is retained. Manufacturer compatibility, product revision, CAD geometry, asset rights and authenticated administrator UAT remain evidence/release gates. These are not treated as blockers to contract-first HO-AI-01 work, but they continue to block manufacturer-certified recommendations, geometry claims and publication.
+
+## HO-3D-01 implementation chapter
+
+**Status:** implementation branch created from main; full UI/UX and demo geometry scope approved.
+
+- Add a dedicated /studio workspace without replacing existing kiosk, consultant, catalogue or AI Agent routes.
+- Use React Three Fiber 9 with React 19, Three.js and Drei for an illustrative protected scene.
+- Use GSAP for scoped entrance choreography and Motion for React for state transitions.
+- Add local-only visual finish presets, camera orbit, viewport modes, responsive inspector and optional browser speech input.
+- Reuse the existing Sandbox deterministic simulation and AI Design Agent approval boundary.
+- Keep manufacturer CAD, geometry editing, persistence, rendering worker and Production changes out of scope.
+- Deliver a self-contained HTML preview, tests and synchronized documentation.

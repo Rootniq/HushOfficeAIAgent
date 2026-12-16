@@ -80,3 +80,15 @@ Status: Accepted for implementation.
 Decision: Use a provider adapter for OpenAI Responses API strict JSON Schema output, but keep the model outside the trusted decision boundary. Validate all outputs locally and evaluate them through a deterministic Rules Engine against the current product revision, active compatibility rules and product-scoped option evidence. Persist proposals and decisions through existing tenant-scoped tables and RLS. Only a persisted PASS proposal may be approved by an authorized human.
 
 Consequences: Provider and OIDC secrets can be configured later without changing the contract. Missing or unsupported evidence returns REVIEW_REQUIRED; protected geometry/dimension changes are rejected. No migration, renderer integration, manufacturer certification or direct AI write access is introduced.
+
+## ADR-HO-3D-01: Client-side Studio and illustrative geometry
+
+**Status:** Accepted for HO-3D-01 implementation.
+
+- Preserve the existing Next.js application and domain services. Add a dedicated /studio presentation route rather than replacing existing module routes.
+- Use React Three Fiber 9 with React 19.3 and stable Three.js/Drei packages. Load WebGL only on the client.
+- Use GSAP for scoped entrance timelines and Motion for React for declarative UI state transitions.
+- Keep the first scene procedural and explicitly illustrative until manufacturer CAD, revision evidence and rights are verified.
+- Allow only local visual presentation operations. Protected geometry and dimension mutations fail closed.
+- Reuse the existing Sandbox deterministic simulation and existing AI Design Agent approval queue. No duplicate AI or approval engine.
+- No schema migration, persistent configuration, production data mutation or renderer worker in this chapter.

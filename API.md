@@ -81,3 +81,7 @@ Write endpoints require an authenticated active `platform_admin` membership, sam
 - `POST /api/v1/design/proposals/simulate`: deterministic, read-only Sandbox-only demonstration. Returns 404 outside Sandbox and never persists data.
 
 The provider uses the OpenAI Responses API with strict JSON Schema structured output. Errors are normalized; provider secrets, raw SQL errors and raw prompts are not returned. Live generation and approval require OIDC and tenant provisioning. See the official Responses API documentation for provider request semantics.
+
+## HO-3D-01 integration
+
+No new API endpoints are introduced. The Studio can submit a user-authored request to the existing POST /api/v1/design/proposals/simulate Sandbox-only endpoint. This path is deterministic, read-only and non-persistent. It does not call an AI provider, create a proposal record or approve a configuration. Live generation and human decisions remain in the existing AI Design Agent endpoints and require the established authentication, tenant, CSRF and role controls.

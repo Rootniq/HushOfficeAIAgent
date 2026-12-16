@@ -202,3 +202,21 @@ test("catalogue administration remains unavailable without an authenticated plat
   expect(response.status()).toBe(403);
   expect(await response.json()).toMatchObject({ status: "admin_forbidden" });
 });
+
+test("HO-3D-01 Studio workspace renders a protected illustrative scene", async ({ page }) => {
+ const response=await page.goto("/studio");expect(response?.status()).toBe(200);
+ await expect(page.getByRole("heading",{name:"Design your workspace."})).toBeVisible();
+ await expect(page.getByText("ILLUSTRATIVE GEOMETRY · NOT MANUFACTURER CAD")).toBeVisible();
+ await expect(page.getByText("Protected geometry layer")).toBeVisible();
+ await expect(page.getByRole("link",{name:/AI Design Agent/})).toHaveAttribute("href","/design-agent");
+ await expect(page.getByRole("button",{name:"Save draft"})).toBeDisabled();
+});
+test("HO-3D-01 visual finish controls update only local scene state",async({page})=>{
+ await page.goto("/studio");const ocean=page.getByRole("button",{name:"Ocean finish"});await ocean.click();
+ await expect(ocean).toHaveAttribute("aria-pressed","true");await expect(page.getByText("Ocean",{exact:true}).first()).toBeVisible();
+});
+test("HO-3D-01 workspace remains usable on mobile",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/studio");
+ await expect(page.getByRole("heading",{name:"Design your workspace."})).toBeVisible();
+ await expect(page.locator(".studio-reveal").first()).toBeVisible();
+});

@@ -71,3 +71,12 @@ Do not add product models, textures, photos, fonts or brand assets without sourc
 ## Public repository handling
 
 Do not commit manufacturer CAD/3D originals, customer records, credentials, private commercial documents or assets whose redistribution rights are not explicitly cleared. Store originals in a controlled asset store; keep only approved manifests, hashes and non-sensitive metadata in Git.
+
+## HO-3D-01 frontend conventions
+
+- Keep Three.js scene modules client-only and dynamically imported from the App Router.
+- Use React Three Fiber 9 with React 19; do not install the R3F v10 prerelease for this runtime.
+- Use GSAP only for scoped timeline choreography and Motion for React for component/state transitions. Do not animate the same DOM property from both libraries.
+- Keep procedural geometry explicitly illustrative and protect manufacturer-defined interfaces.
+- Keep viewport and material controls ephemeral until a separately approved persistence chapter.
+- Maintain reduced-motion support, keyboard labels and responsive browser tests.

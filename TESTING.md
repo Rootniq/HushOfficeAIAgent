@@ -156,3 +156,11 @@ The Production empty-catalogue case is intentional. Do not use `EXPECT_DATABASE_
 - Existing build, Node tests, Playwright and SQL invariants remain required.
 
 Live OpenAI generation and authenticated approval UAT are deferred until provider secrets, OIDC and a test tenant identity are configured. These are activation gates, not implementation blockers. No live provider call is made by CI.
+
+## HO-3D-01 validation
+
+- Unit tests cover the demo scene descriptor, protected geometry rejection, local visual operation allowlist and fail-closed unknown operations.
+- Playwright covers Studio route rendering, protected geometry disclosure, local material preset state, disabled persistence and mobile layout.
+- Build validation checks client-only dynamic import of the WebGL scene and dependency resolution.
+- Standalone preview validation checks the self-contained HTML artifact and required source files.
+- Sandbox live E2E may call only the existing deterministic simulation endpoint. Production smoke tests must not create data or call the Sandbox-only endpoint.

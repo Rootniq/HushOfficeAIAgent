@@ -109,3 +109,7 @@ No migration is added. Proposal persistence reuses existing `configurations`, `d
 The raw user prompt is not stored. A SHA-256 prompt hash, provider/model metadata, structured proposal, validation status, rule versions, evidence and assumptions are stored. Approval decisions and reviewer reasons are appended to approval_events. The review queue reads the latest decision through a tenant-scoped lateral query.
 
 Global material and finish rows are not sufficient proof of compatibility. A product-revision mapping or active versioned `option_allowed` rule is required before PASS. Accessories must be approved and scoped to the exact product revision. No Sandbox or Production data is seeded or modified by this code increment.
+
+## HO-3D-01 data impact
+
+No database migration or table change is included. Scene state, visual finish presets and viewport controls remain ephemeral client state. The Studio does not persist a configuration, upload asset bytes or write to catalogue, approval or audit tables. Sandbox simulation uses the existing read-only proposal simulation contract. Production database state remains unchanged.

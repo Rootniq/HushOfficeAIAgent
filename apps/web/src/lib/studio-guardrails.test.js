@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {getDemoSceneDescriptor,validateStudioOperation} from "../components/studio-guardrails.js";
+test("demo scene is explicitly illustrative and non-persistent",()=>{assert.deepEqual(getDemoSceneDescriptor(),{modelCode:"HUSHFREE-M-DEMO",geometryClass:"illustrative",manufacturerCertified:false,editableGeometry:false,persistence:"none",renderer:"browser-preview"});});
+test("protected geometry and dimension mutations are rejected",()=>{for(const operation of [{operation:"modify_geometry",target_code:"seat"},{operation:"change_dimensions",target_code:"enclosure"},{operation:"set_material_preview",target_code:"door"},{operation:"delete_component",target_code:"mounting_interface"}]){assert.equal(validateStudioOperation(operation).allowed,false);assert.equal(validateStudioOperation(operation).code,"PROTECTED_GEOMETRY_IMMUTABLE");}});
+test("only local visual preview operations are accepted",()=>{assert.equal(validateStudioOperation({operation:"set_material_preview",target_code:"upholstery"}).allowed,true);assert.equal(validateStudioOperation({operation:"set_camera_preset"}).allowed,true);assert.equal(validateStudioOperation({operation:"set_lighting_preview"}).allowed,true);});
+test("unknown operations fail closed",()=>{assert.deepEqual(validateStudioOperation({operation:"publish_configuration"}),{allowed:false,code:"UNSUPPORTED_STUDIO_OPERATION"});});
