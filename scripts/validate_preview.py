@@ -15,6 +15,7 @@ PREVIEWS = [
     ROOT / "apps" / "web" / "public" / "ho-prod-01-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-sec-02-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-3d-01-preview.html",
+    ROOT / "apps" / "web" / "public" / "ho-restore-01-preview.html",
 ]
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
@@ -27,7 +28,8 @@ APP_REQUIRED_FILES = [
     "apps/web/package.json", "apps/web/next.config.mjs",
     "apps/web/playwright.config.js",
     "apps/web/src/app/layout.js", "apps/web/src/app/page.js", "apps/web/src/app/catalogue/page.js",
-    "apps/web/src/app/studio/page.js", "apps/web/src/components/studio-workspace.js", "apps/web/src/components/studio-scene.js", "apps/web/src/components/studio.module.css", "apps/web/src/components/studio-guardrails.js", "apps/web/src/lib/studio-guardrails.test.js", "apps/web/public/ho-3d-01-preview.html",
+    "apps/web/src/app/studio/page.js", "apps/web/src/app/voice/page.js",
+    "apps/web/src/components/voice-architect.js", "apps/web/src/components/voice-architect.module.css", "apps/web/public/ho-restore-01-preview.html", "apps/web/src/components/studio-workspace.js", "apps/web/src/components/studio-scene.js", "apps/web/src/components/studio.module.css", "apps/web/src/components/studio-guardrails.js", "apps/web/src/lib/studio-guardrails.test.js", "apps/web/public/ho-3d-01-preview.html",
     "apps/web/src/components/catalogue-studio.js",
     "apps/web/src/lib/server/catalogue.js", "apps/web/src/lib/catalogue-validation.js",
     "apps/web/src/lib/catalogue-validation.test.js",

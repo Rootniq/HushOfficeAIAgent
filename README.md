@@ -4,7 +4,7 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**HO-PROD-01 and HO-TEST-02 are merged and validated. HO-AI-01 is in PR #16 and undergoing CI/Preview validation.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. The AI Design Agent now has a structured proposal adapter, deterministic Rules Engine, tenant-scoped persistence and human approval queue. OpenAI and OIDC credentials remain deferred configuration. The interactive 3D configurator and rendering workers remain outside HO-AI-01.
+**HO-PROD-01, HO-TEST-02, HO-AI-01 and HO-3D-01 are merged. HO-RESTORE-01 is the active voice-first showroom increment.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. The AI Design Agent now has a structured proposal adapter, deterministic Rules Engine, tenant-scoped persistence and human approval queue. OpenAI and OIDC credentials remain deferred configuration. The interactive 3D configurator and rendering workers remain outside HO-AI-01.
 
 ## Product modules
 
@@ -152,3 +152,12 @@ HO-3D-01 adds the interactive /studio workspace. The UI uses Motion for React fo
 The scene is explicitly illustrative and is not manufacturer CAD. Material swatches are local visual presets only. No configuration persistence, catalogue writes, renderer jobs or production mutations are enabled. Design review calls the existing Sandbox-only deterministic simulation endpoint; human approval remains in the existing AI Design Agent workflow at /design-agent.
 
 The microphone feature uses browser speech recognition only after an explicit user action. The browser may request microphone permission. No audio is uploaded by the Studio UI.
+
+
+## HO-RESTORE-01: Voice Architect
+
+- Runtime UI: `/voice`, with the original white HushOffice entry composition and five-bar visual identity.
+- Browser speech recognition is user initiated; text entry remains available as fallback. Optional speech synthesis reads the simulation response.
+- Requests use the existing Sandbox-only design proposal simulation endpoint. No raw audio upload, persistent configuration or geometry mutation is introduced.
+- Continue to the existing `/studio` React Three Fiber workspace after review.
+- Standalone preview: `/ho-restore-01-preview.html`.

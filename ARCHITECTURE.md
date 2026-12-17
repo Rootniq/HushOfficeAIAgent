@@ -104,3 +104,8 @@ The /studio route is a client-side presentation workspace layered over the exist
 The scene is procedural, local and illustrative. It is not sourced from the manufacturer CAD registry and cannot write geometry. The UI uses an allowlist of local visual operations; structural, door, glazing, acoustic, technical, ventilation, mounting and dimension changes fail closed. No renderer worker, asset upload, product persistence or new database schema is introduced.
 
 The AI review action calls the existing Sandbox-only /api/v1/design/proposals/simulate endpoint. The response is displayed as evidence only. Human decisions continue through the existing authenticated /design-agent queue. Studio does not approve proposals.
+
+
+## HO-RESTORE-01: Voice Architect presentation and interaction boundary
+
+The `/voice` route restores the reference HushOffice five-bar voice identity: white splash surface, five vertical bars with the original 44/152/114/74/26 px idle proportions, typographic wordmark, status, transcript, voice controls and direct Studio navigation. `VoiceArchitect` uses browser SpeechRecognition only after an explicit user action and speechSynthesis for spoken feedback. Text input remains available when speech APIs are unsupported or permission is denied. Requests are sent only to the existing Sandbox design-proposal simulation endpoint. The route does not upload microphone audio, create persistent proposals, mutate geometry or bypass human approval. The existing React Three Fiber renderer and `/studio` workspace remain unchanged.

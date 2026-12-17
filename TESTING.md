@@ -164,3 +164,14 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - Build validation checks client-only dynamic import of the WebGL scene and dependency resolution.
 - Standalone preview validation checks the self-contained HTML artifact and required source files.
 - Sandbox live E2E may call only the existing deterministic simulation endpoint. Production smoke tests must not create data or call the Sandbox-only endpoint.
+
+
+## HO-RESTORE-01 validation scenarios
+
+- Open `/voice` and verify the white splash surface, wordmark and five idle bars with heights 44/152/114/74/26 px.
+- Verify responsive layout at desktop and mobile widths and reduced-motion behavior.
+- Verify text entry enables simulation only for a non-empty prompt; ensure loading, validation result and error states are visible.
+- Verify microphone interaction is user initiated, unsupported browsers retain text fallback, and permission/recognition errors do not break the page.
+- Verify speech synthesis test and spoken response are optional and do not block text workflow.
+- Verify successful simulation links to `/studio` and does not mutate geometry or persist configuration.
+- Verify standalone `/ho-restore-01-preview.html` loads without project runtime; API validation is explicitly unavailable in standalone mode.

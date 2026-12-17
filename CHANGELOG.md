@@ -187,3 +187,11 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added local visual finish presets, speech-to-text enhancement and read-only Sandbox design simulation integration.
 - Added explicit protected-geometry guardrails, unit tests and standalone HTML Preview.
 - No database migration, Production write, renderer worker or CAD asset upload.
+
+
+## HO-RESTORE-01 (prepared)
+
+- Added a `/voice` Voice Architect route using the original five-bar HushOffice visual proportions and white entry-screen composition.
+- Added browser speech recognition with text fallback, transcript/status states, speech synthesis feedback and Sandbox proposal simulation handoff.
+- Added standalone `/ho-restore-01-preview.html`.
+- No database migrations, Production writes, geometry mutation or external audio transport.

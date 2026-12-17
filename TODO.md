@@ -100,3 +100,11 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [ ] Complete CI, final Vercel Preview browser validation and visual review.
 - [ ] Obtain manufacturer CAD, geometry validation and asset-rights evidence before any certified geometry or publication.
 - [ ] Plan isolated renderer worker only in HO-RENDER-01.
+
+
+## HO-RESTORE-01 follow-up gates
+
+- [ ] Validate browser speech recognition and speech synthesis across supported Chromium browsers and mobile devices.
+- [ ] Run live Sandbox Preview E2E and confirm simulation error/success states.
+- [ ] Obtain provider credentials and approve a separate live-agent transport design before enabling realtime conversations.
+- [ ] Obtain manufacturer CAD bytes, rights evidence, coordinate/unit metadata and geometry validation before manufacturer-accurate models.

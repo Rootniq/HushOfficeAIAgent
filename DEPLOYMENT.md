@@ -118,3 +118,8 @@ The Studio is available at /studio in the Sandbox Preview. The self-contained HT
 The new scene dependencies are pinned in apps/web/package.json. React Three Fiber 9 is paired with React 19.3. The WebGL scene is dynamically imported on the client. Vercel Preview remains connected to the existing Sandbox environment; Production deployment and environment variables are not changed by this chapter.
 
 The Studio's speech recognition requires explicit user activation and browser microphone permission. The application Permissions-Policy permits microphone access only to the same origin. Text input remains available when speech recognition is unsupported or permission is denied.
+
+
+## HO-RESTORE-01 deployment notes
+
+The `/voice` route is part of the existing Next.js application and uses the existing Sandbox simulation endpoint. No environment variable or database migration is added. Preview validation must confirm the route and `/ho-restore-01-preview.html` are available on the PR deployment. Production remains unchanged until a separately approved merge.

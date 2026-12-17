@@ -100,3 +100,8 @@ No customer data workflows until OIDC, server session, trusted tenant transactio
 - No CAD, GLB or other source asset is uploaded or copied into the public repository.
 - Browser speech recognition is started only by an explicit user action. Permissions-Policy allows microphone access only from the same origin; unsupported or denied microphone access leaves text input available.
 - User audio/transcripts are not persisted by the Studio. The resulting text is submitted only if the user explicitly selects design validation.
+
+
+## HO-RESTORE-01 voice data boundary
+
+Speech recognition is invoked only by explicit user interaction and is provided by the browser. The feature does not request microphone access on page load, upload raw audio, store transcripts, or write configuration data. Text and recognized transcript content are sent only when the user explicitly submits a simulation request to the existing Sandbox endpoint. Do not enter confidential or personal information. Speech synthesis is optional and local to the browser. Human approval and protected geometry controls remain unchanged.

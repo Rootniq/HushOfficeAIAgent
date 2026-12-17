@@ -131,3 +131,15 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 - Reuse the existing Sandbox deterministic simulation and AI Design Agent approval boundary.
 - Keep manufacturer CAD, geometry editing, persistence, rendering worker and Production changes out of scope.
 - Deliver a self-contained HTML preview, tests and synchronized documentation.
+
+
+## HO-RESTORE-01: Conversational Showroom Experience
+
+**Status:** implementation prepared on `ho-restore-01/conversational-showroom`; awaiting CI, Preview and browser validation.
+
+- Restore the reference white HushOffice Voice Architect entry experience and five-bar visual identity.
+- Provide browser speech input, editable text fallback, transcript/status feedback and browser speech synthesis.
+- Route user intent through the existing Sandbox-only design proposal simulation. Keep Rules Engine and Human Approval boundaries intact.
+- Preserve the existing `/studio` React Three Fiber renderer and geometry guardrails.
+- Deliver `/ho-restore-01-preview.html` as a standalone UI demonstration.
+- Live agent transport, audio upload, persistent configuration, parametric manufacturer geometry, rendering workers and manufacturer-certified assets remain deferred.

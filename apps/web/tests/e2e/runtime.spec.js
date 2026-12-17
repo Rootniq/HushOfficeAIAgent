@@ -220,3 +220,15 @@ test("HO-3D-01 workspace remains usable on mobile",async({page})=>{
  await expect(page.getByRole("heading",{name:"Design your workspace."})).toBeVisible();
  await expect(page.locator(".studio-reveal").first()).toBeVisible();
 });
+
+
+test("HO-RESTORE-01 Voice Architect restores the five-bar HushOffice entry and text workflow",async({page})=>{
+ const response=await page.goto("/voice");expect(response?.status()).toBe(200);
+ await expect(page.getByText("HUSHOFFICE VOICE ARCHITECT AI")).toBeVisible();
+ await expect(page.getByText("hushoffice",{exact:true})).toBeVisible();
+ await expect(page.locator('[aria-label="Hushoffice voice synthesizer logo"] span')).toHaveCount(5);
+ await expect(page.getByRole("link",{name:/Przejdź bezpośrednio do Studia 3D/})).toHaveAttribute("href","/studio");
+ await page.getByLabel("LUB WPISZ POLECENIE").fill("Spokojna budka z naturalnym dębem");
+ await expect(page.getByRole("button",{name:"Waliduj polecenie"})).toBeEnabled();
+ await expect(page.getByText(/Rozpoznawanie i synteza mowy działają w przeglądarce/)).toBeVisible();
+});
