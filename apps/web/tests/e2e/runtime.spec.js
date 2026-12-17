@@ -220,3 +220,19 @@ test("HO-3D-01 workspace remains usable on mobile",async({page})=>{
  await expect(page.getByRole("heading",{name:"Design your workspace."})).toBeVisible();
  await expect(page.locator(".studio-reveal").first()).toBeVisible();
 });
+
+test("HO-VOICE-01 voice interface renders without LiveKit credentials", async ({ page }) => {
+ const response = await page.goto("/voice");
+ expect(response?.status()).toBe(200);
+ await expect(page.getByRole("heading", { name: /Głos, który/ })).toBeVisible();
+ await expect(page.getByRole("button", { name: /Uruchom mikrofon/ })).toBeVisible();
+ await expect(page.getByRole("button", { name: "Demo sygnału" })).toBeVisible();
+ await expect(page.getByText("Gotowy")).toBeVisible();
+});
+test("HO-VOICE-01 demo mode animates without requesting microphone permission", async ({ page }) => {
+ await page.addInitScript(() => { window.__micRequested = false; const original = navigator.mediaDevices?.getUserMedia?.bind(navigator.mediaDevices); if (original) navigator.mediaDevices.getUserMedia = (...args) => { window.__micRequested = true; return original(...args); }; });
+ await page.goto("/voice");
+ await page.getByRole("button", { name: "Demo sygnału" }).click();
+ await expect(page.getByText("Słucham")).toBeVisible();
+ expect(await page.evaluate(() => window.__micRequested)).toBeFalsy();
+});
