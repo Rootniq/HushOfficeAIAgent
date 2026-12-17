@@ -79,7 +79,6 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 - Sandbox-specific SQL tests must exercise active identity lookup, session creation/rotation/revocation, membership selection and transaction-local tenant isolation using temporary synthetic fixtures that are removed in the same transaction.
 - No Production schema changes or login activation are part of Preview validation. The local E2E suite passed on the HO-SEC-02 head; the live Preview suite must use the stable Vercel branch alias to ensure it tests the latest commit.
 
-
 ## HO-SEC-02 final validation record
 
 - GitHub Actions run #50: SUCCESS on final PR head 557ff00f8edf4c844eef8fcefd3b0c650036408a2cc98fc9b2bb0488e8ff03d3.
@@ -145,7 +144,6 @@ The GitHub Actions workflow retrieves application source through the Contents AP
 
 The Production empty-catalogue case is intentional. Do not use `EXPECT_DATABASE_READY` alone to infer that a product must exist. Test the environment boundary separately from connection readiness. Production E2E remains read-only.
 
-
 ## HO-AI-01 validation matrix
 
 - Schema unit tests: valid proposal, missing/extra fields, unsupported locale and operation.
@@ -175,3 +173,11 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - Verify speech synthesis test and spoken response are optional and do not block text workflow.
 - Verify successful simulation links to `/studio` and does not mutate geometry or persist configuration.
 - Verify standalone `/ho-restore-01-preview.html` loads without project runtime; API validation is explicitly unavailable in standalone mode.
+
+## HO-RESTORE-01 CI revalidation record (2026-12-18)
+
+- PR #20 governance metadata was corrected to use the required `## Chapter`, `## Scope`, `## Validation` and `## Merge decision` headings, with the final Preview URL on its own `Preview URL:` line.
+- GitHub Actions run #84 failed at the governance metadata step because its original `pull_request` event payload still contained the pre-correction PR body. Re-running that workflow attempt reused the original event payload and therefore did not validate the corrected PR description.
+- The corrected PR body must be evaluated by a new `pull_request` synchronize event. The new run is the authoritative governance result; run #84 is retained as historical evidence only.
+- Do not interpret a successful Vercel deployment as CI validation. Build, unit, local browser E2E and live Preview E2E are PASS only when their respective steps complete successfully.
+- Production remains unchanged and is not part of this revalidation.
