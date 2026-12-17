@@ -120,7 +120,7 @@ The required root documents are present: README.md, ARCHITECTURE.md, ROADMAP.md,
 
 Implementation is merged. Sandbox catalogue governance is present and the draft seed is retained. Manufacturer compatibility, product revision, CAD geometry, asset rights and authenticated administrator UAT remain evidence/release gates. These are not treated as blockers to contract-first HO-AI-01 work, but they continue to block manufacturer-certified recommendations, geometry claims and publication.
 
-## HO-3D-01 implementation chapter
+## HO-VOICE-01: SVG Reactive Voice Interface (in progress)\n\n- Dedicated `/voice` route for a reactive SVG voice interface.\n- SVG paths and five vertical bars respond to live microphone amplitude and low/high frequency bands.\n- GSAP entrance and orbit choreography; reuse existing dependencies.\n- Browser microphone processing is local-only. No audio upload or LiveKit credentials are introduced.\n- LiveKit room/agent state integration remains a contract until secure server-issued access tokens and agent provisioning exist.\n- Standalone preview: `/ho-voice-01-preview.html`.\n\n## HO-3D-01 implementation chapter
 
 **Status:** implementation branch created from main; full UI/UX and demo geometry scope approved.
 

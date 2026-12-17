@@ -187,3 +187,4 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added local visual finish presets, speech-to-text enhancement and read-only Sandbox design simulation integration.
 - Added explicit protected-geometry guardrails, unit tests and standalone HTML Preview.
 - No database migration, Production write, renderer worker or CAD asset upload.
+\n\n## Unreleased\n\n### HO-VOICE-01\n- Add reactive SVG voice visualizer route with local microphone analysis, demo signal mode, state indicators and responsive controls.\n- Add standalone HTML preview. No LiveKit room is joined and no audio is uploaded.\n
