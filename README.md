@@ -152,4 +152,8 @@ HO-3D-01 adds the interactive /studio workspace. The UI uses Motion for React fo
 The scene is explicitly illustrative and is not manufacturer CAD. Material swatches are local visual presets only. No configuration persistence, catalogue writes, renderer jobs or production mutations are enabled. Design review calls the existing Sandbox-only deterministic simulation endpoint; human approval remains in the existing AI Design Agent workflow at /design-agent.
 
 The microphone feature uses browser speech recognition only after an explicit user action. The browser may request microphone permission. No audio is uploaded by the Studio UI.
-\n\n## Voice Architect AI\n\nThe `/voice` route provides a real-time SVG audio visualizer using the existing GSAP dependency and browser Web Audio APIs. A standalone visual preview is available at `/ho-voice-01-preview.html`. Microphone data is processed locally; the route does not connect to a LiveKit room or upload audio.\n
+
+
+## Voice Architect AI
+
+The `/voice` route provides a real-time SVG audio visualizer using the existing GSAP dependency and browser Web Audio APIs. A standalone visual preview is available at `/ho-voice-01-preview.html`. Microphone data is processed locally; the route does not connect to a LiveKit room or upload audio.

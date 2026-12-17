@@ -14,7 +14,8 @@ PREVIEWS = [
     ROOT / "preview" / "ho-prod-01-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-prod-01-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-sec-02-preview.html",
-    ROOT / "apps" / "web" / "public" / "ho-3d-01-preview.html",\n    ROOT / "apps" / "web" / "public" / "ho-voice-01-preview.html",
+    ROOT / "apps" / "web" / "public" / "ho-3d-01-preview.html",
+    ROOT / "apps" / "web" / "public" / "ho-voice-01-preview.html",
 ]
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
@@ -114,7 +115,8 @@ def main():
             errors.append(f"Required file missing: {relative_path}")
 
     if errors:
-        print("\n".join(f"FAIL: {error}" for error in errors))
+        print("
+".join(f"FAIL: {error}" for error in errors))
         return 1
     print("PASS: standalone previews, governance controls, application source, tests and required documentation")
     return 0

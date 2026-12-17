@@ -85,4 +85,8 @@ The provider uses the OpenAI Responses API with strict JSON Schema structured ou
 ## HO-3D-01 integration
 
 No new API endpoints are introduced. The Studio can submit a user-authored request to the existing POST /api/v1/design/proposals/simulate Sandbox-only endpoint. This path is deterministic, read-only and non-persistent. It does not call an AI provider, create a proposal record or approve a configuration. Live generation and human decisions remain in the existing AI Design Agent endpoints and require the established authentication, tenant, CSRF and role controls.
-\n\n## HO-VOICE-01\n\nNo HTTP API is added. The visualizer uses `navigator.mediaDevices.getUserMedia` after an explicit user action and performs analysis locally with `AudioContext` and `AnalyserNode`. An optional UI event contract is exposed: `window.dispatchEvent(new CustomEvent('hushoffice:voice-state', { detail: { state: 'idle' | 'listening' | 'processing' | 'speaking' | 'error' } }))`. This is presentation-only, not an authenticated agent connection. LiveKit access-token issuance and agent dispatch are deferred; browser clients must never receive API secrets or self-mint room credentials.\n
+
+
+## HO-VOICE-01
+
+No HTTP API is added. The visualizer uses `navigator.mediaDevices.getUserMedia` after an explicit user action and performs analysis locally with `AudioContext` and `AnalyserNode`. An optional UI event contract is exposed: `window.dispatchEvent(new CustomEvent('hushoffice:voice-state', { detail: { state: 'idle' | 'listening' | 'processing' | 'speaking' | 'error' } }))`. This is presentation-only, not an authenticated agent connection. LiveKit access-token issuance and agent dispatch are deferred; browser clients must never receive API secrets or self-mint room credentials.
