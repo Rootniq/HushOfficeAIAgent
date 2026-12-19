@@ -161,3 +161,8 @@ The microphone feature uses browser speech recognition only after an explicit us
 - Requests use the existing Sandbox-only design proposal simulation endpoint. No raw audio upload, persistent configuration or geometry mutation is introduced.
 - Continue to the existing `/studio` React Three Fiber workspace after review.
 - Standalone preview: `/ho-restore-01-preview.html`.
+
+
+## HO-VOICE-02: Unified Reactive Voice Architect
+
+The `/voice` route combines browser speech recognition, text fallback, optional speech synthesis and a local reactive audio visualizer. The five-bar HushOffice identity is implemented with HTML elements and CSS transforms, not SVG. Web Audio API analyzes microphone input only after an explicit user action. A synthetic demo works without microphone access. Audio is not uploaded and no LiveKit room or agent connection is created. The standalone preview is `/ho-voice-02-preview.html`.

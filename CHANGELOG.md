@@ -195,3 +195,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added browser speech recognition with text fallback, transcript/status states, speech synthesis feedback and Sandbox proposal simulation handoff.
 - Added standalone `/ho-restore-01-preview.html`.
 - No database migrations, Production writes, geometry mutation or external audio transport.
+
+
+## Unreleased
+
+### HO-VOICE-02
+- Integrate local reactive audio analysis into the existing Voice Architect using five HTML bars and CSS transforms, without SVG.
+- Retain browser dictation, text fallback, optional speech synthesis and Sandbox text simulation.
+- Add synthetic signal demo, signal metrics, microphone cleanup, keyboard focus styling, reduced-motion handling, E2E coverage and standalone HTML Preview.
+- No new API, database migration, audio upload, LiveKit connection or Production mutation.

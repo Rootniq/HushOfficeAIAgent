@@ -108,3 +108,15 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [ ] Run live Sandbox Preview E2E and confirm simulation error/success states.
 - [ ] Obtain provider credentials and approve a separate live-agent transport design before enabling realtime conversations.
 - [ ] Obtain manufacturer CAD bytes, rights evidence, coordinate/unit metadata and geometry validation before manufacturer-accurate models.
+
+
+## HO-VOICE-02
+
+- [x] Preserve PR #20 Voice Architect as the base implementation.
+- [x] Integrate local Web Audio analysis and synthetic demo behavior without the SVG implementation from PR #19.
+- [x] Keep the five-bar visual identity as native HTML elements.
+- [x] Add signal metrics, microphone cleanup and reduced-motion behavior.
+- [x] Add standalone HTML Preview and E2E assertions.
+- [x] Reconcile technical and user documentation.
+- [ ] Complete GitHub Actions and Vercel Preview validation.
+- [ ] Complete browser visual/UAT review before merge.

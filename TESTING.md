@@ -181,3 +181,14 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - The corrected PR body must be evaluated by a new `pull_request` synchronize event. The new run is the authoritative governance result; run #84 is retained as historical evidence only.
 - Do not interpret a successful Vercel deployment as CI validation. Build, unit, local browser E2E and live Preview E2E are PASS only when their respective steps complete successfully.
 - Production remains unchanged and is not part of this revalidation.
+
+
+## HO-VOICE-02 validation
+
+- Verify `/voice` renders exactly five native visualizer bars and no SVG element.
+- Verify synthetic demo mode updates the five bars and signal metrics without requesting microphone access.
+- Verify microphone permission is requested only after explicit activation and that Stop/reset/unmount stops media tracks and animation frames.
+- Verify unsupported microphone/Web Audio APIs and permission denial return a usable text workflow.
+- Verify the prompt textarea has a visible keyboard focus indicator and reduced-motion disables bar transforms and CSS motion.
+- Verify the standalone `/ho-voice-02-preview.html` works without Next.js and does not call API endpoints.
+- Do not claim LiveKit, agent audio, audio upload or Production behavior is tested.
