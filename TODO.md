@@ -100,3 +100,23 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [ ] Complete CI, final Vercel Preview browser validation and visual review.
 - [ ] Obtain manufacturer CAD, geometry validation and asset-rights evidence before any certified geometry or publication.
 - [ ] Plan isolated renderer worker only in HO-RENDER-01.
+
+
+## HO-RESTORE-01 follow-up gates
+
+- [ ] Validate browser speech recognition and speech synthesis across supported Chromium browsers and mobile devices.
+- [ ] Run live Sandbox Preview E2E and confirm simulation error/success states.
+- [ ] Obtain provider credentials and approve a separate live-agent transport design before enabling realtime conversations.
+- [ ] Obtain manufacturer CAD bytes, rights evidence, coordinate/unit metadata and geometry validation before manufacturer-accurate models.
+
+
+## HO-VOICE-02
+
+- [x] Preserve PR #20 Voice Architect as the base implementation.
+- [x] Integrate local Web Audio analysis and synthetic demo behavior without the SVG implementation from PR #19.
+- [x] Keep the five-bar visual identity as native HTML elements.
+- [x] Add signal metrics, microphone cleanup and reduced-motion behavior.
+- [x] Add standalone HTML Preview and E2E assertions.
+- [x] Reconcile technical and user documentation.
+- [ ] Complete GitHub Actions and Vercel Preview validation.
+- [ ] Complete browser visual/UAT review before merge.
