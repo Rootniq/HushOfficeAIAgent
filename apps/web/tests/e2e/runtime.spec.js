@@ -226,7 +226,7 @@ test("HO-RESTORE-01 Voice Architect restores the five-bar HushOffice entry and t
  const response=await page.goto("/voice");expect(response?.status()).toBe(200);
  await expect(page.getByText("HUSHOFFICE VOICE ARCHITECT AI")).toBeVisible();
  await expect(page.getByText("hushoffice",{exact:true})).toBeVisible();
- await expect(page.locator('[aria-label="Hushoffice voice synthesizer logo"] span')).toHaveCount(5);
+ await expect(page.getByTestId("voice-bar")).toHaveCount(5);
  await expect(page.getByRole("link",{name:/Przejdź bezpośrednio do Studia 3D/})).toHaveAttribute("href","/studio");
  await page.getByLabel("LUB WPISZ POLECENIE").fill("Spokojna budka z naturalnym dębem");
  await expect(page.getByRole("button",{name:"Waliduj polecenie"})).toBeEnabled();
@@ -247,7 +247,7 @@ test("HO-VOICE-02 demo animates native bars and exposes signal metrics",async({p
  const firstBar=page.getByTestId("voice-bar").nth(0);
  const initial=await firstBar.evaluate(node=>getComputedStyle(node).transform);
  await page.getByRole("button",{name:"Demo sygnału"}).click();
- await expect(page.getByText(/Tryb demonstracyjny/)).toBeVisible();
+ await expect(page.getByText("Tryb demonstracyjny",{exact:true})).toBeVisible();
  await page.waitForTimeout(450);
  const updated=await firstBar.evaluate(node=>getComputedStyle(node).transform);
  expect(updated).not.toBe(initial);
