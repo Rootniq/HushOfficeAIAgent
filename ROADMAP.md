@@ -188,3 +188,14 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 - Apply official HushOffice 2026 RGB palette across dashboard, Studio, Voice Architect, Design Agent, workspace and standalone previews.
 - Preserve 3D product finish swatches and semantic status meaning.
 - Deliver contrast and responsive visual checks; update documentation.
+
+
+## HO-AI-VISUAL-01: Source-grounded AI visual workflow (ACTIVE, 2026-12-21)
+
+- Source of truth: client-supplied CAD/DWG/3DS/MAX/RFA/ADSKLIB/GLB and product references recorded in `ASSET_SOURCE_INVENTORY.md` and `ASSET_REGISTER.md`. Synthetic product geometry is not acceptable.
+- Existing React Three Fiber renderer and Voice Architect remain. No renderer rewrite, worker, queue or additional service is approved.
+- Private Neon Sandbox Object Storage is the target for original source assets. GitHub stores metadata/hashes only. Production remains unchanged.
+- Current branch: `ho-ai-visual-01/voice-geometry-image-flow`.
+- Current gate: source inventory and hash manifest prepared; binary upload and read-after-write verification remain blocked by missing binary upload capability in the connected Neon tool and failed storage endpoint DNS from the execution runtime.
+- Next: complete private binary transfer; validate CAD/GLB correspondence and units; connect actual GLB assets to the existing renderer; integrate server-side image generation using real references; test with provider mocks; update standalone Preview and run one Vercel Preview validation.
+- Exit criteria: no synthetic product geometry in the customer path; model selection backed by validated source mapping; private asset fetch works; generated image is a presentation output, not proof of dimensional certification; no paid provider calls in automated tests.

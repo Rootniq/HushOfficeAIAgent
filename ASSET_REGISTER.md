@@ -57,3 +57,8 @@ Inspection covered GLB header, declared file length and embedded glTF JSON metad
 - DIMENSIONS_NOT_VERIFIED: no independent proof of units, coordinate axes, origin, model scale or dimensional fidelity.
 - MANUFACTURER_CERTIFIED: not assigned by this increment.
 - pCon API/automation rights are not inferred from GLB authorization.
+
+
+## HO-AI-VISUAL-01 supplied source expansion (2026-12-21)
+
+See `ASSET_SOURCE_INVENTORY.md` for the supplied archive inventory and key technical file hashes. The conversation includes three direct GLBs, S Revit/3ds Max/material libraries, M and Work DWG drawings, three 3DS archives and product/brand references. No original binary was uploaded to GitHub. All files remain pending private Neon Sandbox import and CAD validation. Generic `geometry.3ds` names are not mapped to S/M/L without verification.

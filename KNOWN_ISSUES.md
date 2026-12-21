@@ -123,3 +123,8 @@ PR #15 corrected the environment-aware Production E2E assertion and the catalogu
 
 
 - The first HO-ASSET-REGISTRY-02-R1 correction left one destination-lane selector ambiguous because another synthetic record already occupied Weryfikacja. The assertion is now scoped by the moved record ID; final validation is pending.
+
+
+## HO-AI-VISUAL-01: binary source transfer pending
+
+The supplied CAD/DWG/3DS/MAX/RFA/ADSKLIB/GLB inventory and hashes are recorded in `ASSET_SOURCE_INVENTORY.md`. Neon Sandbox bucket `hushoffice-cad-assets` exists, but object listing was empty at last check. The connected Neon tools expose presigned URL creation but not a raw binary upload operation. The execution runtime previously failed DNS resolution for the Neon storage endpoint. No asset may be treated as imported, validated or renderer-connected until a successful upload and read-after-write hash check. Do not fall back to Vercel Blob, public GitHub binaries, synthetic geometry or a new worker/service.
