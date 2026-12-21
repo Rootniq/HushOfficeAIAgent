@@ -78,3 +78,13 @@ Open /studio to inspect the illustrative Hushfree M concept scene. Drag to orbit
 The scene is not manufacturer CAD. Finish presets are not orderable catalogue options. Structural geometry and dimensions cannot be changed. Use the Design Intelligence prompt to request a deterministic Sandbox review; the result is evidence for review, not an approved configuration. Continue to /design-agent for the established AI proposal and human approval workflow.
 
 Microphone dictation is optional and requires a click plus browser permission. Text entry remains available at all times. Studio changes are not saved.
+
+
+## Voice Architect (`/voice`)
+
+Use the microphone button to dictate a product or workspace request. Browser permission may be requested. If speech recognition is unavailable or denied, enter the request in the text field. Choose the language, then validate the request. The result is a Sandbox simulation, not an order, saved configuration or approval. Use **Otwórz wynik w 3D** to continue in the existing Studio. The browser may speak the simulation summary when speech synthesis is available. The standalone preview is `/ho-restore-01-preview.html` and does not submit API requests.
+
+
+## Voice Architect, reactive visualizer
+
+Open `/voice`. Use **Rozpocznij dyktowanie** for browser speech recognition or type a request into the text field. Use **Analiza mikrofonu** to visualize live microphone input locally, or **Demo sygnału** to test the five-bar animation without granting microphone access. Stop microphone analysis when finished. The signal metrics show overall, low and high frequency levels. **Waliduj polecenie** submits text only to the Sandbox simulation. No audio is uploaded and the screen is not a live AI agent conversation. The standalone Preview is `/ho-voice-02-preview.html`.

@@ -47,3 +47,8 @@ Implemented in this increment:
 - Sandbox-only deterministic read-only simulation and standalone Preview.
 
 Not implemented in HO-AI-01: interactive 3D viewport, scene mutation, CAD ingestion, rendering worker, manufacturer-certified geometry, asset approval or publication. These remain HO-3D-01 / HO-RENDER-01 scope. Live provider and OIDC configuration are deferred activation tasks.
+
+
+## HO-RESTORE-01 voice entry
+
+The user may enter through `/voice`, speak or type a request, review the transcript, and explicitly submit it to the existing Sandbox simulation endpoint. A returned result may be continued in `/studio`; the existing AI Design Agent and human approval queue remain authoritative. Voice input is not a direct geometry command and does not write catalogue or configuration state.

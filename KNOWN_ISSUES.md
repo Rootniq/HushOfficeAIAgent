@@ -86,3 +86,19 @@ PR #15 corrected the environment-aware Production E2E assertion and the catalogu
 - Live AI generation and authenticated approval remain subject to the existing OpenAI/OIDC configuration and Sandbox UAT gates.
 - Browser speech recognition depends on browser support and explicit microphone permission. Text entry is the supported fallback.
 - The detailed runtime observability window remains constrained by the Vercel Hobby retention policy.
+
+
+## HO-RESTORE-01 known limitations
+
+- Browser speech recognition availability and language quality vary by browser, operating system and microphone permission. Text entry is the fallback.
+- Browser speech synthesis voices and quality vary by device. Spoken output is non-essential.
+- Proposal simulation depends on the existing Sandbox endpoint and configured services. No live AI agent session or audio streaming is implemented.
+- The 3D scene remains illustrative procedural geometry, not manufacturer CAD.
+
+
+## HO-VOICE-02 limitations
+
+- Browser microphone access requires a secure context and explicit permission. Unsupported APIs or denied permission must leave text entry usable.
+- Speech recognition and speech synthesis availability and language quality vary by browser and operating system.
+- Audio analysis is local-only and is not an AI agent connection. LiveKit transport, server-issued tokens, raw audio upload and persistence are not implemented.
+- Reduced-motion preference disables continuous bar transforms; signal metrics remain available.

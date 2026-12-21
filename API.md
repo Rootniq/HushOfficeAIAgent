@@ -85,3 +85,13 @@ The provider uses the OpenAI Responses API with strict JSON Schema structured ou
 ## HO-3D-01 integration
 
 No new API endpoints are introduced. The Studio can submit a user-authored request to the existing POST /api/v1/design/proposals/simulate Sandbox-only endpoint. This path is deterministic, read-only and non-persistent. It does not call an AI provider, create a proposal record or approve a configuration. Live generation and human decisions remain in the existing AI Design Agent endpoints and require the established authentication, tenant, CSRF and role controls.
+
+
+## HO-RESTORE-01 voice interaction
+
+The `/voice` client route calls the existing `POST /api/v1/design/proposals/simulate` endpoint with `{ prompt, locale }`. It does not introduce a new API route or persistence contract. The endpoint remains Sandbox-only and its validation result does not constitute approval. Browser microphone recognition and speech synthesis are local browser capabilities; audio is not uploaded by this feature.
+
+
+## HO-VOICE-02
+
+No HTTP API is added. Microphone analysis is local to the browser through `getUserMedia`, `AudioContext` and `AnalyserNode`. Speech recognition and optional speech synthesis use browser APIs. Only a user-submitted text prompt reaches the existing Sandbox-only `POST /api/v1/design/proposals/simulate` endpoint. Raw audio is not sent to the server.

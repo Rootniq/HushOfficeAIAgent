@@ -220,3 +220,45 @@ test("HO-3D-01 workspace remains usable on mobile",async({page})=>{
  await expect(page.getByRole("heading",{name:"Design your workspace."})).toBeVisible();
  await expect(page.locator(".studio-reveal").first()).toBeVisible();
 });
+
+
+test("HO-RESTORE-01 Voice Architect restores the five-bar HushOffice entry and text workflow",async({page})=>{
+ const response=await page.goto("/voice");expect(response?.status()).toBe(200);
+ await expect(page.getByText("HUSHOFFICE VOICE ARCHITECT AI")).toBeVisible();
+ await expect(page.getByText("hushoffice",{exact:true})).toBeVisible();
+ await expect(page.getByTestId("voice-bar")).toHaveCount(5);
+ await expect(page.getByRole("link",{name:/Przejdź bezpośrednio do Studia 3D/})).toHaveAttribute("href","/studio");
+ await page.getByLabel("LUB WPISZ POLECENIE").fill("Spokojna budka z naturalnym dębem");
+ await expect(page.getByRole("button",{name:"Waliduj polecenie"})).toBeEnabled();
+ await expect(page.getByText(/Rozpoznawanie i synteza mowy działają w przeglądarce/)).toBeVisible();
+});
+
+test("HO-VOICE-02 uses five native bars and has no SVG visualizer",async({page})=>{
+ const response=await page.goto("/voice");expect(response?.status()).toBe(200);
+ await expect(page.getByText("HUSHOFFICE VOICE ARCHITECT AI")).toBeVisible();
+ await expect(page.getByTestId("voice-bar")).toHaveCount(5);
+ await expect(page.locator("svg")).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Demo sygnału"})).toBeVisible();
+ await expect(page.getByLabel("LUB WPISZ POLECENIE")).toBeVisible();
+});
+
+test("HO-VOICE-02 demo animates native bars and exposes signal metrics",async({page})=>{
+ await page.goto("/voice");
+ const firstBar=page.getByTestId("voice-bar").nth(0);
+ const initial=await firstBar.evaluate(node=>getComputedStyle(node).transform);
+ await page.getByRole("button",{name:"Demo sygnału"}).click();
+ await expect(page.getByText("Tryb demonstracyjny",{exact:true})).toBeVisible();
+ await page.waitForTimeout(450);
+ const updated=await firstBar.evaluate(node=>getComputedStyle(node).transform);
+ expect(updated).not.toBe(initial);
+ await expect(page.getByLabel("Metryki sygnału audio")).toBeVisible();
+});
+
+test("HO-VOICE-02 textarea has a visible keyboard focus treatment",async({page})=>{
+ await page.goto("/voice");
+ const prompt=page.getByLabel("LUB WPISZ POLECENIE");
+ await prompt.focus();
+ await expect(prompt).toBeFocused();
+ const outline=await prompt.evaluate(node=>getComputedStyle(node).outlineStyle);
+ expect(outline).not.toBe("none");
+});
