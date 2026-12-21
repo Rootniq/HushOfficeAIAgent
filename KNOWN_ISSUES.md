@@ -120,3 +120,6 @@ PR #15 corrected the environment-aware Production E2E assertion and the catalogu
 - Historical CI run #95 exposed two stale/ambiguous Playwright assertions. The test corrections are committed in HO-ASSET-REGISTRY-02-R1.
 - The corrected assertions do not change product behavior: they follow the existing Inbox navigation and scope the Preview title to its unique Kanban lane.
 - Closure is pending a fresh governance event, local E2E, Vercel Preview E2E and current Preview verification.
+
+
+- The first HO-ASSET-REGISTRY-02-R1 correction left one destination-lane selector ambiguous because another synthetic record already occupied Weryfikacja. The assertion is now scoped by the moved record ID; final validation is pending.

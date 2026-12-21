@@ -293,5 +293,6 @@ test("HO-ASSET-REGISTRY-02 standalone HTML preview serves registry and local wor
  await page.reload();
  await page.getByRole("button",{name:"Kanban Workspace"}).click();
  const reviewLane=page.locator(".lane[aria-label='Weryfikacja']");
- await expect(reviewLane.locator(".task-title strong")).toHaveText("Spotkania i wideokonferencje");
+ const movedCard=reviewLane.locator(".task").filter({hasText:"DEMO-1042"});
+ await expect(movedCard.locator(".task-title strong")).toHaveText("Spotkania i wideokonferencje");
 });

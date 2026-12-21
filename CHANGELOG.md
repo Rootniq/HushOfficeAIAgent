@@ -221,3 +221,7 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Scoped standalone HTML Preview assertions to unique Kanban lanes and card-title elements to eliminate strict-mode ambiguity.
 - Kept the application UI, renderer, API, database schema and Production state unchanged.
 - Refreshed CI validation evidence against the final Vercel Preview; results pending.
+
+
+### HO-ASSET-REGISTRY-02-R1 follow-up
+- Scoped the moved Kanban card assertion by its synthetic record ID after CI identified another valid card in the destination lane.

@@ -178,3 +178,7 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 - Scoped standalone Preview assertions to unique Kanban lane/card-title elements.
 - No application behavior, UI, renderer, API, database or Production changes.
 - Merge remains NO-GO until the new GitHub Actions run and live Vercel Sandbox Preview E2E pass.
+
+
+### HO-ASSET-REGISTRY-02-R1 follow-up
+- Final E2E refinement scopes the destination-lane assertion to the moved DEMO-1042 card; CI closure remains pending.
