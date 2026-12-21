@@ -84,7 +84,7 @@ jobs:
               "apps/web/src/components/health-panel.js",
               "apps/web/src/components/workspace-kiosk.js", "apps/web/src/components/auth-gate.js",
               "apps/web/public/ho-base-02-preview.html", "apps/web/public/ho-sec-02-preview.html", "apps/web/public/ho-prod-01-preview.html",
-              "apps/web/public/ho-ai-01-preview.html", "apps/web/public/ho-3d-01-preview.html", "apps/web/public/ho-restore-01-preview.html", "apps/web/public/ho-voice-02-preview.html", "apps/web/public/ho-asset-registry-02-preview.html", "apps/web/public/asset-registry-manifest.json",
+              "apps/web/public/ho-ai-01-preview.html", "apps/web/public/ho-3d-01-preview.html", "apps/web/public/ho-restore-01-preview.html", "apps/web/public/ho-voice-02-preview.html", "apps/web/public/ho-asset-registry-02-preview.html", "apps/web/public/ho-brand-01-preview.html", "apps/web/public/asset-registry-manifest.json",
               "apps/web/src/lib/runtime-config.js",
               "apps/web/src/lib/runtime-config.test.js",
               "apps/web/src/lib/server/database.js",
