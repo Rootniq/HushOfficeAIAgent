@@ -168,3 +168,13 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 - Persist PoC board state and consultant notes locally; no login or customer API.
 - Deliver a self-contained HTML preview with JSON import/export and update technical/user documentation and tests.
 - Geometry status remains structural-only until units, transform conventions and dimensions are compared against authoritative drawings.
+
+
+## HO-ASSET-REGISTRY-02-R1: CI & Preview Validation Closure
+
+**Status:** implementation correction committed; final CI and live Preview validation pending.
+
+- Corrected the legacy consultant workspace E2E path to match the current Inbox/session-detail control.
+- Scoped standalone Preview assertions to unique Kanban lane/card-title elements.
+- No application behavior, UI, renderer, API, database or Production changes.
+- Merge remains NO-GO until the new GitHub Actions run and live Vercel Sandbox Preview E2E pass.

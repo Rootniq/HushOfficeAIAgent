@@ -213,3 +213,11 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Extended the existing consultant workspace with Kanban lanes while retaining Inbox and session details.
 - Added local browser persistence and a standalone HTML PoC with JSON import/export; no login, API persistence, Neon migration or Production mutation.
 - Added the dedicated asset registry/workspace HTML Preview and validation coverage.
+
+
+## HO-ASSET-REGISTRY-02-R1 (validation correction)
+
+- Corrected the consultant workspace E2E path to use the current Inbox and session-detail navigation.
+- Scoped standalone HTML Preview assertions to unique Kanban lanes and card-title elements to eliminate strict-mode ambiguity.
+- Kept the application UI, renderer, API, database schema and Production state unchanged.
+- Refreshed CI validation evidence against the final Vercel Preview; results pending.

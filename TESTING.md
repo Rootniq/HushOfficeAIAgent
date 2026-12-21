@@ -202,3 +202,11 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - Security: assert no customer/session API writes, no secrets, no GLB/CAD bytes committed, no Neon writes or Production migrations.
 - Geometry: current evidence is limited to GLB container/header and embedded glTF JSON structural inspection. Units, axes, origin, scale, mesh bounds and dimensions remain NOT_VERIFIED.
 - Live Preview and full CI status are pending until the increment PR is opened and deployment validates.
+
+
+## HO-ASSET-REGISTRY-02-R1 CI correction (2026-12-21)
+
+- Updated the consultant workspace E2E scenario to open the existing `Inbox i szczegóły` view explicitly. The previous assertion clicked the Handoff status filter and incorrectly expected that action to open a session detail.
+- Scoped standalone Preview assertions to the Handoff and Weryfikacja lanes and the card title element. The previous global text locator matched the same title in multiple rendered areas and failed Playwright strict mode.
+- The PR governance validator requires a standalone `Preview URL: https://...` line in the PR body. Run #94 is retained as historical evidence; final validation must use a new pull_request event after the final Preview URL is current.
+- Final local and live Preview E2E outcomes remain pending until the corrected commit and current Vercel Preview have been validated.

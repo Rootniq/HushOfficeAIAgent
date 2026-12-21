@@ -112,3 +112,11 @@ PR #15 corrected the environment-aware Production E2E assertion and the catalogu
 - The standalone Preview supports JSON import/export to transfer state manually. A local `file://` HTML page does not directly consume protected application APIs.
 - Private object storage, server-side binary intake/scanning and renderer worker remain separate infrastructure work.
 - pCon API/automation and export rights are not inferred from the client's approval of supplied project files.
+
+
+## HO-ASSET-REGISTRY-02-R1 validation status
+
+- Historical CI run #94 failed because the governance check evaluated a PR event payload without the final Preview URL line.
+- Historical CI run #95 exposed two stale/ambiguous Playwright assertions. The test corrections are committed in HO-ASSET-REGISTRY-02-R1.
+- The corrected assertions do not change product behavior: they follow the existing Inbox navigation and scope the Preview title to its unique Kanban lane.
+- Closure is pending a fresh governance event, local E2E, Vercel Preview E2E and current Preview verification.
