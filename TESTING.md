@@ -217,3 +217,10 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - The first corrected run confirmed the Inbox test and initial Handoff lane selector pass. It then exposed a second strict-mode ambiguity because the Weryfikacja lane already contains DEMO-1041.
 - The moved-card assertion now scopes to the unique card containing DEMO-1042 before checking its title. Product behavior is unchanged.
 - Final CI closure remains pending.
+
+
+## HO-BRAND-01 visual validation
+- Check primary buttons, active navigation, links and focus states use the official Dark Blue palette.
+- Check secondary emphasis uses official Dark Red without replacing success/warning/error semantics.
+- Check Dashboard, Studio, Voice Architect, Design Agent, Workspace and standalone previews at desktop and mobile breakpoints.
+- Verify product finish swatches remain unchanged and keyboard focus remains visible.

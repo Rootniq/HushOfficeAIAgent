@@ -182,3 +182,9 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 
 ### HO-ASSET-REGISTRY-02-R1 follow-up
 - Final E2E refinement scopes the destination-lane assertion to the moved DEMO-1042 card; CI closure remains pending.
+
+
+## HO-BRAND-01: HushOffice Brand Identity Integration
+- Apply official HushOffice 2026 RGB palette across dashboard, Studio, Voice Architect, Design Agent, workspace and standalone previews.
+- Preserve 3D product finish swatches and semantic status meaning.
+- Deliver contrast and responsive visual checks; update documentation.

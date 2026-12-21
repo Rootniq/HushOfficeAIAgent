@@ -104,3 +104,7 @@ Consequences: Provider and OIDC secrets can be configured later without changing
 - Extend the existing `/workspace` consultant workflow with Kanban while preserving Inbox and details. Persist PoC state locally only; no login, API persistence, Neon change or customer data.
 - Use standalone HTML with localStorage and JSON import/export for `file://` use. Do not embed API keys or depend on cross-origin API access.
 - No database migration, Production write, renderer rebuild or new workflow service.
+
+
+## ADR: HO-BRAND-01 official brand palette
+**Decision:** Use the official HushOffice 2026 RGB logo colors as the UI foundation: Dark Blue `#0F3C64` and Dark Red `#643137`, with white/black and neutral surfaces. Blue is primary; red is secondary. **Rationale:** Directly sourced from the supplied RGB SVG identity assets. **Constraints:** Preserve product material colors and status semantics; do not recolor the 3D model's real finish swatches.
