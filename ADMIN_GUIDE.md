@@ -66,3 +66,10 @@ The rate limit is 15 live proposal requests per user per hour. The deterministic
 The Studio route is a demo presentation layer. It does not require new environment variables, database grants, migrations, storage buckets or renderer services. Keep the existing Sandbox/Production environment separation. The Studio uses the existing Sandbox simulation endpoint and must not be used to approve or publish a product configuration.
 
 The WebGL scene is illustrative. Do not remove its non-CAD disclaimer or expose manufacturer certification claims until authoritative geometry, revision, compatibility and rights evidence has been approved. The same-origin microphone permission is limited to browser speech input and does not enable camera access.
+
+
+## HO-ASSET-REGISTRY-02 personal workspace
+
+The `/workspace` route keeps the existing Inbox and session-detail experience and adds a four-lane Kanban board: Handoff, Weryfikacja, W toku and Zakończone. Use the card actions or the status selector in session details to move a synthetic record. Notes and status changes persist only in this browser profile through localStorage. They are not written to Neon or delivered to another staff member.
+
+The standalone `/ho-asset-registry-02-preview.html` works without login or the application runtime. Use **Eksportuj JSON** to download the local board state and **Importuj JSON** to restore it in another browser. The asset registry shows the S/M/L GLB manifest and the client's project-use authorization. Geometry dimensions, units and scale remain unverified. Do not enter real customer information.

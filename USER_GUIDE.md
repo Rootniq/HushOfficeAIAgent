@@ -88,3 +88,10 @@ Use the microphone button to dictate a product or workspace request. Browser per
 ## Voice Architect, reactive visualizer
 
 Open `/voice`. Use **Rozpocznij dyktowanie** for browser speech recognition or type a request into the text field. Use **Analiza mikrofonu** to visualize live microphone input locally, or **Demo sygnału** to test the five-bar animation without granting microphone access. Stop microphone analysis when finished. The signal metrics show overall, low and high frequency levels. **Waliduj polecenie** submits text only to the Sandbox simulation. No audio is uploaded and the screen is not a live AI agent conversation. The standalone Preview is `/ho-voice-02-preview.html`.
+
+
+## HO-ASSET-REGISTRY-02 personal workspace
+
+Open `/workspace` and select **Kanban** to see Handoff, Weryfikacja, W toku and Zakończone. Use each card's move buttons to change its lane. Select **Szczegóły** to open the existing Inbox/session detail workflow, update status with the selector and add a local consultant note. The page saves synthetic status and notes in localStorage in the current browser profile. It does not create an account, send data to the server or save to Neon.
+
+Open `/ho-asset-registry-02-preview.html` for the standalone demo. The file works offline and can be opened directly from disk. Changes are local to the browser. Use **Eksportuj JSON** to move state to another browser and **Importuj JSON** to restore it. The asset registry lists HushFree S/M/L file metadata and SHA-256 values; it does not embed the original GLB/CAD binaries. Rights are client-confirmed for project use. Technical dimensions and scale are not yet verified.

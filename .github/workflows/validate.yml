@@ -2,6 +2,7 @@ name: HushOffice validation
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
   push:
     branches: [main]
@@ -31,7 +32,7 @@ jobs:
               "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
               "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
               "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
-              "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
+              "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md", "ASSET_REGISTER.md", "CONFIGURATOR_WORKFLOW.md", "PRODUCT_PROFILE_HUSHFREE_M.md",
               "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md", "GOVERNANCE.md",
               "preview/index.html", "preview/environment.html", "preview/database.html",
               "preview/security.html", "preview/runtime.html", "preview/testing.html",
@@ -83,7 +84,7 @@ jobs:
               "apps/web/src/components/health-panel.js",
               "apps/web/src/components/workspace-kiosk.js", "apps/web/src/components/auth-gate.js",
               "apps/web/public/ho-base-02-preview.html", "apps/web/public/ho-sec-02-preview.html", "apps/web/public/ho-prod-01-preview.html",
-              "apps/web/public/ho-ai-01-preview.html", "apps/web/public/ho-3d-01-preview.html", "apps/web/public/ho-restore-01-preview.html", "apps/web/public/ho-voice-02-preview.html",
+              "apps/web/public/ho-ai-01-preview.html", "apps/web/public/ho-3d-01-preview.html", "apps/web/public/ho-restore-01-preview.html", "apps/web/public/ho-voice-02-preview.html", "apps/web/public/ho-asset-registry-02-preview.html", "apps/web/public/asset-registry-manifest.json",
               "apps/web/src/lib/runtime-config.js",
               "apps/web/src/lib/runtime-config.test.js",
               "apps/web/src/lib/server/database.js",

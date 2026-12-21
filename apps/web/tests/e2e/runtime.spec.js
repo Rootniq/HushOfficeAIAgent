@@ -87,7 +87,7 @@ test("consultant workspace filters synthetic sessions and adds an ephemeral note
  await expect(page.locator(".ho-header-title")).toHaveText("Workspace konsultanta");
  await expect(page.getByRole("heading",{name:"Sesje i przekazania klientów."})).toBeVisible();
  await expect(page.getByText("TRYB DEMONSTRACYJNY")).toBeVisible();
- await page.getByRole("button",{name:"Handoff"}).click();
+ await page.getByRole("button",{name:"Inbox i szczegóły"}).click();
  await expect(page.getByRole("heading",{name:"DEMO-1042"})).toBeVisible();
  await page.getByLabel("Dodaj notatkę lokalną").fill("Potwierdzić wymagania.");
  await page.getByRole("button",{name:"Dodaj notatkę"}).click();
@@ -261,4 +261,38 @@ test("HO-VOICE-02 textarea has a visible keyboard focus treatment",async({page})
  await expect(prompt).toBeFocused();
  const outline=await prompt.evaluate(node=>getComputedStyle(node).outlineStyle);
  expect(outline).not.toBe("none");
+});
+
+test("HO-ASSET-REGISTRY-02 workspace moves cards and persists status plus notes locally",async({page})=>{
+ await page.goto("/workspace");
+ await expect(page.getByRole("region",{name:"Tablica Kanban"})).toBeVisible();
+ const card=page.locator(".ho-kanban-card").filter({hasText:"DEMO-1042"});
+ await expect(card).toBeVisible();
+ await card.getByRole("button",{name:"Przenieś →"}).click();
+ await expect(page.locator(".ho-kanban-column[aria-label='Weryfikacja']").getByText("DEMO-1042")).toBeVisible();
+ await page.reload();
+ await expect(page.locator(".ho-kanban-column[aria-label='Weryfikacja']").getByText("DEMO-1042")).toBeVisible();
+ await page.getByRole("button",{name:"Inbox i szczegóły"}).click();
+ await expect(page.getByRole("heading",{name:"DEMO-1042"})).toBeVisible();
+ await page.getByLabel("Dodaj notatkę lokalną").fill("Test notatki lokalnej.");
+ await page.getByRole("button",{name:"Dodaj notatkę"}).click();
+ await page.reload();
+ await page.getByRole("button",{name:"Inbox i szczegóły"}).click();
+ await expect(page.getByText("Test notatki lokalnej.")).toBeVisible();
+});
+test("HO-ASSET-REGISTRY-02 standalone HTML preview serves registry and local workspace",async({page})=>{
+ const response=await page.goto("/ho-asset-registry-02-preview.html");
+ expect(response?.status()).toBe(200);
+ await expect(page.getByRole("heading",{name:"HushFree S"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"HushFree M"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"HushFree L"})).toBeVisible();
+ await page.getByRole("button",{name:"Kanban Workspace"}).click();
+ const handoffLane=page.locator(".lane[aria-label='Handoff']");
+ await expect(handoffLane.locator(".task-title strong")).toHaveText("Spotkania i wideokonferencje");
+ await handoffLane.getByRole("button",{name:"Przenieś →"}).click();
+ await page.reload();
+ await page.getByRole("button",{name:"Kanban Workspace"}).click();
+ const reviewLane=page.locator(".lane[aria-label='Weryfikacja']");
+ const movedCard=reviewLane.locator(".task").filter({hasText:"DEMO-1042"});
+ await expect(movedCard.locator(".task-title strong")).toHaveText("Spotkania i wideokonferencje");
 });

@@ -80,3 +80,12 @@ Do not commit manufacturer CAD/3D originals, customer records, credentials, priv
 - Keep procedural geometry explicitly illustrative and protect manufacturer-defined interfaces.
 - Keep viewport and material controls ephemeral until a separately approved persistence chapter.
 - Maintain reduced-motion support, keyboard labels and responsive browser tests.
+
+
+## HO-ASSET-REGISTRY-02 conventions
+
+- Extend the existing WorkspaceKiosk consultant workflow; preserve Inbox and session detail views when adding Kanban capabilities.
+- Keep the personal PoC browser-local and synthetic. No authentication bypass, customer API, Neon write or Production migration.
+- Keep asset binaries outside the public repository. Commit only non-sensitive metadata, hashes and source manifest records. Rights confirmation and technical geometry validation are separate states.
+- New standalone previews and public manifests must be included in both the GitHub Actions source-hydration list and `APP_REQUIRED_FILES`.
+- Add E2E coverage for status transition, persistence after reload and the self-contained preview.

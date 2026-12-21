@@ -6,7 +6,7 @@
 2. Neon Sandbox has migration 0003; Neon Production remains at migrations 0001/0002 and 38 tables. Production migration 0003 requires separate approval.
 3. Sandbox UAT with a provisioned test identity provider and final operational security review remain outstanding.
 4. The kiosk and consultant workspace remain demo-only. Real customer persistence, customer CRUD and live consultant delivery are not enabled.
-5. Manufacturer Hushfree M geometry and configuration facts require validation against authoritative product documentation. ASSET_REGISTER.md inventories supplied DWG and reference imagery, but the DWG geometry has not been validated and usage rights remain unknown.
+5. Manufacturer Hushfree M geometry and configuration facts require validation against authoritative product documentation. ASSET_REGISTER.md inventories supplied DWG and reference imagery, but the DWG geometry has not been validated and project-use authorization for supplied assets is confirmed by the client; geometry remains unvalidated and pCon automation/export rights are not inferred.
 6. Product finish codes, accessory options, compatibility/clearance rules and current product revision require authoritative confirmation before publication.
 7. pCon API/automation rights are unverified; manual import/export remains the only approved boundary.
 8. package-lock.json is not yet committed. CI/Vercel currently install pinned package versions over the network.
@@ -49,7 +49,7 @@ Branch protection/rulesets are not confirmed as server-enforced. CODEOWNERS, PR 
 
 - OIDC provider credentials are absent. Administrative catalogue import and approval APIs are implemented but cannot pass authenticated Sandbox UAT yet.
 - No private object storage adapter is provisioned. Supplied binaries are not copied into the application; intake records are metadata-only.
-- Rights to supplied images, CAD and pCon exports are unverified. All intake rights statuses remain UNKNOWN.
+- Client authorization for project use of supplied HushOffice images, CAD and GLB files is confirmed in ASSET_REGISTER.md. Legacy Sandbox intake rows remain quarantined pending reconciliation of stored-object and evidence fields. pCon API/automation/export rights remain unverified.
 - Original HUSH FREE M.dwg bytes are not present in the current attachment runtime. The asset record is metadata-only.
 - No manufacturer-approved configuration matrix, accessory compatibility matrix or component part IDs have been supplied.
 - The Hushfree M product and revision remain draft/pending in Sandbox only. Production catalogue is intentionally empty. Finish records remain unverified. The compatibility policy deliberately returns REVIEW_REQUIRED.
@@ -76,7 +76,7 @@ PR #15 corrected the environment-aware Production E2E assertion and the catalogu
 - OIDC issuer/client credentials, callback and test tenant identities are not configured. Live proposal generation and human approval remain fail-closed until Sandbox UAT.
 - Current Hushfree M product and revision are draft/pending. The active compatibility rule requires review; no manufacturer-certified proposal can pass.
 - Global material/finish rows lack product-revision mapping. Approved status alone does not permit PASS.
-- Manufacturer accessory matrix, CAD geometry, asset rights and private asset storage remain unverified. No renderer or geometry write path is enabled.
+- Manufacturer accessory matrix, CAD geometry and private asset storage remain unverified. Project-use rights for supplied assets are client-confirmed; pCon automation/export rights are separate. No renderer or geometry write path is enabled.
 
 ## HO-3D-01 limitations
 
@@ -102,3 +102,24 @@ PR #15 corrected the environment-aware Production E2E assertion and the catalogu
 - Speech recognition and speech synthesis availability and language quality vary by browser and operating system.
 - Audio analysis is local-only and is not an AI agent connection. LiveKit transport, server-issued tokens, raw audio upload and persistence are not implemented.
 - Reduced-motion preference disables continuous bar transforms; signal metrics remain available.
+
+
+## HO-ASSET-REGISTRY-02 status and remaining limitations
+
+- Rights for materials supplied for this project are confirmed by the client and recorded as RIGHTS_CONFIRMED_BY_CLIENT. This is not a third-party legal opinion or a blanket redistribution license.
+- HushFree S/M/L GLB containers and embedded structure have passed preliminary checks. Unit system, origin, axis convention, real-world scale, mesh bounds and manufacturer dimensions remain unverified.
+- The personal workspace uses synthetic seed records and localStorage only. It is not a multi-user CRM and does not synchronize between browsers.
+- The standalone Preview supports JSON import/export to transfer state manually. A local `file://` HTML page does not directly consume protected application APIs.
+- Private object storage, server-side binary intake/scanning and renderer worker remain separate infrastructure work.
+- pCon API/automation and export rights are not inferred from the client's approval of supplied project files.
+
+
+## HO-ASSET-REGISTRY-02-R1 validation status
+
+- Historical CI run #94 failed because the governance check evaluated a PR event payload without the final Preview URL line.
+- Historical CI run #95 exposed two stale/ambiguous Playwright assertions. The test corrections are committed in HO-ASSET-REGISTRY-02-R1.
+- The corrected assertions do not change product behavior: they follow the existing Inbox navigation and scope the Preview title to its unique Kanban lane.
+- Closure is pending a fresh governance event, local E2E, Vercel Preview E2E and current Preview verification.
+
+
+- The first HO-ASSET-REGISTRY-02-R1 correction left one destination-lane selector ambiguous because another synthetic record already occupied Weryfikacja. The assertion is now scoped by the moved record ID; final validation is pending.

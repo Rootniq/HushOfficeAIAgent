@@ -52,3 +52,10 @@ Not implemented in HO-AI-01: interactive 3D viewport, scene mutation, CAD ingest
 ## HO-RESTORE-01 voice entry
 
 The user may enter through `/voice`, speak or type a request, review the transcript, and explicitly submit it to the existing Sandbox simulation endpoint. A returned result may be continued in `/studio`; the existing AI Design Agent and human approval queue remain authoritative. Voice input is not a direct geometry command and does not write catalogue or configuration state.
+
+
+## HO-ASSET-REGISTRY-02 asset and consultant workflow
+
+The GLB S/M/L metadata is registered through `apps/web/public/asset-registry-manifest.json` and `ASSET_REGISTER.md`. Client project-use authorization is explicit, while geometry accuracy remains independently unverified. The manifest does not replace the existing catalogue import, asset-intake or platform_admin approval APIs.
+
+The consultant `/workspace` view preserves the existing Inbox and session-detail experience and adds Kanban lanes. The board and notes persist only in localStorage with synthetic records. No customer information is written to the domain model. The standalone Preview mirrors this interaction and supports JSON import/export for local PoC work.

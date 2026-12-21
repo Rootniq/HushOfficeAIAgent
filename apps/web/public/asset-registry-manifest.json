@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "increment": "HO-ASSET-REGISTRY-02",
+  "productFamily": "HushFree",
+  "rights": {
+    "status": "RIGHTS_CONFIRMED_BY_CLIENT",
+    "basis": "Explicit client authorization for project use",
+    "scope": "HushOffice project use",
+    "externalLegalOpinion": false,
+    "redistributionLicense": false
+  },
+  "sourceBinariesCommitted": false,
+  "geometryValidation": {
+    "container": "STRUCTURE_CHECKED",
+    "units": "NOT_VERIFIED",
+    "origin": "NOT_VERIFIED",
+    "axisConvention": "NOT_VERIFIED",
+    "realWorldScale": "NOT_VERIFIED",
+    "manufacturerDimensionalCertification": "NOT_VERIFIED"
+  },
+  "assets": [
+    {
+      "assetId": "HO-HF-S-GLB-01",
+      "model": "HushFree S",
+      "sourceFile": "Hushfree_S.glb",
+      "mimeType": "model/gltf-binary",
+      "bytes": 23447956,
+      "sha256": "9a984a40e1b65aa57aa576efdae16908320be97a484009c4f8d71a52cc774c79",
+      "format": "glTF 2.0",
+      "sceneCount": 1,
+      "nodeCount": 78,
+      "meshCount": 69,
+      "materialCount": 11,
+      "accessorCount": 252,
+      "extensions": [
+        "KHR_texture_transform"
+      ],
+      "exporter": "Babylon.js 9.22.2"
+    },
+    {
+      "assetId": "HO-HF-M-GLB-01",
+      "model": "HushFree M",
+      "sourceFile": "Hushfree_M.glb",
+      "mimeType": "model/gltf-binary",
+      "bytes": 22442172,
+      "sha256": "6b870799397bdc202c0f4c9834403e08eff776fd2990c7da6852db8c069bc6a5",
+      "format": "glTF 2.0",
+      "sceneCount": 1,
+      "nodeCount": 75,
+      "meshCount": 64,
+      "materialCount": 10,
+      "accessorCount": 208,
+      "extensions": [
+        "KHR_texture_transform"
+      ],
+      "exporter": "Babylon.js 9.22.2"
+    },
+    {
+      "assetId": "HO-HF-L-GLB-01",
+      "model": "HushFree L",
+      "sourceFile": "Hushfree_L.glb",
+      "mimeType": "model/gltf-binary",
+      "bytes": 28819568,
+      "sha256": "b626129ba3f991300203691ac14ee89dc02285f29a3dcd8042922d70712dae5d",
+      "format": "glTF 2.0",
+      "sceneCount": 1,
+      "nodeCount": 103,
+      "meshCount": 88,
+      "materialCount": 10,
+      "accessorCount": 272,
+      "extensions": [
+        "KHR_texture_transform"
+      ],
+      "exporter": "Babylon.js 9.22.2"
+    }
+  ],
+  "notes": [
+    "The structural check validates GLB header, declared length and embedded glTF JSON metadata only.",
+    "It does not prove mesh bounds, scale, unit system, world orientation, origin or manufacturer dimensional accuracy.",
+    "Source CAD/GLB binaries remain outside the public Git repository."
+  ]
+}

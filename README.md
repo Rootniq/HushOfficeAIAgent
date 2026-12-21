@@ -4,7 +4,7 @@ Independent enterprise product for customer qualification, product configuration
 
 ## Current release state
 
-**HO-PROD-01, HO-TEST-02, HO-AI-01 and HO-3D-01 are merged. HO-RESTORE-01 is the active voice-first showroom increment.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. The AI Design Agent now has a structured proposal adapter, deterministic Rules Engine, tenant-scoped persistence and human approval queue. OpenAI and OIDC credentials remain deferred configuration. The interactive 3D configurator and rendering workers remain outside HO-AI-01.
+**HO-PROD-01, HO-TEST-02, HO-AI-01, HO-3D-01, HO-RESTORE-01 and HO-VOICE-02 are merged. HO-ASSET-REGISTRY-02 is the current feature increment.** Sandbox contains a Hushfree M draft catalogue record; Production is connected and intentionally empty. The kiosk and consultant workspace remain synthetic demonstrations. The AI Design Agent now has a structured proposal adapter, deterministic Rules Engine, tenant-scoped persistence and human approval queue. OpenAI and OIDC credentials remain deferred configuration. The interactive 3D configurator and rendering workers remain outside HO-AI-01.
 
 ## Product modules
 
@@ -166,3 +166,12 @@ The microphone feature uses browser speech recognition only after an explicit us
 ## HO-VOICE-02: Unified Reactive Voice Architect
 
 The `/voice` route combines browser speech recognition, text fallback, optional speech synthesis and a local reactive audio visualizer. The five-bar HushOffice identity is implemented with HTML elements and CSS transforms, not SVG. Web Audio API analyzes microphone input only after an explicit user action. A synthetic demo works without microphone access. Audio is not uploaded and no LiveKit room or agent connection is created. The standalone preview is `/ho-voice-02-preview.html`.
+
+
+## HO-ASSET-REGISTRY-02 + PERSONAL PoC WORKSPACE
+
+- Source materials supplied for this project are authorized for project use by the client (`RIGHTS_CONFIRMED_BY_CLIENT`). This records the client's instruction, not an external legal opinion or blanket redistribution license.
+- Asset manifest: `apps/web/public/asset-registry-manifest.json`; original CAD/GLB binaries remain outside the public repository.
+- GLB S/M/L containers passed structural glTF 2.0 inspection. Units, scale, coordinate orientation and manufacturer dimensional fidelity remain unverified.
+- Consultant `/workspace` retains its existing Inbox and session details and adds Kanban. Local status and note changes persist in browser localStorage; data remains synthetic and is not written to Neon.
+- Standalone PoC: `/ho-asset-registry-02-preview.html`. It works without the Next.js runtime and supports local persistence plus JSON import/export.

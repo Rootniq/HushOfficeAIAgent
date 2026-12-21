@@ -123,3 +123,10 @@ The Studio's speech recognition requires explicit user activation and browser mi
 ## HO-RESTORE-01 deployment notes
 
 The `/voice` route is part of the existing Next.js application and uses the existing Sandbox simulation endpoint. No environment variable or database migration is added. Preview validation must confirm the route and `/ho-restore-01-preview.html` are available on the PR deployment. Production remains unchanged until a separately approved merge.
+
+
+## HO-ASSET-REGISTRY-02 Preview and personal PoC
+
+The feature branch Preview uses the existing Vercel Git integration and Sandbox environment. The standalone page is `/ho-asset-registry-02-preview.html`; it is a self-contained HTML document with no external runtime dependencies. The consultant board uses localStorage and does not call Neon or customer/session APIs. The standalone page persists in the browser profile and exports/imports JSON for manual transfer. A local `file://` page cannot assume same-origin access to application APIs; no API credentials or tokens are embedded in the HTML.
+
+No environment variable, Vercel project, Neon migration, Production schema/data change or source binary upload is required.

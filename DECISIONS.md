@@ -92,3 +92,15 @@ Consequences: Provider and OIDC secrets can be configured later without changing
 - Allow only local visual presentation operations. Protected geometry and dimension mutations fail closed.
 - Reuse the existing Sandbox deterministic simulation and existing AI Design Agent approval queue. No duplicate AI or approval engine.
 - No schema migration, persistent configuration, production data mutation or renderer worker in this chapter.
+
+
+## ADR-HO-ASSET-REGISTRY-02: Client-authorized asset metadata and local PoC
+
+**Status:** Accepted.
+
+- Record user-confirmed project-use authorization as RIGHTS_CONFIRMED_BY_CLIENT. This is a provenance statement, not an external legal opinion or a blanket redistribution/sublicensing license.
+- Keep the S/M/L original GLB and CAD binaries outside the public Git repository; commit only non-sensitive metadata, hashes and structural inspection results.
+- Treat structural GLB validity independently from unit, axis, origin, scale, dimensional accuracy and manufacturer certification.
+- Extend the existing `/workspace` consultant workflow with Kanban while preserving Inbox and details. Persist PoC state locally only; no login, API persistence, Neon change or customer data.
+- Use standalone HTML with localStorage and JSON import/export for `file://` use. Do not embed API keys or depend on cross-origin API access.
+- No database migration, Production write, renderer rebuild or new workflow service.

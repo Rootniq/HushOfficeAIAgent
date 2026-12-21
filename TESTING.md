@@ -192,3 +192,28 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - Verify the prompt textarea has a visible keyboard focus indicator and reduced-motion disables bar transforms and CSS motion.
 - Verify the standalone `/ho-voice-02-preview.html` works without Next.js and does not call API endpoints.
 - Do not claim LiveKit, agent audio, audio upload or Production behavior is tested.
+
+
+## HO-ASSET-REGISTRY-02 validation matrix
+
+- Unit/static: verify JSON asset manifest parses, includes S/M/L IDs, SHA-256, byte sizes, client rights flag and explicit unverified geometry fields.
+- Preview: validate `apps/web/public/ho-asset-registry-02-preview.html` as self-contained HTML5 without external script/style/image URLs; verify localStorage, tab navigation, Kanban moves and JSON import/export.
+- E2E: verify consultant workspace renders four Kanban lanes, moving a synthetic record persists after reload, existing Inbox/details still work, and consultant notes persist locally after reload.
+- Security: assert no customer/session API writes, no secrets, no GLB/CAD bytes committed, no Neon writes or Production migrations.
+- Geometry: current evidence is limited to GLB container/header and embedded glTF JSON structural inspection. Units, axes, origin, scale, mesh bounds and dimensions remain NOT_VERIFIED.
+- Live Preview and full CI status are pending until the increment PR is opened and deployment validates.
+
+
+## HO-ASSET-REGISTRY-02-R1 CI correction (2026-12-21)
+
+- Updated the consultant workspace E2E scenario to open the existing `Inbox i szczegóły` view explicitly. The previous assertion clicked the Handoff status filter and incorrectly expected that action to open a session detail.
+- Scoped standalone Preview assertions to the Handoff and Weryfikacja lanes and the card title element. The previous global text locator matched the same title in multiple rendered areas and failed Playwright strict mode.
+- The PR governance validator requires a standalone `Preview URL: https://...` line in the PR body. Run #94 is retained as historical evidence; final validation must use a new pull_request event after the final Preview URL is current.
+- Final local and live Preview E2E outcomes remain pending until the corrected commit and current Vercel Preview have been validated.
+
+
+### HO-ASSET-REGISTRY-02-R1 follow-up selector correction
+
+- The first corrected run confirmed the Inbox test and initial Handoff lane selector pass. It then exposed a second strict-mode ambiguity because the Weryfikacja lane already contains DEMO-1041.
+- The moved-card assertion now scopes to the unique card containing DEMO-1042 before checking its title. Product behavior is unchanged.
+- Final CI closure remains pending.

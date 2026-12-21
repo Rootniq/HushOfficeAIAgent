@@ -43,7 +43,7 @@ Screenshots show B2B manufacturer directory, Hushoffice, product family choices 
 | STI AND STAND_05.png | 5982651 | 2f885ddbdb111ff21797bf24de651c5318b215bc758fd3718ac241da9dcb7bdf |
 | Gemini_Generated_Image_dwjsxxdwjsxxdwjs.png | 6937129 | 18ff9d4c765914a06147860984bb33cc47084ca83b51cd832bc3c1b60d42e851 |
 
-DWG header begins AC1027, consistent with AutoCAD 2013-era format. This does not validate geometry, units, coordinates or dimensions. Gemini image is concept-only. Rights for all assets remain unverified.
+DWG header begins AC1027, consistent with AutoCAD 2013-era format. This does not validate geometry, units, coordinates or dimensions. Gemini image is concept-only. Project-use rights for supplied HushOffice materials are client-confirmed (RIGHTS_CONFIRMED_BY_CLIENT); this is not an external legal opinion or blanket redistribution license. Geometry remains unvalidated.
 
 
 ## HO-PROD-01 catalogue status
@@ -57,3 +57,10 @@ DWG header begins AC1027, consistent with AutoCAD 2013-era format. This does not
 - Accessories table remains empty. Published features are not automatically treated as separately orderable accessories.
 - `OPTION_MATRIX_UNVERIFIED` is an internal review gate, not a manufacturer rule.
 - The product is not active or certified.
+
+
+## HO-ASSET-REGISTRY-02 asset rights update
+
+The client has explicitly confirmed authorization to use the supplied HushOffice materials for this project (`RIGHTS_CONFIRMED_BY_CLIENT`). This updates the previous unknown-rights statement for the supplied project assets. It does not constitute external legal validation or grant blanket redistribution/sublicensing rights.
+
+HushFree S/M/L GLB assets have passed structural container inspection only. Exact units, origin, axis convention, scale, mesh bounds and dimensions remain unverified. No manufacturer-certified geometry claim is made by this profile update.
