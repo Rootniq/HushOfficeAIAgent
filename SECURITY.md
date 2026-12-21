@@ -105,3 +105,12 @@ No customer data workflows until OIDC, server session, trusted tenant transactio
 ## HO-RESTORE-01 voice data boundary
 
 Speech recognition is invoked only by explicit user interaction and is provided by the browser. The feature does not request microphone access on page load, upload raw audio, store transcripts, or write configuration data. Text and recognized transcript content are sent only when the user explicitly submits a simulation request to the existing Sandbox endpoint. Do not enter confidential or personal information. Speech synthesis is optional and local to the browser. Human approval and protected geometry controls remain unchanged.
+
+
+## HO-ASSET-REGISTRY-02 local PoC boundary
+
+- The personal workspace contains only synthetic demo records. Kanban status and notes are stored in browser localStorage and are not submitted to API routes or Neon.
+- No account/login is required by this PoC. Do not enter personal data, customer information, credentials or confidential project information.
+- The standalone HTML uses no external scripts, fonts, images, API calls or embedded secrets. JSON import validates the expected record/status shape before replacing local state.
+- The public asset manifest contains metadata, SHA-256 and client-confirmed project-use status only. Original GLB/CAD source binaries remain outside the public Git repository.
+- Rights authorization is distinct from geometry validation. Do not claim manufacturer dimensional accuracy or certification until units, transforms, bounds and dimensions are checked against authoritative drawings.

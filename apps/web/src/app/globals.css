@@ -64,3 +64,22 @@
 .ho-launchers{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.ho-launchers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.ho-launchers{grid-template-columns:1fr}.catalogue-admin-row{align-items:flex-start;flex-direction:column}}
+
+/* HO-ASSET-REGISTRY-02 personal Kanban */
+.ho-workspace-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 16px}
+.ho-view-switch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ho-view-switch button{border:1px solid var(--line);border-radius:20px;background:#fff;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}
+.ho-view-switch button.selected{background:var(--green);color:white;border-color:var(--green)}
+.ho-view-switch span{font-size:10px;color:var(--muted);margin-left:6px}
+.ho-kanban{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:10px;overflow-x:auto;align-items:start}
+.ho-kanban-column{background:#eaf0eb;border:1px solid #dce5df;border-radius:14px;padding:10px;min-height:260px}
+.ho-kanban-column>header{display:flex;justify-content:space-between;gap:8px;align-items:start;padding:4px 3px 12px}
+.ho-kanban-column>header h2{font-size:13px;margin:0}.ho-kanban-column>header p{font-size:9px;color:var(--muted);margin:3px 0 0}.ho-kanban-column>header>b{background:white;border-radius:30px;padding:4px 8px;font-size:10px}
+.ho-kanban-cards{display:grid;gap:8px}.ho-kanban-card{background:white;border:1px solid var(--line);border-radius:11px;padding:10px;box-shadow:0 2px 6px #17231f08}.ho-kanban-card.active{border-color:var(--green)}
+.ho-kanban-open{display:grid;gap:5px;width:100%;text-align:left;background:transparent;border:0;padding:0;color:var(--ink);cursor:pointer}
+.ho-kanban-open small{font-size:9px;color:var(--green);font-weight:900;letter-spacing:.06em}.ho-kanban-open strong{font-size:11px}.ho-kanban-open span,.ho-kanban-open em{font-size:9px;color:var(--muted);font-style:normal;line-height:1.45}
+.ho-kanban-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid #edf1ed}
+.ho-kanban-actions button{border:1px solid var(--line);border-radius:7px;background:#f8faf8;padding:6px 8px;font-size:9px;font-weight:800;cursor:pointer}
+.ho-status-editor{display:flex;gap:12px;align-items:center;font-size:11px;font-weight:800;margin:12px 0}.ho-status-editor select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px;font:inherit}
+.ho-kanban button:focus-visible,.ho-workspace-toolbar button:focus-visible,.ho-status-editor select:focus-visible{outline:3px solid #66816e;outline-offset:3px}
+@media(max-width:900px){.ho-kanban{grid-template-columns:repeat(4,minmax(220px,1fr))}}

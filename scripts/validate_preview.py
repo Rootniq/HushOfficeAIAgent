@@ -17,13 +17,14 @@ PREVIEWS = [
     ROOT / "apps" / "web" / "public" / "ho-3d-01-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-restore-01-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-voice-02-preview.html",
+    ROOT / "apps" / "web" / "public" / "ho-asset-registry-02-preview.html",
 ]
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",
     "DEPLOYMENT.md", "API.md", "DATABASE.md", "SECURITY.md",
     "TESTING.md", "USER_GUIDE.md", "ADMIN_GUIDE.md", "CONTRIBUTING.md",
     "LICENSE.md", "TODO.md", "DECISIONS.md", "KNOWN_ISSUES.md",
-    "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md", "GOVERNANCE.md",
+    "ENVIRONMENT_REGISTRY.md", "AUTHENTICATION.md", "GOVERNANCE.md", "ASSET_REGISTER.md", "CONFIGURATOR_WORKFLOW.md", "PRODUCT_PROFILE_HUSHFREE_M.md",
 ]
 APP_REQUIRED_FILES = [
     "apps/web/package.json", "apps/web/next.config.mjs",
@@ -51,7 +52,7 @@ APP_REQUIRED_FILES = [
     "apps/web/src/app/api/v1/tenants/active/route.js",
     "apps/web/src/app/api/v1/tenants/[tenantId]/sessions/route.js",
     "apps/web/src/components/health-panel.js",
-    "apps/web/src/components/workspace-kiosk.js",
+    "apps/web/src/components/workspace-kiosk.js", "apps/web/public/asset-registry-manifest.json", "apps/web/public/ho-asset-registry-02-preview.html",
     "apps/web/src/components/auth-gate.js",
     "apps/web/public/ho-base-02-preview.html",
     "apps/web/src/lib/runtime-config.js",

@@ -192,3 +192,13 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - Verify the prompt textarea has a visible keyboard focus indicator and reduced-motion disables bar transforms and CSS motion.
 - Verify the standalone `/ho-voice-02-preview.html` works without Next.js and does not call API endpoints.
 - Do not claim LiveKit, agent audio, audio upload or Production behavior is tested.
+
+
+## HO-ASSET-REGISTRY-02 validation matrix
+
+- Unit/static: verify JSON asset manifest parses, includes S/M/L IDs, SHA-256, byte sizes, client rights flag and explicit unverified geometry fields.
+- Preview: validate `apps/web/public/ho-asset-registry-02-preview.html` as self-contained HTML5 without external script/style/image URLs; verify localStorage, tab navigation, Kanban moves and JSON import/export.
+- E2E: verify consultant workspace renders four Kanban lanes, moving a synthetic record persists after reload, existing Inbox/details still work, and consultant notes persist locally after reload.
+- Security: assert no customer/session API writes, no secrets, no GLB/CAD bytes committed, no Neon writes or Production migrations.
+- Geometry: current evidence is limited to GLB container/header and embedded glTF JSON structural inspection. Units, axes, origin, scale, mesh bounds and dimensions remain NOT_VERIFIED.
+- Live Preview and full CI status are pending until the increment PR is opened and deployment validates.

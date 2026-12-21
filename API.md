@@ -95,3 +95,8 @@ The `/voice` client route calls the existing `POST /api/v1/design/proposals/simu
 ## HO-VOICE-02
 
 No HTTP API is added. Microphone analysis is local to the browser through `getUserMedia`, `AudioContext` and `AnalyserNode`. Speech recognition and optional speech synthesis use browser APIs. Only a user-submitted text prompt reaches the existing Sandbox-only `POST /api/v1/design/proposals/simulate` endpoint. Raw audio is not sent to the server.
+
+
+## HO-ASSET-REGISTRY-02
+
+No HTTP endpoint is added. The personal workspace and standalone HTML Preview persist synthetic status and note changes in browser localStorage. The standalone Preview supports JSON import/export and does not fetch remote APIs. Existing `/api/v1/admin/catalogue/assets` and its review endpoint are unchanged and remain authenticated, platform_admin-only and CSRF-protected; client-confirmed authorization in the asset manifest does not bypass the existing server-side storage/approval requirements.

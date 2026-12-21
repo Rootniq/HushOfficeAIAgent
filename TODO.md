@@ -15,13 +15,13 @@
 - [x] Inventory all currently mounted image and screenshot attachments; record exact byte sizes, detected MIME types and SHA-256 in Sandbox intake metadata.
 - [ ] Obtain and mount the original HUSH FREE M.dwg bytes; the current record is metadata-only.
 - [ ] Verify product revision, official dimensions, construction drawings and component hierarchy.
-- [ ] Obtain/verify manufacturer-authorized rights for processing, conversion, rendering and distribution of each asset.
+- [x] Record client-confirmed authorization for project use of supplied HushOffice assets. Redistribution/sublicensing rights are not inferred.
 - [ ] Validate CAD/GLB units, origin, scale, coordinate system, geometry integrity and dimensional accuracy in isolated tooling.
 - [ ] Obtain authoritative component IDs, finish/color codes and variant definitions.
 - [ ] Obtain formal accessory/equipment compatibility, clearance and construction rules.
 - [ ] Define deterministic configuration validation outcomes and traceable rule versions.
-- [x] Register supplied reference-image and pCon screenshot metadata with SHA-256, accuracy class, rights unknown and quarantine state.
-- [ ] Register approved geometry/material binaries after private storage and rights evidence are available.
+- [x] Register supplied reference-image and pCon screenshot metadata with SHA-256, accuracy class and quarantine state; record client-confirmed project-use rights.
+- [ ] Register geometry/material binaries after private storage and technical validation; attach the client-confirmed project-use rights evidence.
 - [x] Implement Sandbox-only controlled JSON import, batch review and asset metadata review behind platform_admin functions and CSRF.
 - [ ] Complete authenticated Sandbox UAT after OIDC test provider provisioning.
 - [ ] Add catalogue/configuration unit and integration tests.
@@ -52,7 +52,7 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [ ] Provision a non-production OIDC provider and platform_admin test identity.
 - [ ] Complete authenticated Sandbox UAT for import staging, batch approval/rejection and asset review.
 - [ ] Provision private object storage and a server-side upload/scan adapter before accepting asset binaries.
-- [ ] Obtain documented rights and permitted-use evidence for each asset before approval.
+- [ ] Reconcile the client-confirmed rights statement into each legacy Sandbox intake record before server-side approval; private storage and permitted-use metadata are still required.
 - [ ] Obtain manufacturer-approved Hushfree M option matrix and accessory compatibility rules.
 - [ ] Obtain and validate original DWG/GLB/FBX bytes, units, coordinate system and dimensions in isolated tooling.
 - [ ] Keep Production at migrations 0001/0002 until separate release approval.
@@ -84,7 +84,7 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [ ] Provision OIDC test provider, test tenant and reviewer identities.
 - [ ] Complete authenticated Sandbox UAT for proposal generation, review and approval.
 - [ ] Obtain authoritative manufacturer option matrix, revision approval and accessory compatibility evidence.
-- [ ] Obtain CAD geometry, asset rights and private storage evidence before any geometry/rendering chapter.
+- [ ] Validate CAD/GLB geometry and provision private storage before any geometry/rendering chapter. Client project-use rights are confirmed; pCon automation/export rights remain separate and unverified.
 - [ ] Keep renderer and protected-geometry operations disabled until HO-3D-01 / HO-RENDER-01.
 
 ## HO-3D-01
@@ -98,7 +98,7 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [x] Add standalone HTML Preview and validation coverage.
 - [x] Update affected documentation.
 - [ ] Complete CI, final Vercel Preview browser validation and visual review.
-- [ ] Obtain manufacturer CAD, geometry validation and asset-rights evidence before any certified geometry or publication.
+- [ ] Complete manufacturer geometry validation and private storage checks before certified geometry or publication; project-use rights are confirmed in ASSET_REGISTER.md.
 - [ ] Plan isolated renderer worker only in HO-RENDER-01.
 
 
@@ -107,7 +107,7 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [ ] Validate browser speech recognition and speech synthesis across supported Chromium browsers and mobile devices.
 - [ ] Run live Sandbox Preview E2E and confirm simulation error/success states.
 - [ ] Obtain provider credentials and approve a separate live-agent transport design before enabling realtime conversations.
-- [ ] Obtain manufacturer CAD bytes, rights evidence, coordinate/unit metadata and geometry validation before manufacturer-accurate models.
+- [ ] Obtain/validate authoritative CAD bytes, coordinate/unit metadata and dimensional geometry before manufacturer-accurate models; project-use rights are confirmed in ASSET_REGISTER.md.
 
 
 ## HO-VOICE-02
@@ -120,3 +120,17 @@ HO-AI-01 implementation is tracked in PR #16. Manufacturer-certified recommendat
 - [x] Reconcile technical and user documentation.
 - [ ] Complete GitHub Actions and Vercel Preview validation.
 - [ ] Complete browser visual/UAT review before merge.
+
+
+## HO-ASSET-REGISTRY-02
+
+- [x] Record client-confirmed project-use rights as RIGHTS_CONFIRMED_BY_CLIENT.
+- [x] Register HushFree S/M/L GLB file size, SHA-256 and structural glTF metadata.
+- [x] Keep original CAD/GLB binaries out of the public Git repository.
+- [x] Extend the existing consultant workspace with Kanban while retaining Inbox and session details.
+- [x] Add local browser persistence for synthetic status and notes.
+- [x] Add a self-contained HTML preview with JSON import/export.
+- [x] Update CI source hydration and preview required-file validation.
+- [ ] Complete CI, final Vercel Preview and browser E2E validation.
+- [ ] Validate units, origins, axis conventions, mesh bounds and model dimensions against authoritative manufacturer drawings.
+- [ ] Provision private object storage before any server-side binary intake or renderer worker.

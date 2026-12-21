@@ -114,3 +114,12 @@ The `/voice` route restores the reference HushOffice five-bar voice identity: wh
 ## HO-VOICE-02: unified voice presentation
 
 The existing Voice Architect remains the route and interaction owner. Its five-bar visualizer uses five HTML elements with CSS transforms. The local audio adapter uses `getUserMedia`, `AudioContext` and `AnalyserNode`; it updates DOM transforms directly and throttles metric state updates. Speech recognition remains a separate browser capability, avoiding a second implicit audio transport. Synthetic demo mode requires no microphone. The UI remains presentation-only and calls only the existing Sandbox simulation endpoint for text proposals. There is no SVG renderer, LiveKit transport, audio upload, persistence, database change or geometry mutation.
+
+
+## HO-ASSET-REGISTRY-02: asset provenance and personal workspace
+
+The increment extends the existing Product Intelligence asset manifest and the existing `WorkspaceKiosk` consultant surface. It does not create a second product catalogue, CRM, approval service or renderer. A static, non-secret JSON manifest exposes asset metadata only; source binaries stay outside the public Git repository. The client confirmed authorization for project use, recorded as `RIGHTS_CONFIRMED_BY_CLIENT`; this is not a third-party legal opinion or distribution license.
+
+The consultant view keeps its Inbox/session-detail flow and adds status lanes for Handoff, Review, Active and Done. Demo status and note state persist in browser localStorage under a versioned key. This is a personal PoC only: no API, Neon write, authentication, customer record or tenant workflow is activated. The standalone HTML uses the same local-only behavior and offers JSON import/export for transfer between browsers/devices.
+
+GLB S/M/L manifest entries record SHA-256, byte length and structural inspection. glTF container validity does not prove real-world units, origin, axis convention, exact dimensions, renderer parity or manufacturer certification. Those fields remain explicitly unverified.

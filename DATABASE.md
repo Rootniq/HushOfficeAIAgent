@@ -113,3 +113,8 @@ Global material and finish rows are not sufficient proof of compatibility. A pro
 ## HO-3D-01 data impact
 
 No database migration or table change is included. Scene state, visual finish presets and viewport controls remain ephemeral client state. The Studio does not persist a configuration, upload asset bytes or write to catalogue, approval or audit tables. Sandbox simulation uses the existing read-only proposal simulation contract. Production database state remains unchanged.
+
+
+## HO-ASSET-REGISTRY-02 data impact
+
+No migration, table, function, grant or database seed is introduced. Existing catalogue and asset-intake structures remain unchanged. The S/M/L registry is a static non-sensitive metadata manifest at `apps/web/public/asset-registry-manifest.json`; source GLB/CAD bytes are not committed. The personal `/workspace` Kanban persists synthetic statuses and notes in browser localStorage only and does not write to Neon. Production and Sandbox data remain unchanged.

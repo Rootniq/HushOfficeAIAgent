@@ -18,6 +18,9 @@ HushOffice AI Visual Studio is an independent product. Nexora and YourSauna are 
 - HO-SEC-02: OIDC runtime, secure sessions, trusted tenant context, runtime RBAC and auth security controls implemented and merged by PR #9 as af86edc32f193bcbed196101eaa121c34466c0e04209e033ed5f103c224f222c.
 - HO-PROD-01: PR #13 merged; Sandbox catalogue governance and Hushfree M draft seed, with Production unchanged.
 - HO-TEST-02: PR #15 merged; environment-aware empty Production catalogue and post-merge E2E closure.
+- HO-AI-01: structured proposal adapter, deterministic Rules Engine and tenant-scoped approval queue merged.
+- HO-3D-01: interactive Studio with protected illustrative scene and existing renderer merged.
+- HO-RESTORE-01 and HO-VOICE-02: Voice Architect entry and local reactive five-bar visualizer merged.
 
 ## HO-SEC-02 release record
 
@@ -135,7 +138,7 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 
 ## HO-RESTORE-01: Conversational Showroom Experience
 
-**Status:** implementation prepared on `ho-restore-01/conversational-showroom`; awaiting CI, Preview and browser validation.
+**Status:** merged and superseded by HO-VOICE-02 unified Voice Architect; standalone Preview retained.
 
 - Restore the reference white HushOffice Voice Architect entry experience and five-bar visual identity.
 - Provide browser speech input, editable text fallback, transcript/status feedback and browser speech synthesis.
@@ -147,7 +150,7 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 
 ## HO-VOICE-02: Unified Reactive Voice Architect
 
-**Status:** implementation in progress on `ho-voice-02/unified-reactive-voice-architect`.
+**Status:** merged in PR #21 as commit `b483f1e`; CI run #92 passed.
 
 - PR #20 is the implementation base; local audio analysis and synthetic demo behavior are integrated from PR #19.
 - Replace the SVG visualizer with five native HTML bars animated through CSS transforms.
@@ -155,3 +158,13 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 - Require explicit microphone activation, local-only processing, deterministic cleanup and reduced-motion behavior.
 - Deliver E2E tests, standalone HTML Preview and synchronized documentation.
 - LiveKit connectivity, audio upload, persistence and Production changes remain out of scope.
+
+
+## HO-ASSET-REGISTRY-02 + PERSONAL PoC WORKSPACE
+
+- Extend the existing ASSET_REGISTER and Product Intelligence metadata with HushFree S/M/L GLB manifest entries and client-confirmed project-use rights.
+- Preserve source binaries outside the public repository; no DB migration or Production mutation.
+- Add Kanban status lanes to the existing consultant workspace while retaining its Inbox and session-detail flow.
+- Persist PoC board state and consultant notes locally; no login or customer API.
+- Deliver a self-contained HTML preview with JSON import/export and update technical/user documentation and tests.
+- Geometry status remains structural-only until units, transform conventions and dimensions are compared against authoritative drawings.

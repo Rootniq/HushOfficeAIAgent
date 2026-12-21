@@ -262,3 +262,34 @@ test("HO-VOICE-02 textarea has a visible keyboard focus treatment",async({page})
  const outline=await prompt.evaluate(node=>getComputedStyle(node).outlineStyle);
  expect(outline).not.toBe("none");
 });
+
+test("HO-ASSET-REGISTRY-02 workspace moves cards and persists status plus notes locally",async({page})=>{
+ await page.goto("/workspace");
+ await expect(page.getByRole("region",{name:"Tablica Kanban"})).toBeVisible();
+ const card=page.locator(".ho-kanban-card").filter({hasText:"DEMO-1042"});
+ await expect(card).toBeVisible();
+ await card.getByRole("button",{name:"Przenieś →"}).click();
+ await expect(page.locator(".ho-kanban-column[aria-label='Weryfikacja']").getByText("DEMO-1042")).toBeVisible();
+ await page.reload();
+ await expect(page.locator(".ho-kanban-column[aria-label='Weryfikacja']").getByText("DEMO-1042")).toBeVisible();
+ await page.getByRole("button",{name:"Inbox i szczegóły"}).click();
+ await expect(page.getByRole("heading",{name:"DEMO-1042"})).toBeVisible();
+ await page.getByLabel("Dodaj notatkę lokalną").fill("Test notatki lokalnej.");
+ await page.getByRole("button",{name:"Dodaj notatkę"}).click();
+ await page.reload();
+ await page.getByRole("button",{name:"Inbox i szczegóły"}).click();
+ await expect(page.getByText("Test notatki lokalnej.")).toBeVisible();
+});
+test("HO-ASSET-REGISTRY-02 standalone HTML preview serves registry and local workspace",async({page})=>{
+ const response=await page.goto("/ho-asset-registry-02-preview.html");
+ expect(response?.status()).toBe(200);
+ await expect(page.getByRole("heading",{name:"HushFree S"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"HushFree M"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"HushFree L"})).toBeVisible();
+ await page.getByRole("button",{name:"Kanban Workspace"}).click();
+ await expect(page.getByText("Spotkania i wideokonferencje")).toBeVisible();
+ await page.getByRole("button",{name:"Przenieś →"}).first().click();
+ await page.reload();
+ await page.getByRole("button",{name:"Kanban Workspace"}).click();
+ await expect(page.locator(".lane").filter({hasText:"Weryfikacja"}).getByText("Spotkania i wideokonferencje")).toBeVisible();
+});

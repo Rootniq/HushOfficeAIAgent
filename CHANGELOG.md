@@ -204,3 +204,12 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Retain browser dictation, text fallback, optional speech synthesis and Sandbox text simulation.
 - Add synthetic signal demo, signal metrics, microphone cleanup, keyboard focus styling, reduced-motion handling, E2E coverage and standalone HTML Preview.
 - No new API, database migration, audio upload, LiveKit connection or Production mutation.
+
+
+## HO-ASSET-REGISTRY-02 + PERSONAL PoC WORKSPACE
+
+- Reconciled asset rights metadata with the client's explicit authorization for project use.
+- Registered HushFree S/M/L GLB hashes, byte sizes and structural glTF inspection evidence without committing source binaries.
+- Extended the existing consultant workspace with Kanban lanes while retaining Inbox and session details.
+- Added local browser persistence and a standalone HTML PoC with JSON import/export; no login, API persistence, Neon migration or Production mutation.
+- Added the dedicated asset registry/workspace HTML Preview and validation coverage.
