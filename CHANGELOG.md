@@ -213,3 +213,8 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Extended the existing consultant workspace with Kanban lanes while retaining Inbox and session details.
 - Added local browser persistence and a standalone HTML PoC with JSON import/export; no login, API persistence, Neon migration or Production mutation.
 - Added the dedicated asset registry/workspace HTML Preview and validation coverage.
+
+
+## HO-BRAND-01
+- Aligned application surfaces, controls, navigation, active states and standalone previews with official HushOffice 2026 Dark Blue (`#0F3C64`) and Dark Red (`#643137`) identity colors.
+- Added shared brand tokens and documented the separation between UI theme colors and product finish colors.

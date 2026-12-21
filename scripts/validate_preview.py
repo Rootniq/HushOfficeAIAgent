@@ -18,6 +18,7 @@ PREVIEWS = [
     ROOT / "apps" / "web" / "public" / "ho-restore-01-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-voice-02-preview.html",
     ROOT / "apps" / "web" / "public" / "ho-asset-registry-02-preview.html",
+    ROOT / "apps" / "web" / "public" / "ho-brand-01-preview.html",
 ]
 REQUIRED_DOCS = [
     "README.md", "ARCHITECTURE.md", "ROADMAP.md", "CHANGELOG.md",

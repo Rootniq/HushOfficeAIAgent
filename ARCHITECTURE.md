@@ -123,3 +123,7 @@ The increment extends the existing Product Intelligence asset manifest and the e
 The consultant view keeps its Inbox/session-detail flow and adds status lanes for Handoff, Review, Active and Done. Demo status and note state persist in browser localStorage under a versioned key. This is a personal PoC only: no API, Neon write, authentication, customer record or tenant workflow is activated. The standalone HTML uses the same local-only behavior and offers JSON import/export for transfer between browsers/devices.
 
 GLB S/M/L manifest entries record SHA-256, byte length and structural inspection. glTF container validity does not prove real-world units, origin, axis convention, exact dimensions, renderer parity or manufacturer certification. Those fields remain explicitly unverified.
+
+
+## Brand theme layer
+HO-BRAND-01 centralizes HushOffice 2026 UI tokens in the global stylesheet and aligns CSS modules and maintained standalone previews. The brand palette is Dark Blue `#0F3C64`, Dark Red `#643137`, White and Black. Product material/finish colors used by the 3D scene are intentionally preserved as domain data. No renderer, API, database or authentication changes are included.

@@ -168,3 +168,9 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 - Persist PoC board state and consultant notes locally; no login or customer API.
 - Deliver a self-contained HTML preview with JSON import/export and update technical/user documentation and tests.
 - Geometry status remains structural-only until units, transform conventions and dimensions are compared against authoritative drawings.
+
+
+## HO-BRAND-01: HushOffice Brand Identity Integration
+- Apply official HushOffice 2026 RGB palette across dashboard, Studio, Voice Architect, Design Agent, workspace and standalone previews.
+- Preserve 3D product finish swatches and semantic status meaning.
+- Deliver contrast and responsive visual checks; update documentation.

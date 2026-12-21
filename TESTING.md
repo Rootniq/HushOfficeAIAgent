@@ -202,3 +202,10 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - Security: assert no customer/session API writes, no secrets, no GLB/CAD bytes committed, no Neon writes or Production migrations.
 - Geometry: current evidence is limited to GLB container/header and embedded glTF JSON structural inspection. Units, axes, origin, scale, mesh bounds and dimensions remain NOT_VERIFIED.
 - Live Preview and full CI status are pending until the increment PR is opened and deployment validates.
+
+
+## HO-BRAND-01 visual validation
+- Check primary buttons, active navigation, links and focus states use the official Dark Blue palette.
+- Check secondary emphasis uses official Dark Red without replacing success/warning/error semantics.
+- Check Dashboard, Studio, Voice Architect, Design Agent, Workspace and standalone previews at desktop and mobile breakpoints.
+- Verify product finish swatches remain unchanged and keyboard focus remains visible.
