@@ -215,6 +215,18 @@ All notable project changes are recorded here. Dates use ISO 8601.
 - Added the dedicated asset registry/workspace HTML Preview and validation coverage.
 
 
+## HO-ASSET-REGISTRY-02-R1 (validation correction)
+
+- Corrected the consultant workspace E2E path to use the current Inbox and session-detail navigation.
+- Scoped standalone HTML Preview assertions to unique Kanban lanes and card-title elements to eliminate strict-mode ambiguity.
+- Kept the application UI, renderer, API, database schema and Production state unchanged.
+- Refreshed CI validation evidence against the final Vercel Preview; results pending.
+
+
+### HO-ASSET-REGISTRY-02-R1 follow-up
+- Scoped the moved Kanban card assertion by its synthetic record ID after CI identified another valid card in the destination lane.
+
+
 ## HO-BRAND-01
 - Aligned application surfaces, controls, navigation, active states and standalone previews with official HushOffice 2026 Dark Blue (`#0F3C64`) and Dark Red (`#643137`) identity colors.
 - Added shared brand tokens and documented the separation between UI theme colors and product finish colors.
