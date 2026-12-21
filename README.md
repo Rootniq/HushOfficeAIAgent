@@ -175,3 +175,7 @@ The `/voice` route combines browser speech recognition, text fallback, optional 
 - GLB S/M/L containers passed structural glTF 2.0 inspection. Units, scale, coordinate orientation and manufacturer dimensional fidelity remain unverified.
 - Consultant `/workspace` retains its existing Inbox and session details and adds Kanban. Local status and note changes persist in browser localStorage; data remains synthetic and is not written to Neon.
 - Standalone PoC: `/ho-asset-registry-02-preview.html`. It works without the Next.js runtime and supports local persistence plus JSON import/export.
+
+
+## Brand identity
+The UI follows the supplied HushOffice 2026 identity assets. Digital brand colors: Dark Blue `#0F3C64` (Pantone 655 U) and Dark Red `#643137` (Pantone 7421 U), with white/black logo variants. Blue is the primary interaction color; red is a restrained secondary accent and semantic emphasis. Product-finish colors in the 3D model remain product data, not UI theme tokens.

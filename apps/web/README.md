@@ -29,3 +29,7 @@ OIDC login remains disabled until provider configuration and server-side session
 - Production build: npm run build
 
 CI builds with APP_ENV=sandbox and no DATABASE_URL to verify fail-closed readiness. The read-only database invariant query is in database/tests/schema-invariants.sql and is executed against both Neon branches during the database validation stage.
+
+
+## Visual identity
+The application uses HushOffice 2026 official screen colors: Dark Blue `#0F3C64` and Dark Red `#643137`. Global CSS variables are the shared theme source. Feature CSS modules and standalone previews should use the same palette. Keep product finish colors separate from interface tokens.

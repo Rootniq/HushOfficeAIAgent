@@ -170,15 +170,7 @@ Implementation is merged. Sandbox catalogue governance is present and the draft 
 - Geometry status remains structural-only until units, transform conventions and dimensions are compared against authoritative drawings.
 
 
-## HO-ASSET-REGISTRY-02-R1: CI & Preview Validation Closure
-
-**Status:** implementation correction committed; final CI and live Preview validation pending.
-
-- Corrected the legacy consultant workspace E2E path to match the current Inbox/session-detail control.
-- Scoped standalone Preview assertions to unique Kanban lane/card-title elements.
-- No application behavior, UI, renderer, API, database or Production changes.
-- Merge remains NO-GO until the new GitHub Actions run and live Vercel Sandbox Preview E2E pass.
-
-
-### HO-ASSET-REGISTRY-02-R1 follow-up
-- Final E2E refinement scopes the destination-lane assertion to the moved DEMO-1042 card; CI closure remains pending.
+## HO-BRAND-01: HushOffice Brand Identity Integration
+- Apply official HushOffice 2026 RGB palette across dashboard, Studio, Voice Architect, Design Agent, workspace and standalone previews.
+- Preserve 3D product finish swatches and semantic status meaning.
+- Deliver contrast and responsive visual checks; update documentation.

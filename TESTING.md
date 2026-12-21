@@ -204,16 +204,8 @@ Live OpenAI generation and authenticated approval UAT are deferred until provide
 - Live Preview and full CI status are pending until the increment PR is opened and deployment validates.
 
 
-## HO-ASSET-REGISTRY-02-R1 CI correction (2026-12-21)
-
-- Updated the consultant workspace E2E scenario to open the existing `Inbox i szczegóły` view explicitly. The previous assertion clicked the Handoff status filter and incorrectly expected that action to open a session detail.
-- Scoped standalone Preview assertions to the Handoff and Weryfikacja lanes and the card title element. The previous global text locator matched the same title in multiple rendered areas and failed Playwright strict mode.
-- The PR governance validator requires a standalone `Preview URL: https://...` line in the PR body. Run #94 is retained as historical evidence; final validation must use a new pull_request event after the final Preview URL is current.
-- Final local and live Preview E2E outcomes remain pending until the corrected commit and current Vercel Preview have been validated.
-
-
-### HO-ASSET-REGISTRY-02-R1 follow-up selector correction
-
-- The first corrected run confirmed the Inbox test and initial Handoff lane selector pass. It then exposed a second strict-mode ambiguity because the Weryfikacja lane already contains DEMO-1041.
-- The moved-card assertion now scopes to the unique card containing DEMO-1042 before checking its title. Product behavior is unchanged.
-- Final CI closure remains pending.
+## HO-BRAND-01 visual validation
+- Check primary buttons, active navigation, links and focus states use the official Dark Blue palette.
+- Check secondary emphasis uses official Dark Red without replacing success/warning/error semantics.
+- Check Dashboard, Studio, Voice Architect, Design Agent, Workspace and standalone previews at desktop and mobile breakpoints.
+- Verify product finish swatches remain unchanged and keyboard focus remains visible.
